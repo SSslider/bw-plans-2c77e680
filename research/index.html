@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brackenwatch: מחקר קרב Mortal Shell 2 / Elden Ring</title>
+<style>
+:root{--bg:#0f1115;--card:#171a21;--fg:#e6e6e6;--mut:#a9b0bc;--acc:#e0a44a;--acc2:#7fb3ff;--line:#2a2f3a}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.7 -apple-system,"Segoe UI",Rubik,Arial,sans-serif;direction:rtl}
+main{max-width:860px;margin:0 auto;padding:18px 16px 60px}
+h1{font-size:1.55em;line-height:1.3;color:var(--acc);margin:.4em 0 .6em}
+h2{font-size:1.3em;color:var(--acc);border-bottom:1px solid var(--line);padding-bottom:.25em;margin-top:1.8em}
+h3{font-size:1.12em;color:var(--acc2);margin-top:1.4em}
+p,li{unicode-bidi:plaintext}
+ul,ol{padding-inline-start:1.3em}
+li{margin:.3em 0}
+strong{color:#fff}
+blockquote{margin:1em 0;padding:.7em 1em;background:var(--card);border-inline-start:4px solid var(--acc);border-radius:8px;color:var(--mut)}
+hr{border:0;border-top:1px solid var(--line);margin:1.8em 0}
+a{color:var(--acc2);word-break:break-word}
+code{background:#222733;padding:.1em .35em;border-radius:4px;direction:ltr;unicode-bidi:embed}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1em 0;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.92em}
+th,td{padding:.55em .65em;border-bottom:1px solid var(--line);vertical-align:top;text-align:right}
+th{background:#1e222b;color:var(--acc);position:sticky;top:0}
+tr:nth-child(even) td{background:#14171d}
+@media (max-width:520px){body{font-size:16px}main{padding:12px 12px 50px}table{font-size:.86em}}
+</style>
+</head>
+<body><main>
+<h1>מחקר קרב: Mortal Shell 2 מול Elden Ring, ומה לוקחים ל-Brackenwatch</h1>
+<p><strong>תאריך:</strong> 13.12.2026 · <strong>מטרה:</strong> קרב ותנועה ב-Brackenwatch (three.js, דפדפן, MMO) ברמה של Elden Ring ו-Hogwarts Legacy: כבד, מורגש, חזק ומחוספס.</p>
+<blockquote>
+<p><strong>מקרא:</strong> ✅ <strong>מאומת</strong> = כתוב במקור שמופיע ברשימת המקורות. 🔶 <strong>הסקה</strong> = הערכה מקצועית שלי או מספר שחישבתי, ולא ציטוט. כמעט כל המספרים בהמלצות ל-Brackenwatch הם הסקה (נקודת פתיחה לכיוונון), אלא אם מסומן אחרת.</p>
+</blockquote>
+<hr />
+<h2>תקציר מנהלים</h2>
+<ul>
+<li>✅ <strong>Mortal Shell II יצא ב-20.08.2026</strong> (PS5, Xbox Series X|S, PC/Steam). מפתחת: Cold Symmetry, מפיצה: Playstack, מחיר 49.99$. במהדורת Devout אפשר היה לשחק כבר מ-17.08. OpenCritic: ‏85, ו-92% מהמבקרים ממליצים. ב-Steam: כ-74% חיובי. עד ספטמבר 2026 יצא עדכון "Adaptive Difficulty". תומס צדק: המשחק יצא לפני כמה חודשים.</li>
+<li>✅ <strong>השינוי הגדול מול המשחק הראשון:</strong> <strong>אין יותר stamina bar.</strong> הקרב רציף ואגרסיבי. במקום stamina יש <strong>Resolve</strong>, משאב שנבנה מפגיעות שלך ומממן נשק משני (Sidearm), יכולות Shell ו-Seals. לאויבים יש <strong>Break/Posture bar גלוי</strong> שמוביל ל-Riposte.</li>
+<li>✅ <strong>"צריך לספוג מכות" מתבטא כך:</strong> אויבים יכולים להוריד אותך ב-1 עד 2 מכות. ה-Shell הוא שכבת חיים: כשהוא נשבר אתה <strong>נזרק החוצה</strong> בצורת Harbinger, ולוקחים אותו בחזרה רק ב<strong>רצף התקפות melee</strong>. <strong>Harden</strong> הוא כלי שמיועד <em>לספוג</em> מכה אחת בכוונה, גם באמצע swing. ההגנה בנויה פחות על להתחמק מהכול ויותר על לספוג, להעניש ולהחלים מתוך אגרסיביות.</li>
+<li><strong>בשביל Brackenwatch:</strong> הכי הרבה תועלת במעט עבודה ייתן חבילת "juice": hitstop, הקפאה בתנוחת פגיעה (hit-pose), מעבר ללא blend לאנימציית פגיעה, שכבות סאונד ו-camera impulse. אחריה: Break bar גלוי עם Riposte, וטלגרף צבעוני (אדום = לא ניתן לחסום, צהוב = ניתן ל-parry). בשלב שלישי: שכבת חיים כפולה (Guard/Shell ללוחמי melee, ו-Ward לכשפים) ו-Resolve שמתגמל אגרסיביות.</li>
+</ul>
+<hr />
+<h2>1. Mortal Shell II: איך הקרב עובד</h2>
+<h3>1.1 סטטוס שחרור ✅</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>פרט</th>
+<th>ערך</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>תאריך יציאה</td>
+<td>20 באוגוסט 2026. Early access מ-17.08 למהדורת Devout.</td>
+</tr>
+<tr>
+<td>פלטפורמות</td>
+<td>PS5, Xbox Series X|S, PC (Steam)</td>
+</tr>
+<tr>
+<td>מפתחת / מפיצה</td>
+<td>Cold Symmetry / Playstack</td>
+</tr>
+<tr>
+<td>מחיר</td>
+<td>49.99$, Devout ‏59.99$, Revered (פיזי ל-PS5) ‏69.99$</td>
+</tr>
+<tr>
+<td>ביקורות</td>
+<td>Shacknews ‏9/10, Beebom ‏8/10, PCGamesN ‏7/10, OpenCritic ‏85</td>
+</tr>
+<tr>
+<td>עדכון אחרי השחרור</td>
+<td>Adaptive Difficulty (ניסיוני). Parry רצוף עם Infinite Seal קיבל חלון רחב יותר.</td>
+</tr>
+</tbody>
+</table></div>
+<h3>1.2 המערכות המרכזיות</h3>
+<p><strong>ביטול ה-Stamina</strong> ✅
+- במשחק הראשון stamina שנגמרה יצרה לולאה של "תוקף, נסוג, מחכה". בהמשך אין stamina bar בכלל, ו-Kotaku מתאר את זה כ-"attack, run, and dodge with impunity".
+- Shacknews: הביטול <strong>לא</strong> הפך את המשחק לקל יותר. לנשקים יש קומבואים, ותקיפה בתזמון שגוי חושפת אותך לבעיטה מהאויב.
+- המגבלה עברה לכיוון אחר: האויבים מענישים מאוד, וההגנות הטובות עובדות על <strong>cooldown</strong> במקום על stamina.</p>
+<p><strong>Resolve</strong> ✅
+- נבנה מפגיעות melee שלך, ומממן ירי מה-Sidearm, יכולות Seal ויכולות Shell.
+- גם התחמושת לנשקי ירי היא Resolve, ולכל נשק עלות משלו שיורדת עם שדרוג. כלומר מי שתוקף נשאר עם תחמושת.
+- Parry מוצלח ממלא Resolve.
+- <strong>Empowered Riposte:</strong> Parry כשיש Resolve מוביל למכה כבדה ש<strong>מרפאת</strong> אותך. זה עבר בירושה מהמשחק הראשון, שבו היה חייב לפחות מקטע אחד של Resolve כדי לרפא מ-Parry.</p>
+<p><strong>Harden</strong> ✅
+- הופך את הדמות לאבן ומבטל <strong>מכה פיזית אחת</strong> לגמרי. במשחק הראשון זו הייתה ההגנה הבסיסית. בהמשך היא הפכה למודול: <strong>Vatra's Seal</strong>, אחת מכמה אפשרויות.
+- אפשר להפעיל אותה באמצע קפיצה או באמצע swing, כדי לבטל את האנימציה ולחזור לתקוף. Shacknews מדגישים ש-"an attack's state is preserved while hardened": ההתקפה ממשיכה דרך מצב האבן.
+- <strong>Perfect Harden</strong> (בתזמון מדויק) מרענן את ה-Harden וממלא את ה-Break bar של האויב. הצלחות חוזרות פותחות Riposte.
+- היא עובדת על cooldown, ולכן אי אפשר לספאם אותה.
+- Shacknews: "utterly overpowered", בדיוק כמו במשחק הראשון.</p>
+<p><strong>Seals: הגנה מודולרית</strong> ✅
+- <strong>Untarnished:</strong> Guard ו-Perfect Guard.
+- <strong>Infinite:</strong> Parry בסיכון גבוה ובתגמול גבוה, שבונה Break מהר.
+- <strong>Vatra's:</strong> Harden.
+- <strong>Slayer:</strong> חיזוקים כמעט במצב "easy mode", עם sidearms ונזק Break. לפי GameSpew הוא מבטל הישגים.
+- שמות ה-Seals לא אחידים בין המקורות, ולכן כדאי לבדוק בתיאור שבתוך המשחק.</p>
+<p><strong>Parry</strong> ✅
+- דורש Seal ותזמון מדויק. מבטל את הנזק ובונה Break כבד.
+- התלונות: יש השהיה מורגשת ב-parry. אחרי parry מוצלח האנימציה לא מתבטלת, ולכן קשה לשרשר parry נוסף. לחיצה מהירה מדי אחרי deflect נקלטת כ-block. העדכון הרחיב את חלון ה-wind-up ל-parry רצוף.
+- במשחק הראשון לוחצים כחצי שנייה <em>לפני</em> הפגיעה, ובלי Resolve החלון מתקצר בערך בחצי (כך לפי ההרגשה של שחקנים).
+- 🔶 אין מקור רשמי לחלונות parry בפריימים. GameBrief מזהיר שמספרים שמופיעים באתרים לא מאומתים.</p>
+<p><strong>Break / Posture</strong> ✅
+- זו מערכת חדשה. במשחק הראשון היה צריך לנחש מתי האויב בהלם, ועכשיו יש <strong>bar גלוי מעל האויב</strong>.
+- מתמלא מהתקפות רצופות, מ-parry, מ-perfect guard ומ-perfect harden, ומהתקפות heavy (שבונות יותר מ-light).
+- כשהוא מלא, האויב נכנס ל-stagger ואפשר לבצע <strong>Riposte/Critical</strong>, שגם ממלא את ה-ability bar.
+- אם מפסיקים ללחוץ, ה-posture של האויב מתאפס. גם לשחקן יש posture, והגנה עולה posture.
+- בוסים נשברים לאט יותר.</p>
+<p><strong>טלגרף בצבעים</strong> ✅
+- <strong>אדום = unblockable</strong> (חייבים Harden או dodge). <strong>צהוב = parryable</strong>.
+- במשחק הראשון היה רק הבהוב אדום של הסמל.
+- Shacknews מתלוננים על בוסים ש-"spam unblockable attacks".</p>
+<p><strong>Shells ופגיעה בשחקן</strong> ✅
+- <strong>שמונה Shells</strong> בהשקה. כל Shell הוא סגנון משחק עם עץ כישורים משלו. דוגמאות:
+  - <strong>Tiel:</strong> אחרי perfect dodge הופך לבלתי נראה. Shadow Strike עובר דרך עצמים ומכה מאחור.
+  - <strong>Proxima:</strong> ברק מטווח, מושכת אויבים קלים או מזנקת אל כבדים. יש לה סיכוי לחצות נזק נכנס.
+  - <strong>Gragu:</strong> במקום פריט ריפוי יש לו Resonant Heart שנטען מהריגות.
+  - <strong>Eredrim:</strong> טנק.
+- <strong>נזרקים מה-Shell:</strong> מכה חזקה מספיק (או חיים שנגמרו) מוציאה אותך החוצה. נשארים בחיים בצורת Harbinger, בלי היכולות של ה-Shell. כדי לחזור צריך לנחות <strong>רצף התקפות melee</strong>, ומוות בצורה הזו הוא סוף. במשחק הראשון, מחוץ ל-Shell היית במרחק מכה אחת ממוות.
+- <strong>אויבים:</strong> "one- or two-shot". לפי סיכום ביקורות Steam, ב-Night mode יש גם one-hit kills.</p>
+<p><strong>ריפוי</strong> ✅
+- פריט ריפוי שנטען מחדש, שאפשר לשדרג את הקיבולת והיעילות שלו.
+- Empowered Riposte מרפא.
+- Gragu משתמש ב-Resonant Heart.</p>
+<p><strong>Dodge</strong> ✅/🔶
+- ✅ dodge לא עולה stamina.
+- ✅ Tiel מתגמל perfect dodge.
+- 🔶 לפי מקור משני (xmodhub) ל-roll עדיין יש i-frames. מדריכים ממליצים לא לספאם roll, כי Harden ו-Parry עושים את רוב העבודה.</p>
+<p><strong>נשקים ותחושה</strong> ✅
+- <strong>שמונה נשקי melee:</strong>
+  - מהמשחק הראשון: Greatsword, Hammer &amp; Chisel, Axatana.
+  - חדשים: Pike, Scythe, Double-headed axe.
+- <strong>שמונה Sidearms:</strong> crossbow רב-יריות, לאוטה, שלד של ילד בכלוב, ויצור שיורה כמו SMG.
+- <strong>Heavy attack לא ניתן לעצירה</strong> אחרי שהתחיל (hyperarmor), אבל אפשר לבטל אותו ל-Harden. Leaping attacks סוגרים מרחק.
+- <strong>תחושה:</strong>
+  - מבקרים: "very chunky and deliberate", ותגובות "tight and responsive".
+  - ב-Steam (סיכום) הביטוי "Combat is satisfying and weighty" מופיע 51 פעמים, כולל gore ו-dismemberment שמחזקים את התחושה.
+  - Windows Central מזהיר ש-"Animations leave the player open to damage at times".
+- 🔶 <strong>Hitstop:</strong> אף מקור לא מפרט ערכי hitstop ל-MS2.</p>
+<p><strong>אויבים</strong> ✅
+- ענקיות-חלזונות בתוך פעמונים, "headcrabs" מסלע, פנים על רגליים, עצים חיים והרבה עכבישים.
+- פסלים מושחתים: זירות עם גלי אויבים.
+- תלונות:
+  - צפיפות אויבים והצבה מאחורי דלתות בחושך.
+  - "damage sponges" בסוף המשחק.
+  - בוסים "unsatisfying" (11 אזכורים ב-Steam).</p>
+<h3>1.3 מה חדש לעומת Mortal Shell 1 ✅</h3>
+<ol>
+<li>אין stamina. ה-ability bar (Resolve) הפך לנשק.</li>
+<li>Break bar גלוי ו-Riposte.</li>
+<li>טלגרף בצבעים: אדום וצהוב.</li>
+<li>מחוץ ל-Shell אתה חזק יותר, וחוזרים פנימה דרך אגרסיביות.</li>
+<li>במקום 4 נשקים ו-Ballistazooka אחד יש 8 נשקי melee ו-8 נשקי ירי.</li>
+<li>Harden הוא מודול (Seal) ולא חובה. Seals מאפשרים בילדים שונים.</li>
+<li>במקום 4 Shells יש 8, ולכל אחד עץ משלו.</li>
+<li>עולם open-world קומפקטי ואנכי (grappling, טיפוס), עם מפה.</li>
+</ol>
+<hr />
+<h2>2. במה הוא שונה מ-Elden Ring ומה הוא מוסיף</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>נושא</th>
+<th>Elden Ring</th>
+<th>Mortal Shell II</th>
+<th>מה זה אומר לתכנון</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stamina</td>
+<td>✅ קיימת. כל התקפה, roll ו-block עולים stamina.</td>
+<td>✅ בוטלה</td>
+<td>ER מגביל דרך משאב. MS2 מגביל דרך עונש וזמני cooldown.</td>
+</tr>
+<tr>
+<td>Posture של אויב</td>
+<td>✅ <strong>Stance נסתר.</strong> Regen מתחיל אחרי (Poise÷13) שניות, בקצב 13 לשנייה. אויב רגיל 15–65, בוס 80–120 (Radahn ‏200).</td>
+<td>✅ <strong>Break bar גלוי</strong></td>
+<td>MS2 הופך את המערכת לקריאה. ב-MMO עדיף גלוי.</td>
+</tr>
+<tr>
+<td>מה בונה posture</td>
+<td>✅ טבלת Stance לפי סוג נשק. למשל Greatsword: light ‏10, heavy ‏11, jump heavy ‏22, charged ‏33, guard counter ‏33. Colossal hammer: charged ו-guard counter ‏42.</td>
+<td>✅ התקפות רצופות, heavy, parry, perfect guard/harden</td>
+<td>ב-ER, charged ו-jump נותנים פי 2–3 posture. זה מה שנותן משקל.</td>
+</tr>
+<tr>
+<td>Parry</td>
+<td>✅ Buckler: חלון של 5 פריימים (כ-0.17 שנ' ב-30fps). שאר ה-parries ארוכים ב-4 פריימים (כ-0.3 שנ'). Parry לא עושה stance damage.</td>
+<td>✅ Parry בונה Break כבד ומתחבר ל-Resolve ולריפוי</td>
+<td>ב-MS2 ה-parry הוא חלק מלולאת המשאבים.</td>
+</tr>
+<tr>
+<td>Guard Counter</td>
+<td>✅ Block ואז heavy מיד. מהיר מ-heavy רגיל, stance damage כבד, יכול לפתוח riposte.</td>
+<td>✅ Perfect Guard (Untarnished)</td>
+<td>שתי הגרסאות מתגמלות "לספוג ולהחזיר".</td>
+</tr>
+<tr>
+<td>ספיגת מכה</td>
+<td>✅ Poise של שחקן: מתאפס אחרי 30 שנ' בלי פגיעה. מכות אויב: 50 או 100. Hyperarmor ב-heavy.</td>
+<td>✅ <strong>Harden</strong> מבטל מכה אחת. <strong>Shell</strong> הוא שכבת חיים שנייה.</td>
+<td>MS2 הופך "ספיגה" לפעולה אקטיבית שהשחקן בוחר.</td>
+</tr>
+<tr>
+<td>Roll</td>
+<td>✅ i-frames לפי משקל ציוד: כ-13–14 פריימים ב-light/medium (בערך 0.43–0.47 שנ' לפי 30fps של Fextralife), heavy פחות, מעל 100% אין roll.</td>
+<td>✅ אין עלות stamina, roll לא מרכזי</td>
+<td>ב-ER ה-roll הוא ההגנה הראשית. ב-MS2 ההגנה היא Harden או Parry.</td>
+</tr>
+<tr>
+<td>Jump attack</td>
+<td>✅ סוגר מרחק, stance גבוה, פגיע באוויר</td>
+<td>✅ leaping attacks</td>
+<td>רכיב משותף</td>
+</tr>
+<tr>
+<td>Spirit Ashes / Weapon Arts</td>
+<td>✅ זימונים (בלי קנס stance) ו-Ashes of War על הנשק</td>
+<td>✅ יכולות Shell, Seals, Sidearms ו-Tarstones (10 חריצים)</td>
+<td>MS2 מחליף את Weapon Art ב"כיתה" (Shell). זה קרוב יותר ל-MMO.</td>
+</tr>
+<tr>
+<td>ריפוי</td>
+<td>✅ Flasks</td>
+<td>✅ פריט שנטען, Riposte מרפא</td>
+<td>ריפוי דרך אגרסיביות הוא רעיון מרכזי ב-MS2.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>בשורה התחתונה</strong> 🔶: Elden Ring הוא קרב של <strong>ניהול משאב</strong> (stamina) <strong>והתחמקות</strong> (roll). Mortal Shell II הוא קרב של <strong>ספיגה, ענישה והחלמה</strong>. Harden ו-parry יוצרים Break, Break יוצר Riposte, ו-Riposte מחזיר Resolve וחיים. ל-Brackenwatch עם 6 כיתות, המודל של MS2 טוב יותר ללוחמי melee, והמודל של ER (וגם של Hogwarts) מתאים יותר לכשפים.</p>
+<p><strong>Hogwarts Legacy (לכשפים)</strong> ✅
+- בקרב יש <strong>cooldown לכל דבר</strong>, כדי לחייב גיוון.
+- טאפ על כפתור = dodge. החזקה = Protego/deflect.
+- ה-Technical Director משווה את הקרב ל-"long-range fencing": parry, block, ואז hit.
+- GameSpot מבקרים שבפועל נשארים ב-4 לחשים בסיסיים.</p>
+<hr />
+<h2>3. מסקנות מעשיות ל-Brackenwatch</h2>
+<blockquote>
+<p>ההנחה: הקוד הקיים כבר כולל wind-up/commit, input buffer, roll עם i-frames, חלון parry, stamina, קומבו עם recovery, גלגל יכולות ו-lock-on (F). כל הערכים כאן הם 🔶 <strong>נקודות פתיחה לכיוונון</strong>, אלא אם מסומן ✅.</p>
+</blockquote>
+<h3>3a. לוחמי melee (Knight/Warrior, Rogue): כבד, מחוספס ומעניש</h3>
+<ol>
+<li><strong>שכבת חיים כפולה, "Guard Plate" (בהשראת Shell)</strong> 🔶
+   - ל-Knight ול-Warrior יש מעל ה-HP פס <strong>Plate</strong>, בערך 40% מה-HP.
+   - המכות פוגעות קודם ב-Plate. כשהוא נשבר מגיע <strong>stagger כבד</strong> של 0.6–0.8 שנ'.
+   - אחרי זה מגיע מצב "Exposed": ‏‎+30%‎ נזק נכנס, ובלי hyperarmor.
+   - <strong>מחזירים את ה-Plate בפגיעות</strong>: כל פגיעת melee מחזירה 6–10% שלו. זה התרגום הישיר ל-MS2.
+   - ✅ זה מממש את "חייבים לספוג מכות וזה מעניש" בלי להפוך כל מכה למוות.</li>
+<li><strong>Harden ל-Knight ("Bulwark")</strong> 🔶
+   - כפתור שמבטל מכה פיזית אחת, עם cooldown של 8–12 שנ'.
+   - ✅ אפשר להפעיל אותו גם באמצע swing, והתקפה שכבר יצאה ממשיכה.
+   - תזמון מדויק בחלון של 150–200ms לפני הפגיעה נחשב Perfect: ‏‎+25%‎ ל-Break של האויב ואיפוס ה-cooldown.
+   - ל-Warrior: גרסה "Iron Will", ‏hyperarmor ל-1.5 שנ' שעדיין סופג 50% נזק.</li>
+<li><strong>Break bar גלוי לכל אויב</strong> ✅/🔶
+   - פס צר מתחת ל-HP של המטרה הנעולה.
+   - כשהוא מלא: stagger של 2–3 שנ' (🔶) ו-<strong>Riposte</strong> שעושה פי 3–4 נזק ומחזיר Resolve ו-5–10% HP.
+   - Regen בסגנון ER ✅: התאוששות מתחילה אחרי (Poise÷13) שניות בלי פגיעה. כדאי להעתיק את הנוסחה ככמות שהיא.</li>
+<li><strong>ערכי Break לפי סוג נשק, בהשראת הטבלה של ER</strong> ✅ (יחסים) / 🔶 (שיוך לנשקים שלכם)
+   - Longsword (Warrior): light ‏10, heavy ‏11, jump heavy ‏22, charged ‏33, guard counter ‏33.
+   - Sword &amp; Shield (Knight): light ‏5, heavy ‏10, jump ‏20, charged ‏30, shield bash ו-guard counter ‏30.
+   - Rogue daggers: light ‏3, heavy ‏6, jump ‏12, charged ‏18. Rogue מפצה במכה מאחור (+50% Break) ובדימום.</li>
+<li><strong>Guard Counter</strong> ✅
+   - Block ואז heavy בחלון של 0.4 שנ' (🔶). אנימציה מהירה מ-heavy רגיל, עם Break כבד. ל-Knight זה צריך להיות "הכפתור הכי מספק במשחק".</li>
+<li><strong>Hyperarmor ב-heavy ו-charged</strong> ✅ (ER ו-MS2) 🔶 (ערכים)
+   - מהפריים ה-40% של ה-wind-up ועד סוף ה-active.
+   - Hyperarmor מונע stagger אבל לא נזק. זה ה"כבד" בתחושה.</li>
+<li><strong>בעיטה או שבירת שמירה</strong> ✅ (MS2 מעניש תקיפה בתזמון שגוי בבעיטה)
+   - אויבים בועטים בשחקן שתוקף מוקדם מדי. השחקן מקבל kick/shield bash נגד אויבים שמחזיקים block.</li>
+<li><strong>Resolve ל-melee במקום stamina על התקפות</strong> 🔶 (החלטת עיצוב)
+   - <strong>התקפות light ו-heavy לא עולות stamina.</strong> Roll, sprint ו-block כן.
+   - Resolve נבנה מפגיעות ומממן יכולות מהגלגל, כך שתוקף פותח יכולות.
+   - זה שילוב של ER (סיבולת להגנה ולתנועה) עם MS2 (אגרסיביות שמתוגמלת).</li>
+<li><strong>Rogue: perfect dodge מתגמל</strong> ✅ (Tiel)
+   - Roll בתזמון מדויק, כשהמכה נכנסת לחלון ה-i-frames ב-120ms האחרונות, נותן 1.5 שנ' stealth או crit מובטח מאחור.</li>
+<li><strong>טלגרף צבעוני על כל התקפת אויב</strong> ✅<ul>
+<li>הבהוב <strong>אדום</strong> = unblockable (רק roll או Bulwark). <strong>צהוב</strong> = parryable.</li>
+<li>🔶 מומלץ גם צליל ייחודי לכל צבע, כי ב-MMO יש הרבה רעש ויזואלי.</li>
+</ul>
+</li>
+</ol>
+<h3>3b. כשפים (Mage, Warlock, Druid): לא אותו עונש פיזי</h3>
+<p>עיקרון 🔶: לכשף אין שריון לספוג בו. העונש שלו הוא <strong>אובדן ה-cast וקטיעה</strong>, לא stagger של לוחם. ההגנה שלו היא <strong>מרחק, Ward ו-blink</strong>.</p>
+<ol>
+<li><strong>Ward במקום Plate</strong> 🔶
+   - מגן קסם, בערך 25% מה-HP, שנטען מחדש <strong>רק כשלא נפגעים</strong> 3 שנ'. זה המקבילה לכשף של ה-Shell.
+   - כשה-Ward נשבר: <strong>קטיעת cast</strong> וחסימה לבית הלחש הנוכחי ל-2 שנ', במקום stagger ארוך.
+   - הדמות נדחפת לאחור קלות, בערך 0.25 שנ' flinch, ולא נופלת.</li>
+<li><strong>Protego/Counter-spell בסגנון Hogwarts</strong> ✅ (tap = dodge, hold = deflect)
+   - ל-Mage: החזקה = Arcane Ward קדמי (חוסם פרוג'קטילים, block 70% על melee). שחרור בתזמון = <strong>Reflect</strong> שמחזיר פרוג'קטיל ובונה Break.
+   - טלגרף ✅: צבע הכדור מראה עם מה מתמודדים (כמו ב-HL).</li>
+<li><strong>Blink במקום roll ל-Mage</strong> 🔶
+   - 6–8 מ' ב-0.15 שנ', עם i-frames לכל משך ה-blink. עולה stamina או mana, עם 2 טעינות.
+   - Warlock: "Shadow Step" קצר יותר שמשאיר אחריו מלכודת.</li>
+<li><strong>Casting בתנועה</strong> 🔶
+   - Cast מהיר (פחות מ-0.6 שנ') אפשר להטיל בהליכה ב-60% מהירות.
+   - Cast כבד מחייב עמידה במקום ו-commit, עם חלון ביטול של 30% הראשונים ל-blink. זה המקבילה ל-wind-up של melee.</li>
+<li><strong>Poise של cast</strong> 🔶
+   - בזמן channel, מכות light לא קוטעות. מכה heavy או Break מלא כן.
+   - ה-Ward מבצע את הספיגה, כך שגם כשפים "מרגישים" מכה אבל לא נזרקים.</li>
+<li><strong>Warlock: מחיר בחיים</strong> 🔶
+   - Life-tap (HP הופך ל-Resolve). ה-grit של Warlock הוא <em>עונש עצמי</em> ולא ספיגת מכות.</li>
+<li><strong>Druid: הצורה קובעת את מודל העונש</strong> 🔶
+   - <strong>Bear</strong> = מודל melee מלא: Plate עבה, hyperarmor ו-"Maul" כ-Harden.
+   - <strong>Panther</strong> = מודל Rogue: perfect dodge ו-pounce, שהוא jump attack עם Break גבוה.
+   - <strong>Caster form</strong> = Ward.
+   - <strong>מעבר צורה</strong> נותן i-frames של 0.2 שנ' ו-"Shell eject" הפוך: כשה-Bear נשבר, הדמות נזרקת לצורת Caster. בדיוק כמו Harbinger מחוץ ל-Shell ✅.</li>
+<li><strong>Cooldowns על הגלגל, לא GCD אחיד</strong> ✅ (HL: cooldown לכל דבר)
+   - Cooldowns קצרים (2–6 שנ') כדי לעודד גיוון. ✅ GameSpot מזהיר ששחקנים נתקעים ב-4 לחשים, ולכן שווה לתגמל קומבו בין בתים, למשל Ice ואז Lightning כ-Shatter.</li>
+</ol>
+<h3>3c. תנועה (Locomotion)</h3>
+<p>כל הערכים כאן 🔶 (הסקה), כי אין מקור עם ערכי ER או HL רשמיים.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>פרמטר</th>
+<th>ערך פתיחה</th>
+<th>הערה</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>האצה מעמידה לריצה</td>
+<td>0.18–0.25 שנ' (Knight 0.3)</td>
+<td>עקומת ease-out, לא לינארית</td>
+</tr>
+<tr>
+<td>עצירה מריצה</td>
+<td>0.15–0.25 שנ' + <strong>Stop anim</strong> (רגל שמאל/ימין לפי שלב הצעד)</td>
+<td>מתחת ל-0.12 שנ' ייראה "מחליק"</td>
+</tr>
+<tr>
+<td>קצב סיבוב בתנועה חופשית</td>
+<td>540–720°/שנ' (Rogue 900, Knight 450)</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Pivot 180°</strong></td>
+<td>אם ההבדל בין הקלט לכיוון הוא יותר מ-135° בריצה: אנימציית pivot של 0.25–0.35 שנ'</td>
+<td>זה ה"משקל" בתנועה</td>
+</tr>
+<tr>
+<td>סיבוב בזמן התקפה</td>
+<td><strong>Tracking רק ב-wind-up</strong> (360°/שנ'), באזור ה-active ‏0–90°/שנ', וב-recovery ‏0</td>
+<td>זו התחושה של Souls: התחייבות</td>
+</tr>
+<tr>
+<td>Roll/Dodge</td>
+<td>התנועה מה-root motion. i-frames: ‏0.10–0.40 שנ' מתוך roll של 0.6 שנ'. light roll ‏~13 פריימים ב-30fps (✅ מספר ER)</td>
+<td>ב-heavy armor: ‏i-frames קצרים יותר ו-recovery ארוך יותר</td>
+</tr>
+<tr>
+<td>Sprint</td>
+<td>החזקת כפתור ה-roll אחרי 0.3 שנ' (כמו ER)</td>
+<td>Sprint attack ו-sprint jump attack עם Break גבוה</td>
+</tr>
+<tr>
+<td>FOV ב-sprint</td>
+<td>+6° עם lerp של 0.4 שנ'</td>
+<td></td>
+</tr>
+<tr>
+<td>מצלמה</td>
+<td>Spring arm עם lag של 0.08–0.12 שנ'. ב-lock-on: soft-lock עם offset לצד</td>
+<td>✅ HL ו-GoW עובדים על מצלמה קרובה עם framing חכם</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>אנימציה ו-root motion</strong> 🔶:
+- התקפות, roll, pivot ו-stop בונים על <strong>root motion</strong> (מחלצים את ה-translation של ה-root bone ומזיזים את ה-capsule). Locomotion רגיל עובד in-place, עם <strong>התאמת קצב צעד למהירות</strong> (playbackRate = speed/animSpeed) ו-foot IK פשוט כדי למנוע החלקה.
+- ✅ Motion Matching (For Honor, GDC 2016) נבנה בדיוק כדי לפתור את בעיית ה-start/stop/turn, אבל הוא דורש הרבה נתונים. ב-three.js עדיף <strong>state machine עם 8 start-ים, 2 stop-ים, 2 pivot-ים ו-turn-in-place</strong>.</p>
+<p><strong>מגבלות MMO</strong> 🔶:
+- Root motion צריך להיות <strong>מחושב בשרת</strong>, או להישלח כ-"move intent" עם curve ידוע מראש, כדי שלא יהיה desync.
+- Hitstop הוא <strong>קוסמטי ונעשה רק בצד הלקוח</strong>, בלי להאט את שעון השרת. אחרי ההקפאה מפצים ב-catch-up מהיר של האנימציה.</p>
+<h3>3d. Juice: מה גורם למכה להרגיש</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>טכניקה</th>
+<th>ערך פתיחה</th>
+<th>מקור</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Hitstop light</strong></td>
+<td>40–60ms (בערך 3 פריימים ב-60fps)</td>
+<td>🔶. מדריכים: 2–4 פריימים ל-light. ✅ Nijman: "about 20ms" (מינימום)</td>
+</tr>
+<tr>
+<td><strong>Hitstop heavy</strong></td>
+<td>90–130ms</td>
+<td>🔶. מדריכים: 6–10 עד 8–12 פריימים ל-heavy</td>
+</tr>
+<tr>
+<td><strong>Hitstop Riposte / Break / Parry</strong></td>
+<td>150–200ms + slow-mo של 0.3× ל-0.25 שנ'</td>
+<td>🔶. מעל כ-20 פריימים זה מרגיש כמו באג (מדריך game-feel)</td>
+</tr>
+<tr>
+<td>השוואה למשחקי לחימה</td>
+<td>SFV: ‏8/12/16 פריימים (light/medium/heavy)</td>
+<td>✅ Capcom (משחקי לחימה ארוכים יותר מ-action RPG)</td>
+</tr>
+<tr>
+<td><strong>תקרה ל-hitstop</strong></td>
+<td>אף פעם לא יותר מ-200ms, לא משנה כמה נזק</td>
+<td>✅ עיקרון של Sakurai (cap קבוע)</td>
+</tr>
+<tr>
+<td><strong>אסימטריה</strong></td>
+<td>הנפגע מקבל הקפאה + <strong>רעידה</strong> חזקה יותר מהתוקף</td>
+<td>✅ Sakurai (מקור משני)</td>
+</tr>
+<tr>
+<td><strong>Hit-pose snap</strong></td>
+<td>בפגיעה: קפיצה מיידית לפריים הראשון של אנימציית הפגיעה, ושני הצדדים קופאים בה</td>
+<td>✅ God of War</td>
+</tr>
+<tr>
+<td><strong>Cross-fade לאנימציית פגיעה</strong></td>
+<td><strong>0ms</strong>. האנימציה מתחילה מהר ונגמרת לאט.</td>
+<td>✅ Gamedeveloper (Epic of Kings)</td>
+</tr>
+<tr>
+<td><strong>Additive shake</strong></td>
+<td>על אויבים שלא ניתנים לביטול (בוסים או hyperarmor): additive hit shake במקום החלפת אנימציה</td>
+<td>✅ שם</td>
+</tr>
+<tr>
+<td><strong>תגובה כיוונית</strong></td>
+<td>4 כיווני hit react (קדימה, אחורה, שמאל, ימין) + גרסת "mid-attack hit"</td>
+<td>✅ שם</td>
+</tr>
+<tr>
+<td><strong>Camera shake</strong></td>
+<td>Light: אמפליטודה 0.02–0.04, ‏25Hz, ‏80ms. Heavy: ‏0.08, ‏15Hz, ‏180ms. <strong>בכיוון המכה</strong></td>
+<td>🔶. ✅ GoW <strong>הפחיתו</strong> shake למען קריאות ופיצו בסאונד ובאנימציה. ✅ heavy = יותר אמפליטודה ותדר</td>
+</tr>
+<tr>
+<td><strong>FOV punch</strong></td>
+<td>‏‎-3°‎ ל-120ms ב-heavy או Riposte. רק ב-1v1</td>
+<td>✅ Gamedeveloper (רק ב-1v1, אחרת מבלבל)</td>
+</tr>
+<tr>
+<td><strong>שכבות סאונד</strong></td>
+<td>(1) whoosh ב-wind-up, (2) <strong>impact נמוך</strong> (thud), (3) <strong>שכבה גבוהה</strong> (slash/ring), (4) חומר המטרה (שריון/בשר/אבן), (5) קול "כאב" של האויב. Pitch ‏±5%.</td>
+<td>✅ GoW: "slam" נמוך + "slash" גבוה</td>
+</tr>
+<tr>
+<td><strong>Sparks / Blood</strong></td>
+<td>ניצוצות ב-hit על שריון או block, דם ו-decal על בשר. ב-parry: הבזק לבן ו-ring</td>
+<td>✅ Gamedeveloper: sparks ו-blasts מחזקים את המכה</td>
+</tr>
+<tr>
+<td><strong>Weapon trail</strong></td>
+<td>Trail רק בחלון ה-active</td>
+<td>🔶</td>
+</tr>
+<tr>
+<td><strong>Stagger ברור</strong></td>
+<td>Break: האויב כורע, יש "glow" על נקודת ה-Riposte (כמו ER), וצליל שבירה עמוק</td>
+<td>✅ ER: נקודה זוהרת לביקורתית</td>
+</tr>
+<tr>
+<td><strong>Gore / dismemberment</strong></td>
+<td>בסוף הריגה ב-Riposte או heavy (אופציונלי, לפי הדירוג)</td>
+<td>✅ ב-Steam מצוין שזה מחזק את התחושה הטקטילית</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>4. עשרת השינויים המובילים (לפי השפעה ומאמץ)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>שינוי</th>
+<th>השפעה</th>
+<th>מאמץ</th>
+<th>למה</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>חבילת Hit Feel:</strong> hitstop לפי משקל (40/110/180ms, תקרה 200), hit-pose snap, cross-fade של 0 לאנימציית פגיעה, רעידה אסימטרית</td>
+<td>גבוהה מאוד</td>
+<td>נמוך</td>
+<td>הדבר שהכי מבדיל "WoW ישן" מ-"Elden Ring". כמה עשרות שורות בצד הלקוח.</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>טלגרף צבעוני:</strong> אדום (unblockable) וצהוב (parryable), עם צליל לכל צבע</td>
+<td>גבוהה</td>
+<td>נמוך</td>
+<td>✅ MS2 עשה את זה והפחית תסכול. הכרחי כדי ש-parry ו-Bulwark יהיו הוגנים.</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Break bar גלוי + Riposte</strong> (נוסחת regen של ER, טבלת Break לפי נשק)</td>
+<td>גבוהה מאוד</td>
+<td>בינוני</td>
+<td>זה נותן מטרה לכל לחיצה ומוסיף את ה-"פאוור" של הסיום.</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>שכבות סאונד + camera impulse כיווני + sparks/blood</strong></td>
+<td>גבוהה</td>
+<td>נמוך–בינוני</td>
+<td>✅ GoW: הסאונד פיצה על הפחתת ה-shake.</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Guard Counter + Bulwark (Harden) ל-Knight</strong>, כולל ביטול באמצע swing</td>
+<td>גבוהה</td>
+<td>בינוני</td>
+<td>נותן ל-Knight זהות של "לספוג ולהחזיר".</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Plate/Ward:</strong> שכבת חיים שנייה לכל כיתה, עם החזרה דרך אגרסיביות (melee) או מנוחה (caster)</td>
+<td>גבוהה</td>
+<td>בינוני–גבוה</td>
+<td>"חייבים לספוג", בלי לחלק את אותו עונש לכשפים.</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>תנועה:</strong> עקומות האצה ועצירה, pivot ב-180°, stop anims, tracking רק ב-wind-up</td>
+<td>גבוהה</td>
+<td>בינוני</td>
+<td>המשקל מורגש עוד לפני המכה הראשונה.</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Hyperarmor ב-heavy/charged + jump attack ו-sprint attack עם Break כפול</strong></td>
+<td>בינונית–גבוהה</td>
+<td>נמוך–בינוני</td>
+<td>✅ ב-ER, ‏charged ו-jump נותנים פי 2–3 Break.</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>Resolve:</strong> משאב שנבנה מפגיעות ומממן יכולות מהגלגל. התקפות לא עולות stamina (רק roll, block, sprint). Riposte מרפא.</td>
+<td>גבוהה</td>
+<td>בינוני</td>
+<td>✅ הלקח המרכזי של MS2: אגרסיביות במקום "לחכות ל-stamina". דורש בדיקת איזון.</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>ערכת כשפים:</strong> Blink עם i-frames, Ward/Reflect בסגנון Protego, casting בתנועה, Druid form-eject</td>
+<td>בינונית–גבוהה</td>
+<td>גבוה</td>
+<td>מבדיל את חוויית הכשפים ונותן להם "grit" משלהם.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>סדר עבודה מומלץ</strong> 🔶:
+- <strong>ספרינט 1:</strong> סעיפים 1, 2 ו-4 (juice בלבד, בלי לשנות איזון).
+- <strong>ספרינט 2:</strong> סעיפים 3, 5 ו-8.
+- <strong>ספרינט 3:</strong> סעיפים 7 ו-9.
+- <strong>ספרינט 4:</strong> סעיפים 6 ו-10.</p>
+<p>אחרי כל ספרינט: סרטון A/B לפני ואחרי. Hitstop וחבילת ה-juice צריכים לרוץ בצד הלקוח בלבד, כדי לא לשבור את הסנכרון של ה-MMO.</p>
+<hr />
+<h2>אזהרות ומגבלות המחקר</h2>
+<ul>
+<li><strong>IGN, Eurogamer ו-GameSpot:</strong> לא נמצאו ביקורות שלהם על MS2 בחיפוש. כמה אתרים (Push Square, Giant Bomb, Mobalytics, Unreal Engine ו-Capcom) חסמו קריאה ישירה. הפרטים מהם מגיעים מתקצירי החיפוש.</li>
+<li><strong>ערכי Hitstop ו-Parry ב-MS2:</strong> לא פורסמו רשמית.</li>
+<li><strong>מספרי Elden Ring:</strong> מגיעים מוויקי של קהילה (wiki.gg ו-Fextralife), והם עשויים להשתנות בין פאצ'ים. ספירת הפריימים מבוססת על 30fps.</li>
+<li><strong>ראיונות:</strong> לא נמצא ראיון ישיר של Cold Symmetry שמסביר את רציונל ביטול ה-stamina. התיאור מבוסס על ביקורות ועל GamingBolt.</li>
+<li><strong>הניסוח "לא כל מכה אפשר להתחמק ממנה":</strong> לא נמצא כציטוט של המפתחים. הוא נתמך במנגנונים עצמם: one/two-shot, ‏Shell eject, ‏Harden כספיגה מכוונת, ובוסים עם unblockables.</li>
+</ul>
+<hr />
+<h2>מקורות</h2>
+<p><strong>Mortal Shell II: שחרור</strong>
+- <a target="_blank" rel="noopener" href="https://www.gematsu.com/2026/07/mortal-shell-ii-launches-august-20">Gematsu: Mortal Shell II launches August 20</a>
+- <a target="_blank" rel="noopener" href="https://rpgsite.net/news/20874-mortal-shell-ii-launches-on-august-20-for-playstation-5-xbox-series-xs-pc">RPG Site: launch date, Playstack, prices</a>
+- <a target="_blank" rel="noopener" href="https://gamingbolt.com/mortal-shell-2-launches-on-august-20th-for-50-avoiding-a-crowded-september">GamingBolt: launches Aug 20 for $50</a>
+- <a target="_blank" rel="noopener" href="https://www.pcgamer.com/games/rpg/mortal-shell-2-is-the-latest-game-to-join-the-grand-theft-auto-6-release-crush-but-i-dont-think-it-has-much-to-worry-about-because-it-looks-sick-as-hell/">PC Gamer: release date news</a>
+- <a target="_blank" rel="noopener" href="https://80.lv/articles/mortal-shell-ii-sequel-to-2020-s-soulslike-hit-is-out-now">80.lv: Mortal Shell II is out now</a></p>
+<p><strong>Mortal Shell II: ביקורות</strong>
+- <a target="_blank" rel="noopener" href="https://www.shacknews.com/article/150373/mortal-shell-2-review-score">Shacknews review 9/10</a>
+- <a target="_blank" rel="noopener" href="https://kotaku.com/mortal-shell-2-the-kotaku-review-2000725071">Kotaku review</a>
+- <a target="_blank" rel="noopener" href="https://www.pcgamesn.com/mortal-shell-2/review">PCGamesN review 7/10</a>
+- <a target="_blank" rel="noopener" href="https://www.windowscentral.com/gaming/mortal-shell-2-is-both-a-love-letter-and-an-inspiration-to-the-soulslike-genre">Windows Central</a>
+- <a target="_blank" rel="noopener" href="https://www.gamespew.com/2026/08/mortal-shell-2-review/">GameSpew</a>
+- <a target="_blank" rel="noopener" href="https://www.pushsquare.com/reviews/ps5/mortal-shell-2">Push Square</a>
+- <a target="_blank" rel="noopener" href="https://giantbomb.com/reviews/mortal-shell-ii-review">Giant Bomb</a>
+- <a target="_blank" rel="noopener" href="https://mobalytics.gg/gamebase/reviews/mortal-shell-ii-review">Mobalytics</a>
+- <a target="_blank" rel="noopener" href="https://bloody-disgusting.com/video-games/3963795/mortal-shell-ii-review-a-fantastic-soulslike-experience-despite-some-glaring-bugs/">Bloody Disgusting</a>
+- <a target="_blank" rel="noopener" href="https://www.destructoid.com/mortal-shell-2-impressions/">Destructoid impressions</a>
+- <a target="_blank" rel="noopener" href="https://vaporlens.app/app/2584270/mortal_shell_ii">Vaporlens: סיכום ביקורות Steam</a></p>
+<p><strong>Mortal Shell II: מכניקות ומדריכים</strong>
+- <a target="_blank" rel="noopener" href="https://gamingbolt.com/mortal-shell-2-is-taking-a-massive-leap-beyond-the-original-15-biggest-differences">GamingBolt: 15 biggest differences</a>
+- <a target="_blank" rel="noopener" href="https://gameshorizon.com/guides/mortal-shell-2-the-complete-combat-guide/">GamesHorizon: complete combat guide</a>
+- <a target="_blank" rel="noopener" href="https://www.dtgre.com/2026/08/mortal-shell-2-posture-guide.html">DTGRE: Posture guide</a>
+- <a target="_blank" rel="noopener" href="https://games.gg/mortal-shell-ii/guides/mortal-shell-2-parry-guide/">games.gg: parry guide</a>
+- <a target="_blank" rel="noopener" href="https://www.gamebrief.net/blog/mortal-shell-2-parry-guide-2026">GameBrief: parry guide</a>
+- <a target="_blank" rel="noopener" href="https://www.gamesradar.com/games/rpg/how-to-get-your-shell-back-in-mortal-shell-2/">GamesRadar: getting your Shell back</a>
+- <a target="_blank" rel="noopener" href="https://allthings.how/mortal-shell-2-adaptive-difficulty-update-all-patch-changes/">AllThings.How: Adaptive Difficulty patch</a>
+- <a target="_blank" rel="noopener" href="https://www.techpowerup.com/351531/cold-symmetry-previews-unique-mortal-shell-2-difficulty-settings">TechPowerUp: difficulty settings preview</a></p>
+<p><strong>Mortal Shell (2020)</strong>
+- <a target="_blank" rel="noopener" href="https://www.pcgamer.com/mortal-shell-guide-tips/">PC Gamer: Mortal Shell tips</a>
+- <a target="_blank" rel="noopener" href="https://www.gamerevolution.com/guides/656196-how-to-parry-in-mortal-shell">GameRevolution: how to parry</a>
+- <a target="_blank" rel="noopener" href="https://www.windowscentral.com/mortal-shell-beginners-guide-combat-survival-and-more">Windows Central: beginner's guide</a></p>
+<p><strong>Elden Ring</strong>
+- <a target="_blank" rel="noopener" href="https://www.bandainamcoent.com/news/elden-ring-introduction-part-4-combat-guide">Bandai Namco: Elden Ring Combat Guide</a>
+- <a target="_blank" rel="noopener" href="https://eldenring.wiki.gg/wiki/Stance">Eldenpedia: Stance</a>
+- <a target="_blank" rel="noopener" href="https://eldenring.wiki.fextralife.com/Stance">Fextralife: Stance damage table</a>
+- <a target="_blank" rel="noopener" href="https://eldenring.wiki.gg/wiki/Guard_Counter">Eldenpedia: Guard Counter</a>
+- <a target="_blank" rel="noopener" href="https://eldenring.wiki.gg/wiki/Invincibility_Frames">Eldenpedia: Invincibility Frames</a>
+- <a target="_blank" rel="noopener" href="https://eldenring.wiki.fextralife.com/Equip+Load">Fextralife: Equip Load</a>
+- <a target="_blank" rel="noopener" href="https://eldenring.wiki.gg/wiki/Buckler_Parry">Eldenpedia: Buckler Parry</a></p>
+<p><strong>Hogwarts Legacy</strong>
+- <a target="_blank" rel="noopener" href="https://press-start.com.au/features/2023/01/26/hogwarts-legacy-interview-crafting-the-most-fully-realised-hogwarts-to-date/amp/">Press Start: interview (long-range fencing)</a>
+- <a target="_blank" rel="noopener" href="https://powerup-gaming.com/2023/01/26/hands-on-hogwarts-legacy-preview-swish-and-flick">PowerUp Gaming: hands-on</a>
+- <a target="_blank" rel="noopener" href="https://gamespot.com/videos/hogwarts-legacy-video-review/2300-6460660/">GameSpot: video review</a>
+- <a target="_blank" rel="noopener" href="https://www.unrealengine.com/developer-interviews/why-avalanche-worked-to-deliver-a-hogwarts-game-with-soul">Unreal Engine: Avalanche interview</a></p>
+<p><strong>Game feel, Hitstop ואנימציה</strong>
+- <a target="_blank" rel="noopener" href="https://blog.playstation.com/?p=370399">PlayStation Blog: developers on God of War's combat</a>
+- <a target="_blank" rel="noopener" href="https://gdcvault.com/play/1026423/Evolving-Combat-in-God-of">GDC Vault: Evolving Combat in God of War</a>
+- <a target="_blank" rel="noopener" href="https://gamedeveloper.com/programming/the-role-of-animations-in-hit-effects">Game Developer: The role of animations in hit effects</a>
+- <a target="_blank" rel="noopener" href="https://sourcegaming.info/2015/11/11/thoughts-on-hitstop-sakurais-famitsu-column-vol-490-1/">Source Gaming: Sakurai on hitstop</a>
+- <a target="_blank" rel="noopener" href="https://www.gonintendo.com/contents/13581-sakurai-s-latest-game-dev-video-features-8-hit-stop-techniques">GoNintendo: Sakurai's 8 hit stop techniques</a>
+- <a target="_blank" rel="noopener" href="https://wikidocs.net/461505">WikiDocs: hitstop = stop + shake + multiplier</a>
+- <a target="_blank" rel="noopener" href="https://game.capcom.com/cfn/sfv/column/131545?lang=en">Capcom SFV Seminar: hit stop</a>
+- <a target="_blank" rel="noopener" href="https://gamejuice.pages.dev/articles/hit-stop-frame-trick">Game Juice: hit stop frame trick</a>
+- <a target="_blank" rel="noopener" href="https://www.pcgamer.com/games/rpg/if-youve-been-worried-about-avowed-not-looking-punchy-enough-obsidians-combat-designer-has-a-hitstop-animation-superpower-that-might-reassure-you">PC Gamer: Avowed hitstop</a>
+- <a target="_blank" rel="noopener" href="https://gamedeveloper.com/programming/most-inspiring-game-animation-tech-talks-of-2016">Game Developer: Most inspiring animation tech talks 2016 (Motion Matching)</a>
+- <a target="_blank" rel="noopener" href="https://dev.epicgames.com/documentation/en-US/unreal-engine/motion-matching-in-unreal-engine">Unreal docs: Motion Matching</a></p>
+</main></body></html>

@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Brackenwatch · תוכנית אב למערכת הקרב</title>
+<meta name="theme-color" content="#0c0a09">
+<style>
+:root{--bg:#0c0a09;--bg2:#13100e;--card:#1a1512;--card2:#211a15;--line:#3b2f25;--gold:#e0b06a;--gold2:#f3d39a;--ember:#d9733f;--red:#c2523c;--green:#86b56f;--blue:#6fa3d6;--purple:#a685d9;--txt:#ece4d8;--mute:#a89a88}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:64px}
+body{margin:0;background:radial-gradient(900px 500px at 80% -10%,#2a1a10 0,transparent 60%),var(--bg);color:var(--txt);font:17.5px/1.75 "Segoe UI",system-ui,-apple-system,Arial,sans-serif;overflow-x:hidden}
+a{color:var(--gold);overflow-wrap:anywhere}
+.ltr{direction:ltr;unicode-bidi:isolate}
+p,li,td,th{overflow-wrap:anywhere}
+/* top bar + drawer */
+.topbar{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:10px;padding:10px 14px;background:rgba(20,16,13,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+.topbar button{background:var(--card2);color:var(--gold2);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font:600 16px inherit;font-family:inherit;cursor:pointer}
+.topbar .ttl{flex:1;color:var(--mute);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#toc{position:fixed;top:0;bottom:0;right:0;width:min(340px,88vw);background:var(--bg2);border-left:1px solid var(--line);z-index:80;transform:translateX(105%);transition:transform .22s;overflow:auto;padding:16px 10px 40px}
+body.tocopen #toc{transform:none}
+#shade{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:70;display:none}
+body.tocopen #shade{display:block}
+#toc b{display:block;color:var(--gold);padding:4px 12px 10px;font-size:15px}
+#toc a{display:block;color:var(--txt);text-decoration:none;padding:9px 12px;border-radius:8px;font-size:16px;border-bottom:1px solid #221b16}
+#toc a.sub{padding-right:30px;font-size:14.5px;color:var(--mute)}
+#toc a:hover{background:var(--card2);color:var(--gold2)}
+/* hero */
+.hero{padding:34px 18px 26px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#24170e 0,#0c0a09 100%);position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative;z-index:2}
+.kicker{letter-spacing:.5px;color:var(--gold);font-size:13px}
+.hero h1{font-family:Georgia,"Times New Roman",serif;font-size:34px;line-height:1.2;margin:8px 0 10px;color:#fff}
+.hero p{font-size:17px;color:#efe6da;margin:6px 0}
+.hero svg.emb{position:absolute;left:-40px;top:-10px;width:260px;opacity:.13;z-index:1}
+.pill{display:inline-block;border:1px solid var(--gold);color:var(--gold2);border-radius:30px;padding:2px 12px;margin:6px 0 0 6px;font-size:13.5px;background:rgba(0,0,0,.35)}
+main{max-width:860px;margin:0 auto;padding:6px 14px 100px}
+/* sections */
+details.sec{border-bottom:1px solid var(--line);margin:0}
+details.sec>summary{list-style:none;cursor:pointer;padding:22px 0 14px;position:relative}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary h2{font-family:Georgia,serif;font-size:27px;line-height:1.3;color:var(--gold2);margin:0;font-weight:normal;padding-left:34px}
+details.sec>summary h2 .n{color:var(--ember);margin-left:8px}
+details.sec>summary:after{content:"▾";position:absolute;left:4px;top:24px;color:var(--gold);font-size:22px;transition:transform .2s}
+details.sec:not([open])>summary:after{transform:rotate(90deg)}
+details.sub{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:12px 0;padding:0 14px}
+details.sub>summary{cursor:pointer;padding:12px 0;font-weight:600;color:#fff;font-size:18px}
+details.sub>summary::marker{color:var(--gold)}
+details.sub[open]>summary{border-bottom:1px dashed var(--line);margin-bottom:8px}
+.lead{color:var(--mute);margin:0 0 14px;font-size:16.5px}
+h3{font-size:21px;margin:26px 0 8px;color:#fff;line-height:1.35}
+h4{margin:16px 0 4px;color:var(--gold);font-size:17.5px}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
+.card.gold{border-color:var(--gold);box-shadow:0 0 0 1px rgba(224,176,106,.12),0 10px 30px rgba(0,0,0,.35)}
+.card.red{border-color:#6b2b20}
+.card>h3:first-child,.card>h4:first-child{margin-top:2px}
+.grid{display:grid;grid-template-columns:1fr;gap:10px}
+@media (min-width:640px){.grid.two{grid-template-columns:1fr 1fr}.grid.three{grid-template-columns:1fr 1fr 1fr}}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.stat .v{font-size:26px;font-weight:700;color:var(--gold2);font-family:Georgia,serif;line-height:1.2}
+.stat .l{color:var(--mute);font-size:14.5px}
+.pillar{display:flex;gap:12px;align-items:flex-start}
+.pillar .ic{flex:0 0 46px;height:46px;border-radius:12px;background:#2a1d13;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;color:var(--gold2);font-size:22px}
+.pillar b{color:#fff;font-size:18px}
+.pillar p{margin:2px 0 0}
+/* tags */
+.tag{display:inline-block;padding:0 9px;border-radius:20px;font-size:13.5px;margin:2px 0 2px 4px;white-space:nowrap;font-weight:600;line-height:1.7}
+.ok{background:#1f3219;color:#9fd486}.no{background:#3a1b16;color:#f08a73}.mid{background:#3a3016;color:#e6c46a}.info{background:#17283a;color:#8fbfec}
+.v{color:#9fd486}.h{color:#e6c46a}
+/* comparison cards */
+.cmp{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:14px;margin:14px 0;overflow:hidden}
+.cmp>header{padding:12px 16px;background:#1d1611;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.cmp>header b{font-size:19px;color:var(--gold2);font-family:Georgia,serif;margin-left:auto}
+.cmp .row{padding:10px 16px;border-bottom:1px solid #2c231c}
+.cmp .row .g{display:inline-block;font-size:13px;font-weight:700;border-radius:6px;padding:0 8px;margin-left:6px}
+.g.er{background:#2b2617;color:#e9d08a}.g.ms{background:#2a1a1a;color:#e79a8a}.g.hl{background:#1c2236;color:#9fb8f0}.g.bw{background:#1f2a1a;color:#a9db8f}
+.cmp .take{padding:10px 16px;background:rgba(134,181,111,.06);border-bottom:1px solid #2c231c}
+.cmp .imp{padding:10px 16px;background:rgba(224,176,106,.06)}
+.cmp .take b,.cmp .imp b{color:#fff}
+/* tables -> cards on phones */
+.tw{margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:15.5px;background:var(--card);border-radius:12px;overflow:hidden}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:right;vertical-align:top}
+th{color:var(--gold);background:#16110d;font-weight:600}
+tr:last-child td{border-bottom:0}
+td.num{white-space:nowrap}
+td:empty{display:none}
+@media (max-width:640px){
+ table.rt,table.rt tbody,table.rt tr,table.rt td{display:block;width:100%}
+ table.rt thead{display:none}
+ table.rt{background:none}
+ table.rt tr{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:0 0 10px;padding:6px 0}
+ table.rt td{border:0;padding:4px 14px}
+ table.rt td:first-child{font-weight:700;color:var(--gold2);font-size:16.5px;border-bottom:1px dashed var(--line);padding-bottom:6px;margin-bottom:4px}
+ table.rt td:not(:first-child):before{content:attr(data-l) ": ";color:var(--mute);font-size:13.5px;font-weight:600}
+ td.num{white-space:normal}
+ table.rt td:empty{display:none}
+}
+/* figures */
+figure{margin:16px 0;background:#120e0b;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+figure svg{display:block;width:100%;height:auto}
+figcaption{padding:9px 14px;color:var(--mute);font-size:14.5px;border-top:1px solid var(--line)}
+figcaption b{color:var(--gold2)}
+.mock{display:inline-block;font-size:12px;padding:0 7px;border-radius:6px;background:#2c2140;color:#c8b2f0;margin-left:6px}
+ul,ol{margin:6px 0;padding-right:22px;padding-left:0}
+li{margin:4px 0}
+.small{font-size:14.5px;color:var(--mute)}
+.quote{border-right:3px solid var(--gold);padding:6px 14px;margin:12px 0;color:#f3e6cf;font-family:Georgia,serif;font-size:18px;background:rgba(224,176,106,.05)}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.flow span{background:#2a2017;border:1px solid var(--line);border-radius:9px;padding:3px 10px;font-size:15px}
+.flow span.k{border-color:var(--gold);color:var(--gold2)}
+.flow span.r{border-color:#7b3426;color:#f3a28e}
+.flow i{color:var(--gold);font-style:normal}
+.cls{border-right:4px solid var(--gold)}
+.cls.knight{border-right-color:#c9a25a}.cls.mage{border-right-color:#6fa3d6}.cls.hunter{border-right-color:#86b56f}.cls.warlock{border-right-color:#a685d9}.cls.druid{border-right-color:#5fae8a}.cls.rogue{border-right-color:#c2523c}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:8px 0;font-size:16px}
+.kv dt{color:var(--gold);font-weight:600}
+.kv dd{margin:0}
+.loadout{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}
+.loadout div{background:#251c15;border:1px solid var(--line);border-radius:10px;padding:6px 4px;text-align:center;font-size:13.5px;line-height:1.35;min-height:54px;display:flex;align-items:center;justify-content:center}
+.loadout div.c{border-color:#6fa3d6}.loadout div.f{border-color:#a685d9}.loadout div.d{border-color:#c2523c}.loadout div.y{border-color:#e0b06a}
+.phase{border-right:4px solid var(--ember);padding:8px 14px;margin:10px 0;background:var(--card);border-radius:10px}
+.prio{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0}
+.prio .t{font-weight:700;color:#fff}
+.prio .meta{margin-top:4px}
+.size{display:inline-block;min-width:30px;text-align:center;border:1px solid var(--gold);color:var(--gold2);border-radius:6px;font-size:13px;font-weight:700;padding:0 6px;margin-left:6px}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.btnrow button{background:var(--card2);color:var(--gold2);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-family:inherit;font-size:15px;cursor:pointer}
+footer{color:var(--mute);text-align:center;padding:30px 16px;border-top:1px solid var(--line);font-size:14px}
+#totop{display:none;position:fixed;bottom:16px;left:16px;width:48px;height:48px;border-radius:50%;background:var(--gold);color:#1a140c;border:0;font-size:22px;box-shadow:0 4px 14px #0008;z-index:50}
+@media (min-width:1100px){
+ body{font-size:18px}
+ .hero h1{font-size:50px}
+ .hero{padding:60px 18px 40px}
+ main{max-width:900px}
+}
+</style>
+</head>
+<body>
+<div class="topbar"><button id="tocbtn" aria-label="תוכן עניינים">☰ תוכן</button><span class="ttl">Brackenwatch · תוכנית אב למערכת הקרב</span></div>
+<div id="shade"></div>
+<nav id="toc">
+<b>תוכן עניינים</b>
+<a href="#s0">מקרא: סטטוס ומקורות</a>
+<a href="#s1">1. תקציר: עמודי התווך של הקרב</a>
+<a href="#s2">2. השוואה עמוקה: Elden Ring, Mortal Shell 2, Hogwarts Legacy</a>
+<a class="sub" href="#s2-games">פרופיל של שלושת המשחקים</a>
+<a class="sub" href="#s2-mech">אחת-עשרה מכניקות, אחת אחרי השנייה</a>
+<a href="#s3">3. מודל הקרב שלנו</a>
+<a class="sub" href="#s3-sm">מכונת המצבים</a>
+<a class="sub" href="#s3-res">משאבים ופסים</a>
+<a class="sub" href="#s3-num">המספרים</a>
+<a class="sub" href="#s3-time">חלונות תזמון</a>
+<a class="sub" href="#s3-tell">צבעי טלגרף</a>
+<a class="sub" href="#s3-feel">תחושת המכה</a>
+<a class="sub" href="#s3-cls">שש הכיתות</a>
+<a href="#s4">4. שחקן יחיד מול MMO</a>
+<a class="sub" href="#s4-scale">סקלה: לבד, קבוצה, ריד</a>
+<a class="sub" href="#s4-roles">תפקידים בלי לאבד action</a>
+<a class="sub" href="#s4-net">השהיה וסמכות שרת</a>
+<a href="#s5">5. אויבים ובוסים</a>
+<a href="#s6">6. התקדמות סביב הקרב: כלכלה, מסחר, חישול, בית, גילדות</a>
+<a href="#s7">7. שליטה במגע בטלפון</a>
+<a href="#s8">8. מפת דרכים P1 עד P5</a>
+<a href="#s9">9. מה לא אומת, ומקורות</a>
+</nav>
+
+<header class="hero">
+<svg class="emb" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#e0b06a" stroke-width="4"><path d="M100 10 L120 60 L100 190 L80 60 Z"/><path d="M40 70 H160"/><circle cx="100" cy="70" r="26"/><path d="M60 120 Q100 150 140 120"/></g></svg>
+<div class="in">
+<div class="kicker">BRACKENWATCH · תוכנית אב · 13.12.2026</div>
+<h1>מערכת הקרב: אבן הפינה של המשחק</h1>
+<p>איך בונים קרב כבד, קריא ומעניש ברמה של Elden Ring ו-Mortal Shell 2, עם הגיוון והקומבו של הכשפים ב-Hogwarts Legacy, כך שיעבוד גם לבד וגם בקבוצה, בדנג'ן ובריד של גילדה. ואיך כל שאר המשחק (כלכלה, מסחר, סקילים, חישול, בית) נבנה סביבו ומזין אותו.</p>
+<span class="pill">6 כיתות</span><span class="pill">3 משחקי ייחוס</span><span class="pill">14 תרשימים</span><span class="pill">P1–P5</span>
+</div>
+</header>
+
+<main>
+<div class="btnrow"><button id="openall">פתח את כל הסעיפים</button><button id="closeall">סגור הכול</button></div>
+
+<!-- ============ 0 ============ -->
+<details class="sec" id="s0" open>
+<summary><h2>מקרא: סטטוס ומקורות</h2></summary>
+<p>כל מערכת בתוכנית מסומנת לפי מה שבאמת קיים היום בקוד של Brackenwatch (נבדק ב-<span class="ltr">zone.py</span>, <span class="ltr">content/*.py</span>, <span class="ltr">public/*.js</span>, <span class="ltr">trade.py</span>, <span class="ltr">collection.py</span>, <span class="ltr">instances.py</span>, ב-<span class="ltr">test_stagger41.py</span> וב-80 הקומיטים האחרונים):</p>
+<p><span class="tag ok">קיים</span> עובד בקוד היום. <span class="tag mid">חלקי</span> יש בסיס, אבל לא כמו שמוצע כאן. <span class="tag no">חסר</span> לא קיים בכלל.</p>
+<p>לגבי עובדות על משחקים אחרים: <span class="v">✓ מאומת</span> = נמצא במקור (ויקי קהילה, ביקורת, הודעה רשמית). <span class="h">≈ הסקה</span> = הצעה או מספר שלי, נקודת פתיחה לכיוונון. כמעט כל המספרים שמוצעים ל-Brackenwatch הם הסקה, אלא אם כתוב שהם כבר בקוד.</p>
+<p class="small">המסמך ממשיך את המחקר מ-13.12 (<span class="ltr">Combat_MS2_Research</span>) ואת מחקר השימור מ-11.12 (<span class="ltr">Retention_Research_Site</span>), ומוסיף את Hogwarts Legacy, את ה-co-op של Elden Ring, ואת כל צד ה-MMO.</p>
+</details>
+
+<!-- ============ 1 ============ -->
+<details class="sec" id="s1" open>
+<summary><h2><span class="n">1</span>תקציר: עמודי התווך של הקרב</h2></summary>
+<p class="lead">שבעה עקרונות. כל מערכת בהמשך המסמך צריכה לשרת לפחות אחד מהם, ואסור לה לשבור אף אחד.</p>
+
+<div class="card pillar"><div class="ic">I</div><div><b>משקל ומחויבות</b><p>כל מכה היא החלטה. יש wind-up, active ו-recovery, והסיבוב נעצר כשהמכה יוצאת. מכה כבדה לא נקטעת (hyperarmor), אבל משאירה אותך פתוח. זה ה-DNA של Elden Ring.</p></div></div>
+<div class="card pillar"><div class="ic">II</div><div><b>קריאות לפני הכול</b><p>כל התקפת אויב מודיעה מראש מה עושים מולה: <b style="color:#e0b06a">זהב</b> = אפשר לעשות parry, <b style="color:#e05a40">אדום</b> = רק roll, <b style="color:#a685d9">סגול</b> = קסם שאפשר להחזיר. ב-MMO עם 20 שחקנים על המסך, צבע וצליל מנצחים אנימציה עדינה.</p></div></div>
+<div class="card pillar"><div class="ic">III</div><div><b>ספוג, העניש, החלם</b><p>הלקח של Mortal Shell: ההגנה הטובה היא פעולה אקטיבית (Bulwark, parry, Ward), והאגרסיביות מחזירה משאבים (Resolve, חיים מ-Riposte). לא "להתגלגל ולחכות לסטמינה".</p></div></div>
+<div class="card pillar"><div class="ic">IV</div><div><b>Break ואז Riposte</b><p>לכל אויב יש פס Break גלוי. כל מכה טובה ממלאת אותו, וכשהוא מתמלא מגיע רגע השיא: האויב כורע, ומכה אחת עושה פי 3. זה נותן מטרה לכל לחיצה, גם בקבוצה.</p></div></div>
+<div class="card pillar"><div class="ic">V</div><div><b>שני מודלים של עונש</b><p>לוחם בשריון סופג ונזרק לאחור (Plate, stagger). מטיל לחשים לא נזרק, אבל מאבד את הלחש (Ward, קטיעה). שש הכיתות מרגישות שונה כבר ברמת המכה שהן חוטפות.</p></div></div>
+<div class="card pillar"><div class="ic">VI</div><div><b>אותו קרב לבד ובקבוצה</b><p>אין "מצב MMO" נפרד. אותם חלונות, אותם צבעים, אותו Break. מה שמשתנה בקבוצה: האויב רחב יותר (Break משותף, איומים, מכניקות לכמה שחקנים), והתפקידים נבנים מתוך ה-action, לא מתוך טבלה.</p></div></div>
+<div class="card pillar"><div class="ic">VII</div><div><b>כל מערכת מזינה את הקרב</b><p>הנפח חושל את החרב שלך, הבית שלך מחזיק את השריון, השוק קובע כמה עולה Riposte שנכשל (תיקון), והגילדה פותחת את הריד. כלכלה בלי קרב היא גיליון אקסל. קרב בלי כלכלה נגמר אחרי 40 שעות.</p></div></div>
+
+<h3>מה כבר יש בקוד היום</h3>
+<div class="grid two">
+<div class="stat"><div class="v">6 כיתות</div><div class="l">Knight, Mage, Hunter, Warlock, Druid (Bear, Cat, Eagle), Rogue (בסיסי: קומבו אחד) <span class="tag ok">קיים</span></div></div>
+<div class="stat"><div class="v"><span class="ltr">280 ms</span></div><div class="l">חלון parry מרגע הרמת השמירה, ואחריו Riposte כפול ל-1.8 שנ' (<span class="ltr">PARRY_WINDOW</span>) <span class="tag ok">קיים</span></div></div>
+<div class="stat"><div class="v"><span class="ltr">30–420 ms</span></div><div class="l">i-frames בתוך roll של 580ms שעולה 18 סטמינה <span class="tag ok">קיים</span></div></div>
+<div class="stat"><div class="v">Posture</div><div class="l">פס Posture לאויבים (<span class="ltr">40 + 0.55×HP</span>, בוס ×1.6), שבירה של 2.8 שנ' (בוס 1.8) וסיום. מופיע מתחת לפס החיים <span class="tag mid">חלקי</span></div></div>
+<div class="stat"><div class="v">Stagger + Crush</div><div class="l">מכה כבדה או פצע של 12%+ מעיפים לוחם ל-0.5–0.9 שנ'. Crush אדום שאי אפשר לחסום, heavy בזהב שאפשר ל-parry (<span class="ltr">bc9af52</span>) <span class="tag ok">קיים</span></div></div>
+<div class="stat"><div class="v"><span class="ltr">20 Hz</span></div><div class="l">שרת סמכותי בקצב 20 טיקים לשנייה, snapshot כל טיק שני (10Hz), input buffer של 0.4 שנ' <span class="tag ok">קיים</span></div></div>
+<div class="stat"><div class="v">5 + ריד</div><div class="l">קבוצה עד 5, דנג'ן instanced (Sunken Crypts, Bell-Warden), ובוס ריד פתוח: Saint Veyra, the Drowned Abbess <span class="tag mid">חלקי</span></div></div>
+<div class="stat"><div class="v">כלכלה</div><div class="l">מסחר בין שחקנים, חותם יוצר על Fine/Master, שחיקה ותיקון, כרייה, כריתה, דיג, בישול, בקתות ב-7 שלבים, גילדות v1, Collection Log <span class="tag mid">חלקי</span></div></div>
+</div>
+
+<div class="card gold">
+<h4>שלוש ההחלטות הגדולות במסמך</h4>
+<ol>
+<li><b>Resolve במקום "התקפה עולה סטמינה" ללוחמים.</b> מכות light ו-heavy חינם. Roll, block ו-sprint עולים סטמינה. Resolve נבנה מפגיעות ומממן את היכולות הכבדות.</li>
+<li><b>Break גלוי ומשותף לכל הקבוצה.</b> זה מה שהופך 5 שחקנים שמכים לבד ל-5 שחקנים שעובדים יחד: הטנק מחזיק, ה-DPS ממלאים Break, וכולם מתזמנים את ה-Riposte.</li>
+<li><b>ערכות לחשים בסגנון Hogwarts</b> (שתי ערכות של 4, החלפה מהירה) <b>וקומבו בין "בתים"</b> לכשפים, במקום GCD אחיד של WoW. כך מטיל לחשים משחק action ולא סיבוב.</li>
+</ol>
+</div>
+</details>
+
+<!-- ============ 2 ============ -->
+<details class="sec" id="s2" open>
+<summary><h2><span class="n">2</span>השוואה עמוקה: מה לוקחים מכל משחק</h2></summary>
+<p class="lead">שלושה משחקים, שלוש פילוסופיות. Elden Ring מנהל משאב ומתחמק, Mortal Shell 2 סופג ומעניש, ו-Hogwarts Legacy מגוון ומשלב לחשים. בכל מכניקה בודקים מה כל אחד עושה, מה לוקחים, ומה אנחנו יכולים לעשות טוב יותר בגלל שאנחנו MMO.</p>
+
+<h3 id="s2-games">פרופיל של שלושת המשחקים</h3>
+<div class="grid">
+<div class="card"><h4><span class="g er" style="padding:0 8px;border-radius:6px">ER</span> Elden Ring (FromSoftware, 2022)</h4>
+<p><b>הליבה:</b> סטמינה לכל פעולה, roll עם i-frames כהגנה ראשית, Stance נסתר לאויבים ש"נשבר" ומוביל ל-critical. בילדים נבנים מנשק, Ashes of War (יכולת על הנשק שעולה FP) ו-Spirit Ashes (זימונים). Co-op מוגבל: מזמנים עד 2 שחקנים, והבוס מקבל יותר חיים <span class="v">✓</span>.</p>
+<p><b>החוזקה:</b> כל מכה מרגישה מחויבת. בוסים שמלמדים אותך תבנית. <b>החולשה ל-MMO:</b> קריאות. Stance נסתר, ו-roll כפתרון לכל דבר לא מייצר תפקידים בקבוצה.</p></div>
+<div class="card"><h4><span class="g ms" style="padding:0 8px;border-radius:6px">MS2</span> Mortal Shell II (Cold Symmetry, 20.08.2026)</h4>
+<p><b>הליבה:</b> אין stamina bar <span class="v">✓</span>. Harden הופך אותך לאבן ומבטל מכה אחת, גם באמצע swing, והמכה ממשיכה אחריו <span class="v">✓</span>. Shells הם גופות שאתה מאכלס, כל אחד עם יכולות משלו, ומכה חזקה יכולה לזרוק אותך החוצה <span class="v">✓</span>. Resolve, Break bar גלוי וטלגרף אדום/צהוב מופיעים במחקר הקודם, אבל לא אומתו מחדש <span class="h">≈</span>.</p>
+<p><b>החוזקה:</b> "לספוג ולהחזיר" כפעולה. אגרסיביות מתוגמלת. <b>החולשה:</b> משחק יחיד בלבד, בלי co-op <span class="v">✓</span>. תלונות על בוסים ש"מספאמים" מכות שאי אפשר לחסום ועל ספוגי נזק בסוף.</p></div>
+<div class="card"><h4><span class="g hl" style="padding:0 8px;border-radius:6px">HL</span> Hogwarts Legacy (Avalanche, 2023)</h4>
+<p><b>הליבה:</b> Basic Cast חינם, ו-4 לחשים ב"יהלום" אחד, עד 4 יהלומים (16 לחשים) עם החלפה בלחיצה <span class="v">✓</span>. לחשים בצבעים: Control צהוב, Force סגול, Damage אדום <span class="v">✓</span>. מגיני אויב צבועים, ורק לחש מאותו צבע שובר אותם <span class="v">✓</span>. Protego חוסם, חסימה מושלמת מחזירה, החזקה מוציאה Stupefy נגדי <span class="v">✓</span>. הילה כתומה/צהובה מעל הראש = אפשר לחסום, אדומה עם קוצים = חובה להתחמק <span class="v">✓</span>. מונה קומבו (10+ פגיעות) ממלא את Ancient Magic לסיומות ענק <span class="v">✓</span>.</p>
+<p><b>החוזקה:</b> גיוון וכיף מיידי, "סייף מטווח". <b>החולשה:</b> קל מדי גם בקושי הכי גבוה, מעט סוגי אויבים, בוסים חוזרים עם שתי תבניות <span class="v">✓</span>.</p></div>
+</div>
+
+<figure>
+<svg viewBox="0 0 420 330" role="img" aria-label="מפת שלושת המשחקים">
+<rect width="420" height="330" fill="#120e0b"/>
+<text x="210" y="24" fill="#f3d39a" font-size="17" text-anchor="middle" font-family="Georgia">איפה כל משחק יושב</text>
+<line x1="40" y1="290" x2="400" y2="290" stroke="#5a4636" stroke-width="2"/>
+<line x1="40" y1="290" x2="40" y2="44" stroke="#5a4636" stroke-width="2"/>
+<text x="400" y="314" fill="#a89a88" font-size="14" text-anchor="start">ספיגה</text><text x="44" y="314" fill="#a89a88" font-size="14" text-anchor="end">התחמקות</text>
+<text x="20" y="60" fill="#a89a88" font-size="13" text-anchor="middle" transform="rotate(-90 20 60)">משקל</text><text x="20" y="250" fill="#a89a88" font-size="13" text-anchor="middle" transform="rotate(-90 20 250)">מגוון</text>
+<circle cx="140" cy="90" r="34" fill="#2b2617" stroke="#e9d08a" stroke-width="2"/><text x="140" y="95" fill="#e9d08a" font-size="16" text-anchor="middle" font-weight="700">ER</text>
+<circle cx="330" cy="80" r="34" fill="#2a1a1a" stroke="#e79a8a" stroke-width="2"/><text x="330" y="85" fill="#e79a8a" font-size="16" text-anchor="middle" font-weight="700">MS2</text>
+<circle cx="110" cy="235" r="34" fill="#1c2236" stroke="#9fb8f0" stroke-width="2"/><text x="110" y="240" fill="#9fb8f0" font-size="16" text-anchor="middle" font-weight="700">HL</text>
+<circle cx="245" cy="160" r="62" fill="#14190f" stroke="#a9db8f" stroke-width="3" stroke-dasharray="6 4"/>
+<text x="245" y="152" fill="#a9db8f" font-size="14" text-anchor="middle" font-weight="700">Brackenwatch</text>
+<text x="245" y="172" fill="#a9db8f" font-size="11.5" text-anchor="middle">לוחמים ימינה</text><text x="245" y="188" fill="#a9db8f" font-size="11.5" text-anchor="middle">כשפים שמאלה</text>
+<path d="M196 124 L168 108" stroke="#a9db8f" stroke-width="1.5" marker-end="url(#ar)"/>
+<path d="M290 118 L308 106" stroke="#a9db8f" stroke-width="1.5" marker-end="url(#ar)"/>
+<path d="M195 196 L140 225" stroke="#a9db8f" stroke-width="1.5" marker-end="url(#ar)"/>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#a9db8f"/></marker></defs>
+</svg>
+<figcaption><b>תרשים 1.</b> הכיוון: Knight ו-Druid בצורת Bear קרובים ל-MS2 (ספיגה), Rogue ו-Hunter קרובים ל-ER (התחמקות ותזמון), Mage, Warlock ו-Druid המטיל קרובים ל-HL (גיוון וקומבו). <span class="mock">סכמה</span></figcaption>
+</figure>
+
+<h3 id="s2-mech">אחת-עשרה מכניקות, אחת אחרי השנייה</h3>
+<p class="small">בכל כרטיס: מה עושה כל משחק, מה עושים אצלנו היום (<span class="g bw" style="padding:0 6px;border-radius:5px">BW</span>), מה לוקחים, ומה משפרים ולמה.</p>
+
+<div class="cmp"><header><b>1. סטמינה</b><span class="tag mid">חלקי</span></header>
+<div class="row"><span class="g er">ER</span>כל התקפה, roll, block ו-sprint עולים סטמינה. כשהיא נגמרת אתה לא יכול להגן. זה מה שמגביל ספאם <span class="v">✓</span>.</div>
+<div class="row"><span class="g ms">MS2</span>אין stamina bar בכלל <span class="v">✓</span>. המגבלה עוברת לענישה של אויבים ול-cooldown על ההגנות. Shacknews: זה לא הפך את המשחק לקל.</div>
+<div class="row"><span class="g hl">HL</span>אין סטמינה. המגבלה היא cooldown לכל לחש, וזה מחייב להחליף לחשים.</div>
+<div class="row"><span class="g bw">BW</span>Knight 110, Hunter 100, Druid 100, Rogue 120. כל התקפה עולה (Slash 9, Heavy 18, Whirlwind 30). ל-Mage ול-Warlock אין סטמינה מאז R30 (לבקשת תומס), והם על מאנה בלבד.</div>
+<div class="take"><b>לוקחים:</b> מ-ER את הסטמינה כמשאב של <b>הגנה ותנועה</b> (roll, block, sprint). מ-MS2 את החירות לתקוף.</div>
+<div class="imp"><b>משפרים:</b> מכות light ו-heavy בסיסיות לא עולות סטמינה. במקום זה הן בונות <b>Resolve</b>, שמממן את היכולות מהגלגל. כך מי שתוקף נשאר עם כלים, ומי שמתגלגל בלי סוף נשאר בלי סטמינה ל-block. <b>למה:</b> ב-MMO שחקן נלחם 3 שעות רצוף. "מכה, מחכה לפס" הופך ללולאה משעממת. ב-ER זה עובד כי קרב נמשך 40 שניות.</div>
+</div>
+
+<div class="cmp"><header><b>2. Poise, Stance ו-Break</b><span class="tag mid">חלקי</span></header>
+<div class="row"><span class="g er">ER</span>Stance נסתר: 15–65 לאויב רגיל, 80–120 לבוס (Radahn 200). מתחדש 13 לשנייה אחרי השהיה של Stance÷13 שניות. מכה charged או jump heavy נותנת פי 2–3 Stance. כשהוא נשבר: critical riposte <span class="v">✓</span>.</div>
+<div class="row"><span class="g ms">MS2</span>לפי המחקר הקודם: Break bar גלוי מעל האויב, מתמלא מרצף מכות, parry ו-Harden מושלם. בוסים נשברים לאט <span class="h">≈</span>. ביקורות מדברות על "stagger bar" <span class="v">✓</span>.</div>
+<div class="row"><span class="g hl">HL</span>אין posture. במקום זה: מגינים צבעוניים שצריך לשבור בלחש מהצבע הנכון, ואחר כך האויב חשוף <span class="v">✓</span>.</div>
+<div class="row"><span class="g bw">BW</span>יש Posture לאויבים (<span class="ltr">40 + 0.55×maxHP</span>, ×1.2 עלית, ×1.6 בוס). Parry מוסיף 40–60% (22% בבוס). מלא = שבור ל-2.8 שנ' (בוס 1.8) וסיום. פס מתחת לפס החיים.</div>
+<div class="take"><b>לוקחים:</b> את נוסחת ה-regen של ER (השהיה ואז 13/שנ', אצלנו באחוזים), את הטבלה "charged ו-jump = פי 2–3", ואת הפס הגלוי של MS2.</div>
+<div class="imp"><b>משפרים:</b> (1) <b>Break משותף לקבוצה</b> עם תרומה גלויה לכל שחקן. (2) "מגיני צבע" של HL מתורגמים ל-<b>Wards של אויבים</b> לפי בית קסם (אש, כפור, צל, טבע), שה-Mage וה-Warlock שוברים. (3) Riposte שמחזיר Resolve וחיים. <b>למה:</b> ב-ER ה-Stance נסתר כי אתה לבד ולומד את הבוס. בקבוצה של 5 חייבים לראות מתי לתזמן.</div>
+</div>
+
+<div class="cmp"><header><b>3. Parry, Guard ו-Guard Counter</b><span class="tag mid">חלקי</span></header>
+<div class="row"><span class="g er">ER</span>Buckler: חלון של 5 פריימים (כ-0.17 שנ'), שאר המגינים ארוכים יותר. Guard counter: block ואז heavy מיד, מהיר ועם Stance כבד <span class="v">✓</span>.</div>
+<div class="row"><span class="g ms">MS2</span>Harden מבטל מכה אחת. Harden מדויק מתרענן וממלא את פס ה-stagger, והצלחות חוזרות פותחות Riposte חזק <span class="v">✓</span>. תלונות על השהיה ב-parry.</div>
+<div class="row"><span class="g hl">HL</span>Protego חוסם לחשים וגם melee. חסימה מושלמת פוגעת בתוקף ומחזירה פרוג'קטילים. החזקה = Stupefy נגדי שמהמם <span class="v">✓</span>.</div>
+<div class="row"><span class="g bw">BW</span>Parry ב-280ms מהרמת השמירה (מול 4.5 מ', בקשת של ±80° מלפנים), מהמם 1.3 שנ' (בוס 0.6), Riposte ×2 ל-1.8 שנ'. Block: Sword&amp;Shield עוצר 80% (heavy 40%), Longsword 50% (heavy 20%). Crush אדום עובר הכול.</div>
+<div class="take"><b>לוקחים:</b> Guard Counter של ER ל-Knight ("הכפתור הכי מספק במשחק"), Harden של MS2 כיכולת Bulwark, ואת ה-Protego/Stupefy של HL לכשפים (טאפ = חסימה, החזקה = נגד).</div>
+<div class="imp"><b>משפרים:</b> חלון parry בשתי דרגות: <b>Perfect</b> (0–160ms) ו-<b>Late</b> (160–300ms, חסימה מלאה בלי Riposte). <b>פיצוי השהיה</b> בשרת של עד 120ms. <b>Parry רצוף</b> עם recovery קצר (התלונה על MS2). <b>למה:</b> בדפדפן, ב-100ms פינג, חלון של 170ms כמו ב-Buckler פשוט לא קיים לשחקן.</div>
+</div>
+
+<div class="cmp"><header><b>4. Dodge ו-i-frames</b><span class="tag ok">קיים</span></header>
+<div class="row"><span class="g er">ER</span>i-frames לפי משקל: בערך 13 פריימים ב-light/medium, פחות ב-heavy, ומעל 100% עומס אין roll <span class="v">✓</span>. ההגנה הראשית.</div>
+<div class="row"><span class="g ms">MS2</span>Dodge בלי עלות. Tiel מתגמל perfect dodge בהיעלמות <span class="v">✓</span>. מדריכים ממליצים לא לספאם, כי Harden ו-parry עושים את העבודה.</div>
+<div class="row"><span class="g hl">HL</span>Roll על כפתור אחד, חובה מול הילה אדומה. Talent "Evasion Absorption": התחמקות ממכה שאי אפשר לחסום ממלאת Ancient Magic <span class="v">✓</span>.</div>
+<div class="row"><span class="g bw">BW</span>Roll של 0.58 שנ', i-frames ב-0.03–0.42, מהירות 7.4 מ'/שנ', 18 סטמינה. Blink של Mage (7.5 מ') עם i-frames.</div>
+<div class="take"><b>לוקחים:</b> את המשקל של ER (שריון כבד = roll קצר יותר) ואת התגמול של HL ו-MS2 על perfect dodge.</div>
+<div class="imp"><b>משפרים:</b> <b>Perfect dodge</b> (המכה נכנסת ב-120ms האחרונות של ה-i-frames) נותן Resolve ו-crit מובטח ל-Rogue. 3 דרגות roll לפי שריון (390/330/260ms i-frames). <b>למה:</b> זה נותן ל-Rogue ול-Hunter זהות של "תזמון" בלי להפוך roll לכפתור הכול.</div>
+</div>
+
+<div class="cmp"><header><b>5. משקל המכה ו-Hitstop</b><span class="tag mid">חלקי</span></header>
+<div class="row"><span class="g er">ER</span>Hyperarmor ב-heavy. Stagger ברור. נקודה זוהרת לביקורתית <span class="v">✓</span>.</div>
+<div class="row"><span class="g ms">MS2</span>"Very chunky and deliberate". Heavy לא נעצר אחרי שהתחיל, אבל אפשר לבטל ל-Harden. Gore מחזק את התחושה <span class="v">✓</span>. ערכי hitstop לא פורסמו.</div>
+<div class="row"><span class="g hl">HL</span>"קל" יחסית: הדגש על VFX, הרמה באוויר (Levioso, Accio) וג'אגלינג עם Basic Cast <span class="v">✓</span>.</div>
+<div class="row"><span class="g bw">BW</span>Stagger לשחקנים (R41), hyperarmor ב-heavy, whirlwind ו-charge, בעיטת מצלמה ופעימה אדומה. VFX חדשים לכל לחש (spellfx41). אין עדיין hitstop שיטתי לפי משקל.</div>
+<div class="take"><b>לוקחים:</b> hyperarmor של ER/MS2, hit-pose ו-cross-fade אפס של God of War, ג'אגלינג קל של HL ל-Mage.</div>
+<div class="imp"><b>משפרים:</b> טבלת hitstop קבועה לפי משקל (45/110/180ms, תקרה 200ms), <b>בצד הלקוח בלבד</b> כדי לא לשבור סנכרון. רעידה חזקה יותר לנפגע מלתוקף (Sakurai). <b>למה:</b> זה ההבדל הכי גדול בתחושה, במאמץ הכי קטן.</div>
+</div>
+
+<div class="cmp"><header><b>6. טלגרף של אויבים</b><span class="tag ok">קיים</span></header>
+<div class="row"><span class="g er">ER</span>אין צבעים. קוראים את האנימציה, ו-delayed attacks מכוונים לשבור תזמון <span class="v">✓</span>.</div>
+<div class="row"><span class="g ms">MS2</span>לפי המחקר הקודם: אדום = לא חסים, צהוב = parry <span class="h">≈</span>.</div>
+<div class="row"><span class="g hl">HL</span>הילה מעל ראש השחקן: כתום/צהוב = אפשר Protego, אדום עם קוצים = חובה roll <span class="v">✓</span>.</div>
+<div class="row"><span class="g bw">BW</span>Crush אדום (רק roll), heavy בזהב (parry), מ-R41.</div>
+<div class="take"><b>לוקחים:</b> את ההילה של HL <b>מעל השחקן המאוים</b>, לא רק על האויב. בקבוצה זה מה שאומר לך "המכה הזאת אליך".</div>
+<div class="imp"><b>משפרים:</b> 4 צבעים + צליל לכל צבע + עיגול/קונוס על הקרקע לכל AoE. <b>למה:</b> ב-ER אתה מסתכל על בוס אחד. בריד יש 20 שחקנים ו-VFX בכל מקום. צבע וצליל הם הדבר היחיד שחודר.</div>
+</div>
+
+<div class="cmp"><header><b>7. מגוון בילדים</b><span class="tag mid">חלקי</span></header>
+<div class="row"><span class="g er">ER</span>כל נשק, כל Ash of War, כל לחש פתוחים לכל דמות לפי סטטים. מגוון עצום <span class="v">✓</span>.</div>
+<div class="row"><span class="g ms">MS2</span>8 Shells, כל אחד עם עץ משלו, ו-Seals שמחליפים את סוג ההגנה (guard, parry, harden) <span class="h">≈</span>.</div>
+<div class="row"><span class="g hl">HL</span>48 talents ב-5 עצים, וההחלטה האמיתית היא אילו 16 לחשים לשים ב-4 יהלומים <span class="v">✓</span>. GameSpot: בפועל נתקעים ב-4.</div>
+<div class="row"><span class="g bw">BW</span>3 עצי talents לכל כיתה (WoW Classic), talents שמעניקים יכולות לגלגל. Knight עם שתי עמדות (Sword&amp;Shield / Longsword).</div>
+<div class="take"><b>לוקחים:</b> את ה-Seals של MS2 כ"<b>בחירת הגנה</b>" לכל כיתה (שתי אפשרויות), ואת היהלומים של HL כ-<b>שתי ערכות של 4</b>.</div>
+<div class="imp"><b>משפרים:</b> קומבו בין בתים (Ice ואז Lightning = Shatter) שמתגמל גיוון, כדי שלא ייתקעו ב-4 לחשים. בילדים נבנים גם מציוד: חותם הנפח ו-affixes שמשנים יכולת, לא רק מספרים.</div>
+</div>
+
+<div class="cmp"><header><b>8. קסם</b><span class="tag mid">חלקי</span></header>
+<div class="row"><span class="g er">ER</span>FP, קטיעה בקלות, catalyst. מטילים במקום, בסיכון <span class="v">✓</span>.</div>
+<div class="row"><span class="g ms">MS2</span>Proxima: ברק מטווח שמושך אויבים קלים או מזנק לכבדים <span class="h">≈</span>.</div>
+<div class="row"><span class="g hl">HL</span>הכי טוב בתחום: Basic Cast, Levioso ו-Accio לשליטה, Confringo ו-Bombarda לנזק, Ancient Magic לסיום. קומבו מונה פגיעות <span class="v">✓</span>.</div>
+<div class="row"><span class="g bw">BW</span>Mage עם 12+ לחשים (Fireball טעון, Ice Lance, Nova, Lightning שרשרת, Meteor, Blink) ו-Grimoire. Warlock עם curses, Drain כ-channel ושדים. Druid עם Wrath, Moonfire, Starfall.</div>
+<div class="take"><b>לוקחים:</b> את בתי הצבע של HL, את מונה הקומבו, ואת שבירת המגן בצבע הנכון.</div>
+<div class="imp"><b>משפרים:</b> Ward לכשף (מגן שמתחדש), cast בתנועה רק ללחשים מהירים, ו"Arcane Surge" במקום Ancient Magic: פס שמתמלא מקומבו בין בתים ופותח סיומת. <b>למה:</b> ב-HL אין עונש על טעות. אצלנו לחש כבד מחייב commit, כמו מכת heavy.</div>
+</div>
+
+<div class="cmp"><header><b>9. Lock-on ומצלמה</b><span class="tag ok">קיים</span></header>
+<div class="row"><span class="g er">ER</span>Lock-on קשיח עם החלפה, מצלמה מתמקדת בבוס <span class="v">✓</span>.</div>
+<div class="row"><span class="g ms">MS2</span>Lock-on בסגנון Souls.</div>
+<div class="row"><span class="g hl">HL</span>Soft-target אוטומטי לפי כיוון המצלמה, ואפשר לנעול. מתאים לכמה אויבים בבת אחת.</div>
+<div class="row"><span class="g bw">BW</span>F / Tab / קליק נועלים, Tab מחליף, טבעת מטרה (<span class="ltr">targeting.js</span>).</div>
+<div class="take"><b>לוקחים:</b> soft-target של HL כברירת מחדל (חיוני בטלפון), lock קשיח של ER לבוסים.</div>
+<div class="imp"><b>משפרים:</b> "נעילה חכמה" בקבוצה: עדיפות לאויב שתוקף אותך או את המרפא, ולא לזה הכי קרוב. למרפאים: נעילה על חבר קבוצה (Shift+Tab).</div>
+</div>
+
+<div class="cmp"><header><b>10. עיצוב בוסים</b><span class="tag mid">חלקי</span></header>
+<div class="row"><span class="g er">ER</span>שלבים, delayed attacks, תבניות שלומדים. בוסים ארוכים ומפורסמים (Malenia, Radahn) <span class="v">✓</span>.</div>
+<div class="row"><span class="g ms">MS2</span>ביקורות: חלק מהבוסים "unsatisfying" ו"מספאמים" unblockables <span class="h">≈</span>.</div>
+<div class="row"><span class="g hl">HL</span>בוסים חלשים וחוזרים, שתי תבניות, אסטרטגיה אחת לכולם <span class="v">✓</span>.</div>
+<div class="row"><span class="g bw">BW</span>Old Grizzlehide (Bear, רמה 6), The Thing in the Barrow, The Bell-Warden בדנג'ן, ו-Saint Veyra בריד (פעמון, slam, הסתערות במדרגות, enrage ב-30%).</div>
+<div class="take"><b>לוקחים:</b> שלבים ו-delayed attacks מ-ER. את הכלל "לכל בוס שאלה אחת חדשה".</div>
+<div class="imp"><b>משפרים:</b> מכניקות שמחייבות <b>תפקידים</b> (מישהו מחזיק, מישהו שובר מגן צבע, מישהו מטפל בתוספות), ושיעור unblockable מוגבל: לכל היותר 1 מכל 4 מכות. ראו סעיף 5.</div>
+</div>
+
+<div class="cmp"><header><b>11. Co-op ו-multiplayer</b><span class="tag mid">חלקי</span></header>
+<div class="row"><span class="g er">ER</span>עד 2 שחקנים מזומנים. החיים של בוס עולים פי 1.6 עם שחקן נוסף ופי 2.3 עם שניים, ונזק ה-Stance שהוא מקבל יורד. Spirit Ashes לא מעלים חיים <span class="v">✓</span>. Nightreign (2025): בנוי ל-3 שחקנים, מחיים חבר על ידי מכות עליו, וכל נפילה הופכת את ההחייאה לקשה יותר <span class="v">✓</span>.</div>
+<div class="row"><span class="g ms">MS2</span>אין co-op. משחק יחיד בלבד <span class="v">✓</span>.</div>
+<div class="row"><span class="g hl">HL</span>אין multiplayer.</div>
+<div class="row"><span class="g bw">BW</span>קבוצה עד 5 (45 מ'), שמירת מקום ל-10 דק' בהתנתקות, XP משותף, threat של WoW (Knight ×1.5–2 + בונוס קבוע, חיות טנק ×2.5), דנג'ן instanced לכל קבוצה, ריד בעולם הפתוח.</div>
+<div class="take"><b>לוקחים:</b> את טבלת הסקלה של ER (חיים עולים, Stance damage יורד) ואת ההחייאה של Nightreign.</div>
+<div class="imp"><b>משפרים:</b> זה המקום שבו אנחנו יכולים להיות טובים מכולם, כי אף אחד מהשלושה לא בנוי לזה. Break משותף, Riposte משותף ("Execution" כשכמה שחקנים מכים יחד), תפקידים מתוך action, וריד שבו כל מכה עדיין מורגשת. ראו סעיף 4.</div>
+</div>
+</details>
+
+<!-- ============ 3 ============ -->
+<details class="sec" id="s3" open>
+<summary><h2><span class="n">3</span>מודל הקרב שלנו</h2></summary>
+<p class="lead">כאן ההצעה עצמה, עם מספרים. מה שכבר בקוד מסומן כך. כל השאר הוא נקודת פתיחה לכיוונון בבדיקות A/B (כמו <span class="ltr">?tell40</span> ו-<span class="ltr">BW_COMBAT40</span> שכבר משמשים היום).</p>
+
+<h3 id="s3-sm">3.1 מכונת המצבים של לוחם</h3>
+<p>כל פעולה בקרב, של שחקן וגם של אויב, עוברת באותה שרשרת: <b>Wind-up</b> (אפשר לבטל ל-roll ב-30% הראשונים, הדמות עוד מסתובבת), <b>Active</b> (המכה פוגעת, אין סיבוב), <b>Recovery</b> (פגיע, אבל input buffer קולט את הלחיצה הבאה). השרת כבר מנהל את זה היום דרך <span class="ltr">busy</span> ו-<span class="ltr">delay</span> לכל יכולת, ואת הבאפר דרך <span class="ltr">BUFFER_T=0.4</span> שנ'.</p>
+<figure>
+<svg viewBox="0 0 420 560" role="img" aria-label="מכונת מצבים">
+<defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e0b06a"/></marker>
+<marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e05a40"/></marker></defs>
+<rect width="420" height="560" fill="#120e0b"/>
+<g font-size="15" text-anchor="middle" font-family="Segoe UI,Arial">
+<rect x="150" y="16" width="120" height="44" rx="10" fill="#1f2a1a" stroke="#86b56f"/><text x="210" y="43" fill="#cfe9bf">Idle / תנועה</text>
+<rect x="20" y="110" width="120" height="48" rx="10" fill="#2a2017" stroke="#e0b06a"/><text x="80" y="131" fill="#f3d39a">Wind-up</text><text x="80" y="149" fill="#a89a88" font-size="12">מסתובב · ביטול ל-roll</text>
+<rect x="20" y="210" width="120" height="48" rx="10" fill="#3a2414" stroke="#d9733f"/><text x="80" y="231" fill="#ffd0b0">Active</text><text x="80" y="249" fill="#a89a88" font-size="12">פוגע · hyperarmor</text>
+<rect x="20" y="310" width="120" height="48" rx="10" fill="#2a2017" stroke="#e0b06a"/><text x="80" y="331" fill="#f3d39a">Recovery</text><text x="80" y="349" fill="#a89a88" font-size="12">פגיע · באפר 0.4 שנ'</text>
+<rect x="280" y="110" width="120" height="48" rx="10" fill="#17283a" stroke="#6fa3d6"/><text x="340" y="131" fill="#cfe1f5">Guard</text><text x="340" y="149" fill="#a89a88" font-size="12">סטמינה לכל חסימה</text>
+<rect x="280" y="210" width="120" height="48" rx="10" fill="#2b2617" stroke="#f3d39a" stroke-width="2"/><text x="340" y="231" fill="#f3d39a">Parry</text><text x="340" y="249" fill="#a89a88" font-size="12">0–160ms מושלם</text>
+<rect x="150" y="210" width="110" height="48" rx="10" fill="#1c2236" stroke="#9fb8f0"/><text x="205" y="231" fill="#cfe1f5">Roll</text><text x="205" y="249" fill="#a89a88" font-size="12">i-frames</text>
+<rect x="280" y="310" width="120" height="48" rx="10" fill="#3a1b16" stroke="#e05a40"/><text x="340" y="331" fill="#f6b3a3">Stagger</text><text x="340" y="349" fill="#a89a88" font-size="12">0.5–0.9 שנ'</text>
+<rect x="150" y="420" width="120" height="48" rx="10" fill="#2c2140" stroke="#a685d9"/><text x="210" y="441" fill="#dccbf7">Riposte</text><text x="210" y="459" fill="#a89a88" font-size="12">×3 · Resolve · חיים</text>
+<rect x="290" y="420" width="110" height="48" rx="10" fill="#3a1b16" stroke="#e05a40" stroke-dasharray="5 3"/><text x="345" y="441" fill="#f6b3a3">Exposed</text><text x="345" y="459" fill="#a89a88" font-size="12">Plate שבור</text>
+<rect x="20" y="420" width="110" height="48" rx="10" fill="#1f2a1a" stroke="#86b56f" stroke-dasharray="5 3"/><text x="75" y="441" fill="#cfe9bf">Bulwark</text><text x="75" y="459" fill="#a89a88" font-size="12">מבטל מכה</text>
+</g>
+<g fill="none" stroke="#e0b06a" stroke-width="1.8">
+<path d="M150 46 Q90 60 80 106" marker-end="url(#a2)"/>
+<path d="M80 158 V206" marker-end="url(#a2)"/>
+<path d="M80 258 V306" marker-end="url(#a2)"/>
+<path d="M20 334 Q2 200 8 110 Q14 38 146 38" marker-end="url(#a2)"/>
+<path d="M270 46 Q330 60 340 106" marker-end="url(#a2)"/>
+<path d="M340 158 V206" marker-end="url(#a2)"/>
+<path d="M210 62 V206" marker-end="url(#a2)"/>
+<path d="M284 252 Q242 330 228 416" marker-end="url(#a2)"/>
+<path d="M60 358 V416" marker-end="url(#a2)" stroke-dasharray="4 3"/>
+<path d="M130 444 H146" marker-end="url(#a2)"/>
+</g>
+<g fill="none" stroke="#e05a40" stroke-width="1.8">
+<path d="M140 134 Q220 170 284 320" marker-end="url(#a3)"/>
+<path d="M340 358 V416" marker-end="url(#a3)" stroke-dasharray="4 3"/>
+</g>
+<g font-size="12" fill="#a89a88" text-anchor="middle">
+<text x="210" y="500">זהב = מעבר רגיל · אדום = מכה שנכנסה (stagger אם לא ב-hyperarmor)</text>
+<text x="210" y="520">Bulwark אפשר להפעיל גם מתוך Wind-up ו-Recovery, והמכה ממשיכה</text>
+<text x="210" y="540">Parry מוצלח / Break מלא → Riposte</text>
+</g>
+</svg>
+<figcaption><b>תרשים 2.</b> מצבי הלוחם. Guard, Parry, Roll, Stagger ו-Riposte <span class="tag ok">קיים</span>. Bulwark ו-Exposed <span class="tag no">חסר</span>. ביטול wind-up ל-roll <span class="tag mid">חלקי</span>: היום roll באמצע swing נחסם (קומיט <span class="ltr">485e0a5</span> החזיר את בדיקת ה-commit).</figcaption>
+</figure>
+
+<h3 id="s3-res">3.2 משאבים ופסים</h3>
+<p>לכל כיתה ארבעה פסים לכל היותר על המסך. יותר מזה בטלפון כבר לא קריא.</p>
+<div class="tw"><table class="rt">
+<thead><tr><th>פס</th><th>מי</th><th>נבנה מ...</th><th>נשרף על...</th><th>סטטוס</th></tr></thead>
+<tbody>
+<tr><td>HP</td><td>כולם</td><td>ריפוי, Riposte (5–10%)</td><td>מכות</td><td><span class="tag ok">קיים</span></td></tr>
+<tr><td>Stamina</td><td>Knight, Hunter, Rogue, Druid בצורות</td><td>מתחדש כשלא חוסמים</td><td>Roll (18), block, sprint. <b>לא</b> מכות בסיס</td><td><span class="tag mid">חלקי</span> (היום גם מכות עולות)</td></tr>
+<tr><td>Mana</td><td>Mage, Warlock, Druid</td><td>מתחדש, Life Tap</td><td>לחשים</td><td><span class="tag ok">קיים</span></td></tr>
+<tr><td>Resolve</td><td>Knight, Rogue, Hunter, צורות Druid</td><td>כל פגיעה (+6), parry (+20), perfect dodge (+15)</td><td>יכולות כבדות מהגלגל</td><td><span class="tag no">חסר</span></td></tr>
+<tr><td>Plate</td><td>Knight, Bear</td><td>חוזר ב-8% לכל פגיעת melee שלך</td><td>מכות פוגעות בו קודם</td><td><span class="tag no">חסר</span></td></tr>
+<tr><td>Ward</td><td>Mage, Warlock, Druid מטיל</td><td>מתחדש אחרי 3 שנ' בלי פגיעה</td><td>מכות. נשבר = קטיעת cast</td><td><span class="tag mid">חלקי</span> (Ice Barrier, Warding Page כיכולות)</td></tr>
+<tr><td>Break (על אויב)</td><td>אויבים</td><td>מכות, parry, Bulwark, צבע נכון</td><td>מלא = Broken + Riposte</td><td><span class="tag mid">חלקי</span> (Posture קיים)</td></tr>
+</tbody></table></div>
+
+<figure>
+<svg viewBox="0 0 420 300" role="img" aria-label="מוקאפ פסים">
+<rect width="420" height="300" fill="#120e0b"/>
+<text x="210" y="24" fill="#f3d39a" font-size="16" text-anchor="middle" font-family="Georgia">הפסים של Knight מול עלית</text>
+<g font-size="13" fill="#a89a88">
+<text x="400" y="56" text-anchor="start">Plate</text><rect x="20" y="46" width="300" height="10" rx="3" fill="#2a2420"/><rect x="128" y="46" width="192" height="10" rx="3" fill="#b9c3cc"/>
+<text x="400" y="80" text-anchor="start">HP</text><rect x="20" y="68" width="300" height="16" rx="4" fill="#2a1512"/><rect x="60" y="68" width="260" height="16" rx="4" fill="#c2523c"/>
+<text x="400" y="104" text-anchor="start">Stamina</text><rect x="20" y="96" width="300" height="9" rx="3" fill="#1d2a17"/><rect x="110" y="96" width="210" height="9" rx="3" fill="#86b56f"/>
+<text x="400" y="126" text-anchor="start">Resolve</text>
+<g><rect x="250" y="116" width="70" height="12" rx="3" fill="#e0b06a"/><rect x="175" y="116" width="70" height="12" rx="3" fill="#e0b06a"/><rect x="100" y="116" width="70" height="12" rx="3" fill="#3a3016"/><rect x="136" y="116" width="34" height="12" rx="3" fill="#a07a3d"/><rect x="25" y="116" width="70" height="12" rx="3" fill="#3a3016"/></g>
+</g>
+<line x1="20" y1="150" x2="400" y2="150" stroke="#3b2f25"/>
+<text x="210" y="176" fill="#f6b3a3" font-size="15" text-anchor="middle">Grimtusk Orc · עלית · רמה 9</text>
+<rect x="60" y="186" width="300" height="14" rx="4" fill="#2a1512"/><rect x="185" y="186" width="175" height="14" rx="4" fill="#c2523c"/>
+<rect x="60" y="206" width="300" height="9" rx="3" fill="#2a2017"/><rect x="114" y="206" width="246" height="9" rx="3" fill="#f3d39a"/>
+<rect x="60" y="204" width="54" height="13" rx="3" fill="none" stroke="#fff" stroke-dasharray="3 2"/>
+<text x="210" y="236" fill="#f3d39a" font-size="13" text-anchor="middle">Break 82% · עוד מכה כבדה אחת</text>
+<g font-size="12" text-anchor="middle">
+<rect x="250" y="250" width="70" height="22" rx="6" fill="#3a3016"/><text x="285" y="265" fill="#e6c46a">אתה 41%</text>
+<rect x="175" y="250" width="70" height="22" rx="6" fill="#17283a"/><text x="210" y="265" fill="#8fbfec">Mage 27%</text>
+<rect x="100" y="250" width="70" height="22" rx="6" fill="#1f3219"/><text x="135" y="265" fill="#9fd486">Hunter 14%</text>
+</g>
+<text x="210" y="292" fill="#a89a88" font-size="12" text-anchor="middle">בקבוצה: תרומה לכל שחקן ל-Break, מתחת לפס</text>
+</svg>
+<figcaption><b>תרשים 3.</b> Plate (אפור) מעל HP. Resolve בקטעים של 25 (כל יכולת כבדה עולה קטע או שניים). פס Break זהוב, והקטע המקווקו הוא "מה שחסר לשבירה". הפסים מתמלאים מימין לשמאל, כמו הקריאה. <span class="mock">מוקאפ</span></figcaption>
+</figure>
+
+<details class="sub"><summary>איך Break מתחדש: הנוסחה של Elden Ring באחוזים</summary>
+<p>ב-ER ה-Stance מתחיל להתחדש אחרי <span class="ltr">Stance÷13</span> שניות בלי פגיעה, ואז 13 נקודות לשנייה <span class="v">✓</span>. אצלנו הפס באחוזים, ולכן: <b>השהיה של 2 שנ' לאויב רגיל, 3 לעלית, 4 לבוס</b>, ואז ירידה של 12% לשנייה. בקבוצה ההשהיה מתאפסת בכל מכה של <b>כל</b> שחקן. זה מתגמל לחץ רציף של קבוצה.</p>
+<figure>
+<svg viewBox="0 0 420 220" role="img" aria-label="גרף Break">
+<rect width="420" height="220" fill="#120e0b"/>
+<line x1="40" y1="180" x2="400" y2="180" stroke="#5a4636"/><line x1="40" y1="20" x2="40" y2="180" stroke="#5a4636"/>
+<text x="34" y="34" fill="#a89a88" font-size="12" text-anchor="start">100%</text><text x="34" y="182" fill="#a89a88" font-size="12" text-anchor="start">0</text>
+<polyline points="40,180 70,150 100,124 130,98 160,98 190,98 220,98 250,128 280,158 300,180" fill="none" stroke="#e0b06a" stroke-width="2.5"/>
+<polyline points="40,180 70,150 100,124 130,98 150,80 170,64 190,48 210,30" fill="none" stroke="#a685d9" stroke-width="2.5" stroke-dasharray="6 3"/>
+<line x1="40" y1="30" x2="400" y2="30" stroke="#e05a40" stroke-dasharray="4 3"/>
+<text x="396" y="46" fill="#f6b3a3" font-size="12" text-anchor="start">Broken: ‏2.8 שנ' ו-Riposte</text>
+<rect x="130" y="186" width="90" height="10" fill="#3a3016"/><text x="175" y="210" fill="#e6c46a" font-size="12" text-anchor="middle">השהיה (2 שנ')</text>
+<text x="300" y="120" fill="#e0b06a" font-size="12" text-anchor="end">לבד: הפס יורד</text>
+<text x="235" y="66" fill="#c8b2f0" font-size="12" text-anchor="end">קבוצה: נשבר</text>
+</svg>
+<figcaption><b>תרשים 4.</b> שחקן לבד שעוצר להתגלגל מאבד את ה-Break. קבוצה שמכה ברצף שוברת. <span class="mock">סכמה</span></figcaption>
+</figure>
+</details>
+
+<h3 id="s3-num">3.3 המספרים</h3>
+<h4>תנועה והגנה</h4>
+<div class="tw"><table class="rt">
+<thead><tr><th>פרמטר</th><th>היום בקוד</th><th>מוצע</th><th>הערה</th></tr></thead>
+<tbody>
+<tr><td>Roll: משך</td><td class="num">580 ms</td><td class="num">580 / 620 / 680 ms</td><td>לפי שריון: קל, בינוני, כבד</td></tr>
+<tr><td>Roll: i-frames</td><td class="num">30–420 ms</td><td class="num">390 / 330 / 260 ms</td><td>כמו ER: שריון כבד = פחות <span class="v">✓</span></td></tr>
+<tr><td>Roll: עלות</td><td>18 סטמינה</td><td>16 / 18 / 22</td><td></td></tr>
+<tr><td>Perfect dodge</td><td>אין</td><td><span class="ltr">120 ms</span> אחרונים של ה-i-frames</td><td>+15 Resolve, ל-Rogue גם crit מובטח</td></tr>
+<tr><td>Parry מושלם</td><td class="num">0–280 ms</td><td class="num">0–160 ms</td><td>Riposte ×3, +20 Resolve, +40% Break</td></tr>
+<tr><td>Parry מאוחר</td><td>אין</td><td class="num">160–300 ms</td><td>חסימה מלאה בחינם, בלי Riposte</td></tr>
+<tr><td>פיצוי השהיה ל-parry</td><td>אין</td><td>עד <span class="ltr">120 ms</span></td><td>השרת מחזיר אחורה את זמן השמירה לפי RTT/2</td></tr>
+<tr><td>Block: Sword&amp;Shield</td><td>עוצר 80% (heavy 40%), 8 סטמינה (×2.5 ב-heavy)</td><td>אותו דבר</td><td>עובד טוב, לא לגעת</td></tr>
+<tr><td>Block: Longsword</td><td>עוצר 50% (heavy 20%), 12 סטמינה</td><td>אותו דבר</td><td>מעודד parry ב-Longsword</td></tr>
+<tr><td>Guard Counter</td><td>אין</td><td>heavy בתוך <span class="ltr">400 ms</span> אחרי block</td><td>אנימציה של 0.55 שנ' במקום 0.8, Break ×3</td></tr>
+<tr><td>Bulwark (Knight)</td><td>אין</td><td>מבטל מכה פיזית אחת, cooldown 10 שנ'</td><td>מושלם ב-150ms לפני הפגיעה: +25% Break, cooldown מתאפס</td></tr>
+<tr><td>Stagger של שחקן</td><td>heavy, crush או פצע 12%+: 0.5–0.9 שנ'</td><td>אותו דבר + Exposed כש-Plate שבור</td><td>Exposed: +30% נזק נכנס ל-3 שנ'</td></tr>
+<tr><td>Hyperarmor</td><td>heavy, finisher, whirl, charge, leap</td><td>מ-40% של ה-wind-up עד סוף ה-active</td><td>מונע stagger, לא נזק</td></tr>
+<tr><td>Input buffer</td><td><span class="ltr">400 ms</span>, נשמר <span class="ltr">500 ms</span></td><td>אותו דבר</td><td>קיים מ-R29</td></tr>
+<tr><td>Sprint</td><td>Shift</td><td>החזקה + 4 סטמינה/שנ'</td><td>sprint attack: Break ×1.5</td></tr>
+</tbody></table></div>
+
+<h4>Break לפי סוג מכה (מבוסס על היחסים של ER)</h4>
+<p class="small">ב-ER, לדוגמה ב-Greatsword: light 10, heavy 11, jump heavy 22, charged 33, guard counter 33 <span class="v">✓</span>. אצלנו זה באחוזים מה-Break של אויב רגיל ברמה שלך.</p>
+<div class="tw"><table class="rt">
+<thead><tr><th>מכה</th><th>Sword&amp;Shield</th><th>Longsword</th><th>Daggers</th><th>Bear</th><th>לחשים</th></tr></thead>
+<tbody>
+<tr><td>Light (כל מכה)</td><td>5%</td><td>8%</td><td>3%</td><td>7%</td><td>Basic: 2%</td></tr>
+<tr><td>Combo finisher</td><td>12%</td><td>16%</td><td>8%</td><td>14%</td><td>-</td></tr>
+<tr><td>Heavy</td><td>12%</td><td>18%</td><td>6%</td><td>16%</td><td>Fireball: 8%</td></tr>
+<tr><td>Charged (מלא)</td><td>28%</td><td>36%</td><td>-</td><td>30%</td><td>Fireball טעון: 18%</td></tr>
+<tr><td>Jump / Pounce</td><td>22%</td><td>26%</td><td>14%</td><td>-</td><td>-</td></tr>
+<tr><td>Guard Counter / Shield Bash</td><td>30%</td><td>26%</td><td>-</td><td>-</td><td>Reflect: 25%</td></tr>
+<tr><td>Parry מושלם</td><td>40%</td><td>40%</td><td>40%</td><td>-</td><td>-</td></tr>
+<tr><td>מכה מאחור</td><td>×1.2</td><td>×1.2</td><td>×1.5</td><td>×1.2</td><td>-</td></tr>
+</tbody></table></div>
+<p class="small">בנוסף: לחש בצבע הנכון על Ward של אויב שובר את ה-Ward מיד ומוסיף 20% Break.</p>
+
+<h3 id="s3-time">3.4 חלונות תזמון</h3>
+<p>מכה כבדה של אויב עלית, ציר זמן של 1.4 שנ'. כך נראים החלונות של השחקן מולה.</p>
+<figure>
+<svg viewBox="0 0 420 360" role="img" aria-label="ציר זמן parry">
+<rect width="420" height="360" fill="#120e0b"/>
+<text x="210" y="22" fill="#f3d39a" font-size="16" text-anchor="middle" font-family="Georgia">מכה כבדה (זהב) של Orc עלית</text>
+<g font-size="12" fill="#a89a88" text-anchor="middle">
+<text x="40" y="50">0</text><text x="140" y="50">400</text><text x="240" y="50">800</text><text x="350" y="50">1200ms</text>
+</g>
+<rect x="40" y="60" width="210" height="26" fill="#3a3016"/><text x="145" y="78" fill="#e6c46a" font-size="13" text-anchor="middle">טלגרף זהוב + Wind-up 850ms</text>
+<rect x="250" y="60" width="40" height="26" fill="#d9733f"/><text x="270" y="78" fill="#1a120a" font-size="12" text-anchor="middle">פגיעה</text>
+<rect x="290" y="60" width="100" height="26" fill="#2a2017"/><text x="340" y="78" fill="#a89a88" font-size="12" text-anchor="middle">Recovery: ענישה</text>
+<line x1="250" y1="56" x2="250" y2="300" stroke="#d9733f" stroke-dasharray="3 3"/>
+<text x="404" y="118" fill="#a89a88" font-size="13" text-anchor="start">Parry</text>
+<rect x="210" y="104" width="40" height="18" fill="#f3d39a"/><rect x="175" y="104" width="35" height="18" fill="#6a5a3a"/>
+<text x="185" y="140" fill="#a89a88" font-size="11" text-anchor="middle">מאוחר</text><text x="232" y="140" fill="#f3d39a" font-size="11" text-anchor="middle">מושלם</text>
+<text x="404" y="170" fill="#a89a88" font-size="13" text-anchor="start">Roll</text>
+<rect x="150" y="156" width="110" height="18" fill="#2a3550"/><rect x="230" y="156" width="30" height="18" fill="#9fb8f0"/>
+<text x="205" y="192" fill="#a89a88" font-size="11" text-anchor="middle">i-frames 390ms · perfect 120 בסוף</text>
+<text x="404" y="222" fill="#a89a88" font-size="13" text-anchor="start">Bulwark</text>
+<rect x="212" y="208" width="38" height="18" fill="#86b56f"/><rect x="120" y="208" width="92" height="18" fill="#2d4224"/>
+<text x="185" y="244" fill="#a89a88" font-size="11" text-anchor="middle">רגיל · מושלם 150 לפני</text>
+<text x="404" y="274" fill="#a89a88" font-size="13" text-anchor="start">פיצוי פינג</text>
+<rect x="210" y="260" width="40" height="18" fill="#f3d39a" opacity=".5"/><rect x="250" y="260" width="30" height="18" fill="#f3d39a" opacity=".25"/>
+<text x="265" y="296" fill="#a89a88" font-size="11" text-anchor="middle">עד 120ms אחורה</text>
+<text x="210" y="324" fill="#ffd0b0" font-size="12" text-anchor="middle">Crush אדום: אותו ציר, אבל Parry ו-Bulwark לא עובדים. רק roll.</text>
+<text x="210" y="346" fill="#a89a88" font-size="12" text-anchor="middle">ב-ER, Buckler parry הוא כ-170ms. בדפדפן זה קצר מדי.</text>
+</svg>
+<figcaption><b>תרשים 5.</b> חלונות התגובה מול מכה כבדה אחת (הציר רץ משמאל לימין). Wind-up של 850ms נותן לשחקן בטלפון זמן להגיב: זמן תגובה ויזואלי טיפוסי הוא כ-250ms, ועוד השהיית רשת. <span class="mock">סכמה</span></figcaption>
+</figure>
+
+<h3 id="s3-tell">3.5 צבעי טלגרף</h3>
+<p>שילוב של HL (הילה מעל השחקן המאוים) ושל R41 (הבהוב על האויב). לכל צבע גם צליל משלו, כי בריד אף אחד לא מסתכל על כל אנימציה.</p>
+<figure>
+<svg viewBox="0 0 420 300" role="img" aria-label="צבעי טלגרף">
+<rect width="420" height="300" fill="#120e0b"/>
+<g font-size="14" text-anchor="middle">
+<circle cx="360" cy="70" r="34" fill="none" stroke="#f3d39a" stroke-width="5"/><circle cx="360" cy="70" r="12" fill="#f3d39a"/>
+<text x="170" y="62" fill="#f3d39a" font-weight="700">זהב: אפשר parry / block</text><text x="170" y="84" fill="#a89a88" font-size="12.5">צליל: צלצול מתכת גבוה · קיים מ-R41</text>
+<circle cx="360" cy="150" r="34" fill="none" stroke="#e05a40" stroke-width="5" stroke-dasharray="8 4"/><path d="M360 110 l6 14 h-12z M360 190 l6 -14 h-12z M320 150 l14 6 v-12z M400 150 l-14 6 v-12z" fill="#e05a40"/>
+<text x="170" y="142" fill="#f6b3a3" font-weight="700">אדום עם קוצים: רק roll</text><text x="170" y="164" fill="#a89a88" font-size="12.5">Crush · צליל: תוף נמוך · קיים (על האויב)</text>
+<circle cx="360" cy="230" r="34" fill="none" stroke="#a685d9" stroke-width="5"/><circle cx="360" cy="230" r="20" fill="none" stroke="#a685d9" stroke-width="2"/>
+<text x="170" y="222" fill="#dccbf7" font-weight="700">סגול: קסם שאפשר להחזיר</text><text x="170" y="244" fill="#a89a88" font-size="12.5">Reflect / Ward · צליל: "ווש" זכוכית · חסר</text>
+</g>
+<text x="210" y="288" fill="#a89a88" font-size="12.5" text-anchor="middle">כחול על הקרקע = אזור AoE, צא ממנו · ירוק על חבר = "תציל אותו"</text>
+</svg>
+<figcaption><b>תרשים 6.</b> ארבעה צבעים, לא יותר. ההילה נצבעת מעל מי שהמכה מכוונת אליו, לא רק על האויב <span class="tag mid">חלקי</span>. כלל: לכל היותר 1 מכל 4 מכות של בוס היא אדומה, כדי לא לחזור על התלונה על MS2.</figcaption>
+</figure>
+
+<h3 id="s3-feel">3.6 תחושת המכה (Juice)</h3>
+<p>הכול בצד הלקוח. השרת לא נעצר אף פעם. אחרי הקפאה, האנימציה משלימה את הפער ב-catch-up מהיר.</p>
+<div class="tw"><table class="rt">
+<thead><tr><th>טכניקה</th><th>Light</th><th>Heavy / Finisher</th><th>Riposte / Break / Parry</th></tr></thead>
+<tbody>
+<tr><td>Hitstop</td><td class="num">45 ms</td><td class="num">110 ms</td><td><span class="ltr">180 ms</span> + האטה ×0.3 ל-250ms</td></tr>
+<tr><td>רעידת מצלמה</td><td>0.03, 80ms</td><td>0.08, 180ms, בכיוון המכה</td><td>0.12 + FOV -3° (רק 1 על 1)</td></tr>
+<tr><td>Hit-pose</td><td>קפיאה בפריים הראשון של הפגיעה</td><td>אותו דבר, cross-fade 0ms</td><td>אותו דבר + אנימציית כריעה</td></tr>
+<tr><td>סאונד</td><td>whoosh + thud</td><td>+ שכבה גבוהה + חומר המטרה</td><td>+ "שבירה" עמוקה + קול האויב</td></tr>
+<tr><td>VFX</td><td>ניצוץ קטן</td><td>ניצוצות, אבק, דם (spellfx41)</td><td>הבזק לבן, טבעת, נקודה זוהרת לסיום</td></tr>
+</tbody></table></div>
+<p>בקבוצה: רק המכות <b>שלך</b> מקבלות hitstop ורעידה. מכות של אחרים מקבלות VFX וסאונד בלבד, בעוצמה של 40%. תקרה קבועה של 200ms לכל hitstop (העיקרון של Sakurai) <span class="v">✓</span>. Hit-pose ו-cross-fade של 0ms לקוחים מ-God of War <span class="v">✓</span>.</p>
+<p class="small">סטטוס: בעיטת מצלמה ופעימה אדומה בחטיפת מכה <span class="tag ok">קיים</span>. hitstop שיטתי לפי משקל <span class="tag no">חסר</span>. ניצוצות ואבק במכות Knight ו-Whirlwind <span class="tag ok">קיים</span>.</p>
+
+<h3 id="s3-cls">3.7 שש הכיתות</h3>
+<p>לכל כיתה: מודל העונש, ההגנה, ערכת יכולות בשתי ערכות של 4 (בהשראת יהלומי HL, החלפה בלחיצה אחת), ודוגמאות קומבו. היכולות מופיעות בשמות שכבר בקוד. יכולות חדשות מסומנות.</p>
+<p class="small">מקרא מסגרות בערכות: <span style="color:#e0b06a">זהב</span> = Break ושליטה, <span style="color:#c2523c">אדום</span> = נזק, <span style="color:#6fa3d6">כחול</span> = הגנה ותנועה, <span style="color:#a685d9">סגול</span> = שליטה בקהל ונזק לאורך זמן. החיצים בקומבו קוראים מימין לשמאל.</p>
+
+<div class="card cls knight">
+<h3>Knight / Warrior · Gerard of the March</h3>
+<dl class="kv"><dt>מודל</dt><dd>ספיגה (MS2). HP 130, סטמינה 110, Plate של 40% מה-HP.</dd><dt>תפקיד</dt><dd>טנק (Sword&amp;Shield) או מכה כבדה (Longsword).</dd><dt>הגנה</dt><dd>Block, Parry, <b>Bulwark</b> (חדש), Guard Counter (חדש).</dd><dt>Resolve</dt><dd>+6 לכל מכה, +20 ל-parry. Shield Charge ו-Overhead עולים קטע.</dd></dl>
+<h4>ערכה A: Sword &amp; Shield</h4>
+<div class="loadout"><div class="y">Shield Bash</div><div class="c">Shield Charge</div><div class="y">Single Combat</div><div class="c">Bulwark <small>חדש</small></div></div>
+<h4>ערכה B: Longsword</h4>
+<div class="loadout"><div class="d">Overhead</div><div class="d">Whirlwind</div><div class="c">Lunge</div><div class="y">War Cry</div></div>
+<h4>קומבו לדוגמה</h4>
+<div class="flow"><span>Slash</span><i>←</i><span>Slash</span><i>←</i><span class="k">Block (זהב)</span><i>←</i><span class="k">Guard Counter</span><i>←</i><span>Shield Bash</span><i>←</i><span class="r">Break ואז Riposte</span></div>
+<div class="flow"><span>Shield Charge</span><i>←</i><span>Slash ×3 (finisher)</span><i>←</i><span class="k">Bulwark בתוך ה-wind-up של האורק</span><i>←</i><span>Heavy טעון</span></div>
+<div class="flow"><span>החלפת עמדה</span><i>←</i><span>Overhead טעון (Break 36%)</span><i>←</i><span>Whirlwind</span><i>←</i><span class="r">Riposte על השבור</span></div>
+<p class="small">קיים: Slash (קומבו של 3 מ-R29), Bash, Charge, Heavy טעון, Sweep, Overhead, Whirlwind, Lunge, Single Combat, War Cry, Second Wind, החלפת עמדה, threat של טנק <span class="tag ok">קיים</span>. Bulwark, Guard Counter, Plate, Resolve <span class="tag no">חסר</span>.</p>
+</div>
+
+<div class="card cls mage">
+<h3>Mage · Old Aldwin</h3>
+<dl class="kv"><dt>מודל</dt><dd>Ward (HL). HP 88, מאנה 130, בלי סטמינה (R30). Ward של 25% מה-HP.</dd><dt>תפקיד</dt><dd>נזק מטווח, שבירת Wards של אויבים, שליטה בקהל.</dd><dt>הגנה</dt><dd>Blink עם i-frames (קיים). <b>Arcane Ward</b>: טאפ = חסימה קדמית, החזקה = Reflect (חדש, כמו Protego ו-Stupefy).</dd><dt>ייחוד</dt><dd>קומבו בין בתים: כפור ואז ברק = <b>Shatter</b> (×1.5 ו-Break 20%). אש על כפור = <b>Steam</b> (עיוורון 2 שנ').</dd></dl>
+<h4>ערכה A: קרב</h4>
+<div class="loadout"><div class="d">Fireball</div><div class="c">Ice Lance</div><div class="f">Lightning Bolt</div><div class="c">Blink</div></div>
+<h4>ערכה B: שליטה ושרידות</h4>
+<div class="loadout"><div class="f">Frost Nova</div><div class="d">Meteor</div><div class="c">Ice Barrier</div><div class="y">Arcane Power</div></div>
+<h4>קומבו לדוגמה</h4>
+<div class="flow"><span>Ice Lance (האטה)</span><i>←</i><span class="k">Lightning (Shatter)</span><i>←</i><span>Fireball טעון</span><i>←</i><span class="r">Arcane Surge</span></div>
+<div class="flow"><span>Frost Nova (שורש)</span><i>←</i><span>Blink אחורה</span><i>←</i><span>Meteor על הקבוצה</span></div>
+<div class="flow"><span class="k">החזקת Ward מול כדור סגול</span><i>←</i><span>שחרור = Reflect</span><i>←</i><span>Lightning בזמן ההלם</span></div>
+<p class="small">קיים: כל הלחשים בערכות, Grimoire (Glyph Bolt, Binding Script, Tome of Ruin), Fireball טעון, Mend <span class="tag ok">קיים</span>. Ward פסיבי, Reflect, Shatter ו-Steam, החלפת ערכות <span class="tag no">חסר</span>.</p>
+</div>
+
+<div class="card cls hunter">
+<h3>Hunter · Durin Ashbrow</h3>
+<dl class="kv"><dt>מודל</dt><dd>התחמקות (ER). HP 104, סטמינה 100.</dd><dt>תפקיד</dt><dd>נזק מטווח, שליטה (מלכודות, Pinning), חיה שמחזיקה אויב.</dd><dt>הגנה</dt><dd>Roll, Vaulting Shot (קיים). חדש: perfect dodge מטעין את הקשת, והירייה הבאה יוצאת טעונה מלא.</dd><dt>ייחוד</dt><dd><b>Mark</b>: חץ שמסמן נקודת תורפה. כל שחקן בקבוצה שפוגע בה מקבל תוספת Break.</dd></dl>
+<h4>ערכה A: קשת</h4>
+<div class="loadout"><div class="d">Aimed Shot</div><div class="d">Multi-Shot</div><div class="y">Pinning Shot</div><div class="c">Vaulting Shot</div></div>
+<h4>ערכה B: ציד</h4>
+<div class="loadout"><div class="f">Snare Trap</div><div class="d">Fire Arrow</div><div class="c">Frost Arrow</div><div class="y">Sic 'em</div></div>
+<h4>קומבו לדוגמה</h4>
+<div class="flow"><span>Snare Trap</span><i>←</i><span>Sic 'em (הזאב נוהם)</span><i>←</i><span>Aimed Shot טעון</span><i>←</i><span>Serpent Sting</span></div>
+<div class="flow"><span class="k">Perfect dodge</span><i>←</i><span>Aimed Shot טעון אוטומטית</span><i>←</i><span>Vaulting Shot</span></div>
+<p class="small">קיים: כל היכולות בערכות, Volley, Forked Flight, Dwarven Axe, זאב ודוב, Mend Pet <span class="tag ok">קיים</span>. Mark ו-perfect dodge <span class="tag no">חסר</span>.</p>
+</div>
+
+<div class="card cls warlock">
+<h3>Warlock · Morvane the Heretic</h3>
+<dl class="kv"><dt>מודל</dt><dd>Ward ומחיר בחיים. HP 94, מאנה 125, בלי סטמינה.</dd><dt>תפקיד</dt><dd>נזק לאורך זמן, שד טנק, שליטה (Fear).</dd><dt>הגנה</dt><dd>Voidwalker סופג, Drain מרפא. חדש: <b>Shadow Step</b>, קפיצה קצרה עם i-frames שמשאירה curse.</dd><dt>ייחוד</dt><dd>Life Tap: ‏10% HP הופכים ל-30 מאנה. ה-grit שלו הוא עונש עצמי.</dd></dl>
+<h4>ערכה A: קללות</h4>
+<div class="loadout"><div class="d">Shadow Bolt</div><div class="f">Curse of Agony</div><div class="f">Curse of Destruction</div><div class="d">Drain Life</div></div>
+<h4>ערכה B: שדים ואש</h4>
+<div class="loadout"><div class="d">Incinerate</div><div class="d">Rain of Fire</div><div class="y">Howl of Terror</div><div class="c">Command Demon</div></div>
+<div class="flow"><span>Agony</span><i>←</i><span>Destruction</span><i>←</i><span>Command Demon (ה-Voidwalker מושך)</span><i>←</i><span class="r">Drain Life</span></div>
+<p class="small">קיים: כל היכולות, Imp, Voidwalker, Stone Elemental, Blood Pact <span class="tag ok">קיים</span>. Shadow Step ו-Life Tap <span class="tag no">חסר</span>.</p>
+</div>
+
+<div class="card cls druid">
+<h3>Druid · Fenrath the Grove-Warden</h3>
+<dl class="kv"><dt>מודל</dt><dd>הצורה קובעת: Bear = ספיגה (Plate עבה), Cat = התחמקות, מטיל = Ward.</dd><dt>תפקיד</dt><dd>היחיד שעושה כל תפקיד: טנק (Bear), DPS (Cat), מרפא (Restoration).</dd><dt>ייחוד</dt><dd><b>Form eject</b> בסגנון ה-Shell של MS2: כשה-Plate של הדוב נשבר, נזרקים לצורת אדם עם 0.2 שנ' i-frames. חוזרים לדוב ב-3 פגיעות melee, או כשה-cooldown נגמר.</dd></dl>
+<h4>Bear</h4>
+<div class="loadout"><div class="d">Maul</div><div class="f">Swipe</div><div class="y">Demoralizing Roar</div><div class="c">Frenzied Regen <small>חדש</small></div></div>
+<h4>Cat / מטיל</h4>
+<div class="loadout"><div class="d">Claw / Rake</div><div class="y">Pounce</div><div class="d">Wrath / Moonfire</div><div class="c">Rejuvenation</div></div>
+<div class="flow"><span>Prowl</span><i>←</i><span>Pounce (+60%)</span><i>←</i><span>Rake</span><i>←</i><span>Claw ×3</span><i>←</i><span class="k">Bear Form (i-frames)</span><i>←</i><span>Roar</span></div>
+<p class="small">קיים: Bear, Cat, Eagle, כל היכולות, Prowl, 3 עצי talents <span class="tag ok">קיים</span>. Form eject, Plate לדוב, ריפוי חברים <span class="tag no">חסר</span> (Rejuvenation מרפא היום רק את ה-Druid עצמו).</p>
+</div>
+
+<div class="card cls rogue">
+<h3>Rogue · Corvin the Unseen</h3>
+<dl class="kv"><dt>מודל</dt><dd>התחמקות ותזמון (ER, ו-Tiel של MS2). HP 105, סטמינה 120.</dd><dt>תפקיד</dt><dd>נזק מקרוב, פתיחה מהצל, קטיעה.</dd><dt>הגנה</dt><dd>Roll קצר. perfect dodge = ‏1.5 שנ' בצל ו-crit מובטח מאחור.</dd><dt>ייחוד</dt><dd><b>Kick</b>: קוטע cast של אויב ושובר את ה-Ward שלו. ה-Rogue הוא "שובר הלחשים" של הקבוצה.</dd></dl>
+<h4>ערכה A: פתיחה <small>(הכול חדש)</small></h4>
+<div class="loadout"><div class="c">Stealth</div><div class="d">Ambush</div><div class="y">Cheap Shot</div><div class="c">Shadowstep</div></div>
+<h4>ערכה B: קרב</h4>
+<div class="loadout"><div class="d">Eviscerate</div><div class="y">Kick</div><div class="d">Rupture</div><div class="c">Evasion</div></div>
+<div class="flow"><span>Stealth</span><i>←</i><span>Ambush מאחור (Break ×1.5)</span><i>←</i><span>Dagger Strike ×3</span><i>←</i><span class="k">Perfect dodge</span><i>←</i><span class="r">Eviscerate (crit)</span></div>
+<p class="small">קיים: Dagger Strike (קומבו של 3), דמות ו-talents זמניים, Thievery (כיוס, פריצת מנעולים) <span class="tag mid">חלקי</span>. כל שאר הערכה <span class="tag no">חסר</span>.</p>
+</div>
+
+<details class="sub"><summary>הצעה: "בחירת הגנה" בסגנון ה-Seals של MS2</summary>
+<p>בכל כיתה, בשכבה 3 של ה-talents, השחקן בוחר אחת משתי הגנות. זה מכפיל את מספר הבילדים בלי להוסיף כפתור.</p>
+<div class="tw"><table class="rt"><thead><tr><th>כיתה</th><th>אפשרות א</th><th>אפשרות ב</th></tr></thead><tbody>
+<tr><td>Knight</td><td>Bulwark: מבטל מכה, cooldown 10 שנ'</td><td>Iron Will: hyperarmor ל-1.5 שנ', סופג 50%</td></tr>
+<tr><td>Mage</td><td>Reflect: מחזיר כדור סגול</td><td>Mirror Blink: Blink שמשאיר בובה שמושכת אש</td></tr>
+<tr><td>Hunter</td><td>Disengage: קפיצה אחורה ו-Snare</td><td>Feign Death: האויבים מאבדים עניין</td></tr>
+<tr><td>Warlock</td><td>Shadow Step</td><td>Soul Link: ‏30% מהנזק עובר לשד</td></tr>
+<tr><td>Druid</td><td>Barkskin: ‏-40% נזק, ואפשר להמשיך לפעול</td><td>Form Eject משופר: i-frames של 0.5 שנ'</td></tr>
+<tr><td>Rogue</td><td>Evasion: חלון perfect dodge כפול ל-5 שנ'</td><td>Riposte Dagger: parry קצר (120ms) עם Break 50%</td></tr>
+</tbody></table></div>
+</details>
+</details>
+
+<!-- ============ 4 ============ -->
+<details class="sec" id="s4" open>
+<summary><h2><span class="n">4</span>שחקן יחיד מול MMO</h2></summary>
+<p class="lead">אף אחד משלושת המשחקים לא נבנה ל-MMO. ER מוסיף 2 שחקנים ומנפח את הבוס. MS2 ו-HL הם משחקים לשחקן יחיד. כאן אנחנו צריכים להמציא, ולכן זה גם המקום שבו אפשר להיות הכי טובים.</p>
+
+<h3 id="s4-scale">4.1 סקלה: לבד, קבוצה, דנג'ן, ריד</h3>
+<p><b>העיקרון:</b> האויב לא נהיה "ספוג" גדול יותר. הוא נהיה <b>רחב</b> יותר: יותר מכות שמכוונות לאנשים שונים, Break עמיד יותר, ומכניקות שדורשות תפקידים. ב-ER, בוס עם 2 שחקנים מזומנים מקבל פי 2.3 חיים, ואת ה-Stance damage שהוא סופג מקטינים <span class="v">✓</span>. ההיגיון נכון, אבל אצלנו המכפיל צריך להיות קטן יותר, כי בקבוצה של 5 שחקנים התפקידים לא סתם מכפילים DPS.</p>
+<div class="tw"><table class="rt">
+<thead><tr><th>מצב</th><th>שחקנים</th><th>חיים של אויב</th><th>Break של אויב</th><th>מה משתנה בעיצוב</th><th>סטטוס</th></tr></thead>
+<tbody>
+<tr><td>עולם פתוח, לבד</td><td>1</td><td>×1</td><td>×1</td><td>אויב אחד או מחנה קטן. Break מהיר, Riposte כל 15–20 שנ'</td><td><span class="tag ok">קיים</span></td></tr>
+<tr><td>עולם פתוח, קבוצה</td><td>2–5</td><td>×1 (אבל יותר אויבים)</td><td>×1</td><td>אין סקלה לאויב רגיל. במקום זה: מחנות גדולים יותר ועליות</td><td><span class="tag mid">חלקי</span></td></tr>
+<tr><td>עלית / מיני-בוס</td><td>1–5</td><td>×(1 + 0.7 לכל שחקן נוסף)</td><td>×(1 + 0.5 לכל נוסף)</td><td>מכפיל דינמי כשנכנסים לקרב, כמו ER</td><td><span class="tag no">חסר</span></td></tr>
+<tr><td>דנג'ן (Sunken Crypts)</td><td>1–5</td><td>מכוון ל-5, עם "Echo" לקבוצה קטנה</td><td>מכוון ל-5</td><td>Echo: ‏1–2 שחקנים מקבלים רוח עזר בסגנון Spirit Ash (טנק או מרפא NPC)</td><td><span class="tag mid">חלקי</span> (instance קיים)</td></tr>
+<tr><td>ריד קטן</td><td>10</td><td>קבוע</td><td>קבוע, ×3</td><td>2 טנקים, 2–3 מרפאים, שלבים, תוספות, Wards צבעוניים</td><td><span class="tag mid">חלקי</span> (Abbess קיימת)</td></tr>
+<tr><td>ריד גילדה</td><td>20</td><td>קבוע</td><td>קבוע, ×6</td><td>חלוקה לקבוצות (צד שמאל, ימין), מכניקות של "שני מקומות בבת אחת"</td><td><span class="tag no">חסר</span></td></tr>
+</tbody></table></div>
+
+<figure>
+<svg viewBox="0 0 420 260" role="img" aria-label="סקלת חיים">
+<rect width="420" height="260" fill="#120e0b"/>
+<text x="210" y="22" fill="#f3d39a" font-size="15" text-anchor="middle" font-family="Georgia">מכפיל חיים של בוס לפי מספר שחקנים</text>
+<line x1="50" y1="220" x2="400" y2="220" stroke="#5a4636"/><line x1="50" y1="40" x2="50" y2="220" stroke="#5a4636"/>
+<g font-size="12" fill="#a89a88" text-anchor="middle"><text x="70" y="238">1</text><text x="150" y="238">2</text><text x="230" y="238">3</text><text x="310" y="238">4</text><text x="390" y="238">5</text></g>
+<g font-size="12" fill="#a89a88" text-anchor="end"><text x="44" y="224" text-anchor="start">×1</text><text x="44" y="164" text-anchor="start">×2</text><text x="44" y="104" text-anchor="start">×3</text><text x="44" y="44" text-anchor="start">×4</text></g>
+<polyline points="70,220 150,184 230,142" fill="none" stroke="#e9d08a" stroke-width="3"/>
+<circle cx="70" cy="220" r="4" fill="#e9d08a"/><circle cx="150" cy="184" r="4" fill="#e9d08a"/><circle cx="230" cy="142" r="4" fill="#e9d08a"/>
+<text x="236" y="160" fill="#e9d08a" font-size="12" text-anchor="end">ER: ‏1.6, 2.3 (בוסים)</text>
+<polyline points="70,220 150,178 230,136 310,94 390,52" fill="none" stroke="#a9db8f" stroke-width="3" stroke-dasharray="6 3"/>
+<text x="300" y="70" fill="#a9db8f" font-size="12" text-anchor="start">Brackenwatch: ×(1+0.7n)</text>
+</svg>
+<figcaption><b>תרשים 7.</b> ER מנפח את הבוס ב-60% לשחקן הראשון ופחות על כל נוסף <span class="v">✓</span>. ההצעה שלנו לעלית בעולם הפתוח: 70% לכל שחקן, כי בקבוצה יש גם ריפוי וטנק (וה-Break עולה רק ב-50%, כך שבקבוצה שוברים יותר מהר, וזה הכיף). <span class="mock">סכמה</span></figcaption>
+</figure>
+
+<h3 id="s4-roles">4.2 תפקידים בלי לאבד את ה-action</h3>
+<p>ב-WoW התפקיד הוא סיבוב יכולות. אצלנו התפקיד צריך לנבוע מ<b>מה שאתה עושה עם הגוף שלך</b> בזמן הקרב. אותם parry ו-roll, משמעות אחרת.</p>
+<div class="grid">
+<div class="card"><h4>טנק: "מחזיק את המכות הזהובות"</h4>
+<ul>
+<li><b>Threat:</b> היום Knight מייצר threat ×1.5–2 ובונוס קבוע לכל מכה, וחיות טנק (דוב, Voidwalker, Elemental) ×2.5 <span class="tag ok">קיים</span>. Single Combat ו-War Cry מושכים <span class="tag ok">קיים</span>.</li>
+<li><b>חדש:</b> parry של טנק על מכה שמכוונת לחבר אחר (בטווח 3 מ') "גונב" אותה. Bulwark על מכה כזאת מגן גם על מי שמאחוריו (קונוס של 60°).</li>
+<li><b>חדש:</b> "Guard Break" של בוס: רק טנק עם מגן יכול לחסום את המכה הזאת בלי stagger. אם אין טנק, מישהו חייב להתגלגל.</li>
+<li>מה שהטנק מרגיש: הוא לא "עומד ומחכה". הוא עושה parry ו-Guard Counter כל הזמן, ובונה את ה-Break של כולם.</li>
+</ul></div>
+<div class="card"><h4>מרפא: "מכוון, לא לוחץ על שם"</h4>
+<ul>
+<li>היום כל הריפויים (Mend, Rejuvenation, Script of Mending, Second Wind) הם על עצמך <span class="tag mid">חלקי</span>. Blood Pact נותן חיים לקבוצה ב-40 מ' <span class="tag ok">קיים</span>.</li>
+<li><b>חדש, בסגנון action:</b> ריפוי כפרוג'קטיל שפוגע בחבר (Rejuvenation של Druid עוף כמו Wrath ירוק), עיגול ריפוי על הקרקע (Mage "Sanctuary Glyph"), ו-beam של ריפוי (Druid "Grove Tether", ה-Drain Life הפוך).</li>
+<li><b>נעילה על חבר:</b> Shift+Tab או טאפ על החבר בטלפון. נעילה רכה בוחרת את החבר עם הכי מעט חיים בקונוס של המצלמה.</li>
+<li><b>ריפוי מאגרסיביות (MS2):</b> Riposte מרפא 10% את <b>כל</b> הקבוצה ב-8 מ'. כך גם DPS תורם לשרידות.</li>
+<li><b>החייאה בסגנון Nightreign:</b> חבר שנפל נשאר "גוסס" 15 שנ'. מחזיקים E לידו 3 שנ'. כל נפילה נוספת באותו קרב מכפילה את הזמן. אחרי 15 שנ' הוא עובר ל-afterlife שקיים היום (רוח, גופה, Waysister shrine) <span class="tag ok">קיים</span>.</li>
+</ul></div>
+<div class="card"><h4>DPS: "ממלא Break ומתזמן את החלון"</h4>
+<ul>
+<li>Melee DPS (Longsword, Rogue, Cat) ממלאים Break מהר ומכים מאחור.</li>
+<li>Ranged DPS (Mage, Hunter, Warlock) שוברים <b>Wards צבעוניים</b> של בוסים ותוספות. Hunter מסמן (Mark).</li>
+<li>"Execution": כשה-Break נשבר, כל מי שמכה ב-2.8 השניות מקבל ×2, ומי ש<b>מתחיל</b> את ה-Riposte מקבל ×3 ואנימציית סיום. כולם רואים את הרגע.</li>
+<li>Kick של Rogue קוטע cast, שובר Ward ופותח חלון ל-Mage.</li>
+</ul></div>
+</div>
+
+<figure>
+<svg viewBox="0 0 420 420" role="img" aria-label="מערך ריד">
+<rect width="420" height="420" fill="#120e0b"/>
+<text x="210" y="24" fill="#f3d39a" font-size="16" text-anchor="middle" font-family="Georgia">ריד של 10 מול Saint Veyra</text>
+<circle cx="210" cy="210" r="170" fill="#16110d" stroke="#3b2f25"/>
+<circle cx="210" cy="210" r="110" fill="none" stroke="#3b2f25" stroke-dasharray="4 4"/>
+<path d="M210 210 L150 70 A150 150 0 0 1 270 70 Z" fill="#e05a40" opacity=".18" stroke="#e05a40"/>
+<text x="210" y="62" fill="#f6b3a3" font-size="12" text-anchor="middle">קונוס המכה: רק הטנק בתוכו</text>
+<circle cx="210" cy="210" r="30" fill="#3a1b16" stroke="#e05a40" stroke-width="2"/><text x="210" y="215" fill="#f6b3a3" font-size="13" text-anchor="middle">Abbess</text>
+<g font-size="12" text-anchor="middle">
+<circle cx="210" cy="160" r="14" fill="#2b2617" stroke="#c9a25a" stroke-width="2"/><text x="210" y="164" fill="#f3d39a">T1</text>
+<circle cx="290" cy="250" r="14" fill="#2b2617" stroke="#c9a25a" stroke-width="2"/><text x="290" y="254" fill="#f3d39a">T2</text>
+<circle cx="150" cy="250" r="13" fill="#2a1a1a" stroke="#c2523c"/><text x="150" y="254" fill="#f6b3a3">M</text>
+<circle cx="180" cy="270" r="13" fill="#2a1a1a" stroke="#c2523c"/><text x="180" y="274" fill="#f6b3a3">M</text>
+<circle cx="240" cy="275" r="13" fill="#2a1a1a" stroke="#c2523c"/><text x="240" y="279" fill="#f6b3a3">M</text>
+<circle cx="100" cy="320" r="13" fill="#17283a" stroke="#6fa3d6"/><text x="100" y="324" fill="#cfe1f5">R</text>
+<circle cx="320" cy="330" r="13" fill="#17283a" stroke="#6fa3d6"/><text x="320" y="334" fill="#cfe1f5">R</text>
+<circle cx="210" cy="355" r="13" fill="#17283a" stroke="#6fa3d6"/><text x="210" y="359" fill="#cfe1f5">R</text>
+<circle cx="150" cy="345" r="13" fill="#1f3219" stroke="#86b56f"/><text x="150" y="349" fill="#cfe9bf">H</text>
+<circle cx="275" cy="355" r="13" fill="#1f3219" stroke="#86b56f"/><text x="275" y="359" fill="#cfe9bf">H</text>
+</g>
+<g font-size="11.5" text-anchor="middle">
+<circle cx="70" cy="140" r="11" fill="#2c2140" stroke="#a685d9"/><text x="70" y="144" fill="#dccbf7">+</text>
+<circle cx="350" cy="140" r="11" fill="#2c2140" stroke="#a685d9"/><text x="350" y="144" fill="#dccbf7">+</text>
+<text x="70" y="166" fill="#c8b2f0">פעמון סגול</text><text x="350" y="166" fill="#c8b2f0">פעמון סגול</text>
+</g>
+<text x="210" y="398" fill="#a89a88" font-size="12" text-anchor="middle">T טנק · M קרוב · R מטווח · H מרפא · + תוספות</text>
+</svg>
+<figcaption><b>תרשים 8.</b> T1 מחזיק את הבוס עם הגב לקבוצה (הקונוס האדום של המכות פוגע רק בו), T2 לוקח את ה-Crush כשהבוס מחליף מטרה, ה-Melee מאחור, וה-Ranged שוברים את הפעמונים הסגולים (Wards) לפני שהם מצלצלים. <span class="mock">סכמה</span></figcaption>
+</figure>
+
+<h3>4.3 גילדה וקבוצה: למה זה קרב ולא רק צ'אט</h3>
+<ul>
+<li><b>ריד שבועי עם נעילה:</b> כל ריד נותן שלל פעם בשבוע לכל דמות. זה ה"שכבה השבועית" מהמחקר על שימור (P3 שם) <span class="tag no">חסר</span>.</li>
+<li><b>גילדה מחזיקה מצב של עולם:</b> אחרי שהגילדה מנצחת את Saint Veyra, שער ה-Gothic Castle נפתח לכל החברים, ובאולם הגילדה (Arcanum, תרומות בשכבות, קיים) נתלה דגל <span class="tag mid">חלקי</span>.</li>
+<li><b>תפקידים בגילדה:</b> מעבר ל-4 הדרגות (Guild Master, Officer, Member, Initiate, קיים): תג "Raid Leader" שמסמן סימנים על הבוס ועל הקרקע (גולגולת, כוכב) <span class="tag no">חסר</span>.</li>
+<li><b>מחוץ לריד:</b> Duel (1 על 1) ו-Sparring בחצר הגילדה, עם אותם חלונות. כך מתאמנים על parry בלי לסכן ציוד <span class="tag no">חסר</span>.</li>
+</ul>
+
+<h3 id="s4-net">4.4 השהיה וסמכות שרת בדפדפן</h3>
+<p>זו המגבלה הכי קשה. משחק action ב-WebSocket, עם 50–150ms פינג, בלי UDP. מה יש היום: שרת Python סמכותי ב-20Hz (<span class="ltr">DT = 0.05</span>), snapshot לכל שחקן כל טיק שני (10Hz) בתיבת עניין של 95 מ', ו-prediction לתנועה של השחקן עצמו בצד הלקוח (הגיבור "מצויר לפני השרת", לפי ההערות ב-<span class="ltr">game.js</span>) <span class="tag ok">קיים</span>.</p>
+<p>New World הוא דוגמה טובה ורעה: Amazon אמרו שהמשחק לא client-authoritative, והלקוח רק "מותח" אנימציה בזמן שהשרת מחליט. לשחקנים עם פינג גבוה ה-start-up של מכות מואט קצת <span class="v">✓</span>. ובכל זאת היו תלונות קשות על desync ו-rubber-banding <span class="v">✓</span>.</p>
+
+<figure>
+<svg viewBox="0 0 420 380" role="img" aria-label="ציר זמן רשת">
+<rect width="420" height="380" fill="#120e0b"/>
+<text x="210" y="22" fill="#f3d39a" font-size="15" text-anchor="middle" font-family="Georgia">Parry ב-100ms פינג (RTT)</text>
+<line x1="370" y1="50" x2="370" y2="350" stroke="#6fa3d6" stroke-width="2"/><text x="370" y="44" fill="#8fbfec" font-size="13" text-anchor="middle">לקוח</text>
+<line x1="60" y1="50" x2="60" y2="350" stroke="#e0b06a" stroke-width="2"/><text x="60" y="44" fill="#f3d39a" font-size="13" text-anchor="middle">שרת 20Hz</text>
+<g font-size="11.5">
+<path d="M60 70 L370 120" stroke="#e05a40" stroke-width="1.5" marker-end="url(#a3)"/>
+<text x="64" y="66" fill="#f6b3a3" text-anchor="end">t=0: האורק מתחיל wind-up (850ms)</text>
+<text x="366" y="138" fill="#f6b3a3" text-anchor="start">t=50: הלקוח רואה טלגרף זהוב</text>
+<rect x="352" y="150" width="36" height="110" fill="#3a3016" opacity=".6"/>
+<text x="346" y="200" fill="#e6c46a" text-anchor="start">השחקן מגיב</text>
+<text x="346" y="216" fill="#e6c46a" text-anchor="start">(כ-250ms + אנימציה)</text>
+<path d="M370 270 L60 310" stroke="#6fa3d6" stroke-width="1.5" marker-end="url(#a2)"/>
+<text x="366" y="266" fill="#8fbfec" text-anchor="start">t=790: לחיצת guard + חותמת זמן</text>
+<text x="64" y="328" fill="#f3d39a" text-anchor="end">t=840: השרת מקבל. מחזיר אחורה 50ms (RTT/2)</text>
+<text x="64" y="344" fill="#f3d39a" text-anchor="end">guard_t = 790 → המכה ב-850 = parry מושלם (60ms)</text>
+</g>
+<text x="210" y="372" fill="#a89a88" font-size="11.5" text-anchor="middle">בלי פיצוי: ב-200ms פינג ה-parry כבר מפספס</text>
+</svg>
+<figcaption><b>תרשים 9.</b> פיצוי השהיה ל-parry ול-roll: השרת מקבל את חותמת הזמן של הלקוח, ומקבל אותה רק אם היא בתוך RTT/2 ועד 120ms אחורה. מעבר לזה: תקרה, כדי שאי אפשר יהיה לרמות. <span class="mock">סכמה</span></figcaption>
+</figure>
+
+<div class="tw"><table class="rt">
+<thead><tr><th>טכניקה</th><th>מה זה</th><th>אצלנו</th><th>סטטוס</th></tr></thead>
+<tbody>
+<tr><td>סמכות שרת</td><td>השרת מחליט על כל פגיעה, נזק ומוות</td><td>zone.py, ‏20Hz</td><td><span class="tag ok">קיים</span></td></tr>
+<tr><td>Prediction של תנועה</td><td>השחקן זז מיד אצלו, השרת מתקן</td><td>הגיבור מצויר לפני השרת</td><td><span class="tag ok">קיים</span></td></tr>
+<tr><td>Prediction של התחלת מכה</td><td>אנימציית wind-up מתחילה מיד בלקוח, הפגיעה מהשרת</td><td>להוסיף ל-melee ול-cast</td><td><span class="tag mid">חלקי</span></td></tr>
+<tr><td>Input buffer</td><td>לחיצה בסוף פעולה נשמרת לפעולה הבאה</td><td><span class="ltr">BUFFER_T = 0.4</span>, ‏<span class="ltr">BUFFER_KEEP = 0.5</span></td><td><span class="tag ok">קיים</span></td></tr>
+<tr><td>Lag compensation להגנה</td><td>parry, roll ו-Bulwark נבדקים לפי זמן הלקוח, עד 120ms</td><td>חותמת זמן בכל הודעת input</td><td><span class="tag no">חסר</span></td></tr>
+<tr><td>Wind-up מינימלי</td><td>כל מכה של אויב שאפשר להגיב אליה: לפחות 500ms טלגרף</td><td>כלל עיצוב לכל אויב חדש</td><td><span class="tag mid">חלקי</span></td></tr>
+<tr><td>Hitstop בלקוח בלבד</td><td>השרת לא קופא, הלקוח משלים</td><td>ראו 3.6</td><td><span class="tag no">חסר</span></td></tr>
+<tr><td>Interpolation של אחרים</td><td>שחקנים ואויבים מוצגים 100ms "מאחור" וחלק</td><td>קיים חלקית, עם בעיות פינות</td><td><span class="tag mid">חלקי</span></td></tr>
+<tr><td>Snapshot עדיפות</td><td>בקרב: 20Hz לאויבים ב-15 מ', 10Hz לשאר</td><td>היום הכול 10Hz</td><td><span class="tag no">חסר</span></td></tr>
+</tbody></table></div>
+<p class="small">ל-GCD של WoW (‏1.5 שנ', עם haste עד 0.75 שנ' ב-retail, ו-1.0 שנ' ב-Classic) <span class="v">✓</span> אנחנו <b>לא</b> הולכים. אצלנו "ה-GCD" הוא ה-<span class="ltr">busy</span> של כל אנימציה, 0.4–1.2 שנ', וזה מה שנותן משקל. SpellQueueWindow של WoW (‏400ms) <span class="v">✓</span> הוא בעצם אותו רעיון כמו ה-input buffer שכבר יש לנו.</p>
+</details>
+
+<!-- ============ 5 ============ -->
+<details class="sec" id="s5" open>
+<summary><h2><span class="n">5</span>אויבים ובוסים</h2></summary>
+<p class="lead">הביקורת על HL (מעט סוגי אויבים, בוסים עם שתי תבניות) ועל MS2 (ספאם של unblockables, ספוגי נזק) מגדירה מה אסור לנו. הכלל: <b>כל סוג אויב שואל את השחקן שאלה אחרת</b>, וכל בוס מוסיף שאלה חדשה אחת.</p>
+
+<h3>5.1 ארכיטיפים</h3>
+<p>היום כבר יש "גידור" בסיסי לאויבים (<span class="ltr">MOB_FENCE</span>): Bandit ו-Skeleton מרימים שמירה מול מכה שלישית ברצף, Grunt מתחמק, Orc, Troll, Golem ו-Bear מכים מכה כבדה כל 3–4 מכות, ומכה של עלית כל פעם שנייה היא Crush <span class="tag ok">קיים</span>.</p>
+<div class="tw"><table class="rt">
+<thead><tr><th>ארכיטיפ</th><th>דוגמה בעולם</th><th>השאלה לשחקן</th><th>מכניקה</th><th>סטטוס</th></tr></thead>
+<tbody>
+<tr><td>Fencer (סייף)</td><td>Bandit, Skeleton</td><td>"אתה מספאם?"</td><td>שמירה מול המכה השלישית ברצף, בעיטה למי שתוקף מוקדם</td><td><span class="tag ok">קיים</span> (הבעיטה חסרה)</td></tr>
+<tr><td>Brute (כבד)</td><td>Orc, Troll</td><td>"אתה יודע לעשות parry?"</td><td>heavy זהוב כל 3, Crush אדום בעלית</td><td><span class="tag ok">קיים</span></td></tr>
+<tr><td>Skirmisher (מתחמק)</td><td>Grunt, זאבים</td><td>"אתה רודף או מחכה?"</td><td>מתחמק לצד, תוקף מאחור, בורח ב-30% חיים</td><td><span class="tag mid">חלקי</span></td></tr>
+<tr><td>Bulwark (מגן)</td><td>Golem, אבירי מוות</td><td>"אתה שובר שמירה?"</td><td>מגן קדמי, רק heavy, Shield Bash או מכה מאחור עוברים</td><td><span class="tag no">חסר</span></td></tr>
+<tr><td>Warded Caster</td><td>Wight, כוהני Abbess</td><td>"יש לך את הצבע הנכון?"</td><td>Ward צבעוני (אש, כפור, צל, טבע) כמו המגינים של HL. לחש מהבית הנכון שובר מיד</td><td><span class="tag no">חסר</span></td></tr>
+<tr><td>Swarm</td><td>Ghoul, עכבישים</td><td>"אתה יודע לשלוט בקהל?"</td><td>חלשים, מהירים, 6–10 בבת אחת. Whirlwind, Nova ו-Swipe זורחים</td><td><span class="tag mid">חלקי</span></td></tr>
+<tr><td>Artillery</td><td>קשתי שלד</td><td>"אתה סוגר מרחק?"</td><td>יורים מאחור, מתרחקים. Charge, Pounce ו-Blink פותרים</td><td><span class="tag ok">קיים</span> (קשתים בריד)</td></tr>
+<tr><td>Beast</td><td>Bear, Old Grizzlehide</td><td>"אתה קורא תנועה?"</td><td>הסתערות ארוכה עם טלגרף קרקע, נשיכה שמחזיקה</td><td><span class="tag mid">חלקי</span></td></tr>
+</tbody></table></div>
+
+<details class="sub"><summary>Wards של אויבים: המגינים הצבעוניים של Hogwarts, בגרסה שלנו</summary>
+<p>ב-HL המגן של האויב צבוע כמו סוג הלחש ששובר אותו (צהוב ל-Control, סגול ל-Force, אדום ל-Damage), ולחש מהסוג הנכון שובר אותו וגם מפעיל את האפקט שלו <span class="v">✓</span>. אצלנו ארבעה "בתים":</p>
+<div class="tw"><table class="rt"><thead><tr><th>Ward</th><th>צבע</th><th>נשבר ע"י</th><th>בונוס על שבירה</th></tr></thead><tbody>
+<tr><td>Ember Ward</td><td style="color:#e07a40">כתום</td><td>כפור: Ice Lance, Frost Arrow, Frost Nova</td><td>האויב קפוא 1.5 שנ'</td></tr>
+<tr><td>Rime Ward</td><td style="color:#8fc4ff">תכלת</td><td>אש: Fireball, Incinerate, Fire Arrow</td><td>Steam: עיוורון 2 שנ'</td></tr>
+<tr><td>Void Ward</td><td style="color:#a685d9">סגול</td><td>טבע וירח: Wrath, Moonfire, Starfall</td><td>+30% Break</td></tr>
+<tr><td>Grave Ward</td><td style="color:#86b56f">ירוק חיוור</td><td>צל: Shadow Bolt, Curses, Drain</td><td>האויב לא מתחדש 6 שנ'</td></tr>
+<tr><td>Iron Guard</td><td style="color:#b9c3cc">אפור</td><td>פיזי: Guard Counter, Shield Bash, Kick, heavy טעון</td><td>Break מיידי של 25%</td></tr>
+</tbody></table></div>
+<p>כך לכל כיתה יש תפקיד בקבוצה מול אויב מעורב. Mage עם ערכה A (אש, כפור, ברק) שובר שלושה מתוך חמישה. מול Void Ward צריך Druid.</p>
+</details>
+
+<h3>5.2 מפרט בוס לדוגמה: Saint Veyra, the Drowned Abbess</h3>
+<p>הבוס כבר קיים בקוד: Wight ברמה 11 בשער ה-Gothic Castle בים הצר, עם פעמון מתריע, slam, הסתערות במורד המדרגות ו-enrage ב-30%. שתי חוליות של שלדים וקשתים לפניה <span class="tag ok">קיים</span>. כאן ההצעה להפוך אותה לבוס הדגל של מערכת הקרב, לריד של 10.</p>
+
+<div class="grid two">
+<div class="stat"><div class="v">10 שחקנים</div><div class="l">2 טנקים, 2–3 מרפאים, 5–6 DPS. "Echo" לבד: לא קיים, זה ריד.</div></div>
+<div class="stat"><div class="v">6–8 דק'</div><div class="l">אורך מטרה של קרב. Enrage קשיח ב-10 דק'.</div></div>
+<div class="stat"><div class="v">Break ×3</div><div class="l">נשברת 3–4 פעמים לאורך הקרב, כל שבירה = רגע של כל הריד.</div></div>
+<div class="stat"><div class="v">1 מתוך 5</div><div class="l">שיעור המכות האדומות. כל השאר זהובות, סגולות או קרקע.</div></div>
+</div>
+
+<figure>
+<svg viewBox="0 0 420 300" role="img" aria-label="שלבי בוס">
+<rect width="420" height="300" fill="#120e0b"/>
+<text x="210" y="22" fill="#f3d39a" font-size="15" text-anchor="middle" font-family="Georgia">שלושה שלבים לפי חיים</text>
+<rect x="20" y="40" width="380" height="28" rx="6" fill="#2a1512"/>
+<rect x="210" y="40" width="190" height="28" rx="6" fill="#6b2b20"/><rect x="96" y="40" width="114" height="28" fill="#8a3a22"/><rect x="20" y="40" width="76" height="28" rx="6" fill="#b0482a"/>
+<g font-size="12" fill="#fff" text-anchor="middle"><text x="305" y="59">I · 100–50%</text><text x="153" y="59">II · 50–20%</text><text x="58" y="59">III · 20–0</text></g>
+<g font-size="12.5">
+<text x="400" y="96" fill="#f3d39a" text-anchor="start">I. פעמוני המנזר</text>
+<text x="400" y="114" fill="#a89a88" text-anchor="start">מכות פעמון זהובות לטנק · 2 פעמונים סגולים</text>
+<text x="400" y="130" fill="#a89a88" text-anchor="start">(Void Ward) שה-Ranged שוברים לפני הצלצול</text>
+<text x="400" y="160" fill="#f3d39a" text-anchor="start">II. הגאות</text>
+<text x="400" y="178" fill="#a89a88" text-anchor="start">המים עולים, חצי מהזירה מוצפת (תנועה איטית)</text>
+<text x="400" y="194" fill="#a89a88" text-anchor="start">Crush אדום לסירוגין על T1 ו-T2 · תוספות Swarm</text>
+<text x="400" y="224" fill="#f3d39a" text-anchor="start">III. התפילה האחרונה</text>
+<text x="400" y="242" fill="#a89a88" text-anchor="start">Enrage: מכות מהירות יותר, Break רך יותר (×0.7)</text>
+<text x="400" y="258" fill="#a89a88" text-anchor="start">cast של 6 שנ' "Drowning Hymn": רק Kick + Break עוצרים</text>
+</g>
+<text x="210" y="290" fill="#a89a88" font-size="11.5" text-anchor="middle">הפס רץ מימין לשמאל, כמו פס החיים במשחק</text>
+</svg>
+<figcaption><b>תרשים 10.</b> השלבים של Saint Veyra. לכל שלב שאלה אחת חדשה: I = עבודת צבעים, II = מיקום וחילוף טנקים, III = קטיעה בזמן. <span class="mock">סכמה</span></figcaption>
+</figure>
+
+<details class="sub"><summary>כל המכות של Saint Veyra</summary>
+<div class="tw"><table class="rt"><thead><tr><th>מכה</th><th>צבע</th><th>Wind-up</th><th>מה עושים</th><th>אם נכשלים</th></tr></thead><tbody>
+<tr><td>Bell Toll (מכת פעמון)</td><td style="color:#f3d39a">זהב</td><td class="num">900 ms</td><td>הטנק עושה parry או Bulwark</td><td>stagger לטנק, 35% חיים</td></tr>
+<tr><td>Double Toll</td><td style="color:#f3d39a">זהב ×2</td><td class="num">700 + 500 ms</td><td>parry כפול (בודק את ה-parry הרצוף)</td><td>השני מפיל</td></tr>
+<tr><td>Grave Slam</td><td style="color:#e05a40">אדום</td><td class="num">1100 ms</td><td>roll, אי אפשר לחסום</td><td>Exposed, 50% חיים</td></tr>
+<tr><td>Stair Charge</td><td>קרקע כחולה</td><td class="num">1400 ms</td><td>לצאת מהקו</td><td>נזרקים במורד המדרגות</td></tr>
+<tr><td>Chime of Drowning</td><td style="color:#a685d9">סגול (פעמונים)</td><td class="num">8 s</td><td>לשבור את ה-Void Ward של הפעמונים</td><td>כל הריד נדחף ומאבד 20%</td></tr>
+<tr><td>Holy Water Bolt</td><td style="color:#a685d9">סגול</td><td class="num">600 ms</td><td>Mage: Reflect. אחרים: roll</td><td>Ward נשבר, cast נקטע</td></tr>
+<tr><td>Drowning Hymn</td><td>cast גלוי</td><td class="num">6 s</td><td>Kick של Rogue או Break מלא</td><td>wipe</td></tr>
+</tbody></table></div>
+<p><b>שלל:</b> "Abbess's Bell-Clapper" (חומר לחישול, Master בלבד), "Drowned Vestments" (שריון בד ל-Mage), "Tidecaller Shield" (Knight). ובקולקשן: שלוש משבצות חדשות ב-Collection Log <span class="tag ok">קיים</span> (המנגנון).</p>
+</details>
+
+<details class="sub"><summary>בוס דנג'ן לחמישה: The Bell-Warden (Sunken Crypts)</summary>
+<p>קיים היום בקוד: Wight בעיגול זימון אדום, ×7 חיים, ×1.3 נזק, ברמת הקבוצה +2 <span class="tag ok">קיים</span>. הצעה: בוס "בית ספר" שמלמד את כל המערכת לפני הריד.</p>
+<ul>
+<li><b>שלב 1:</b> רק מכות זהובות. מלמד parry ו-Guard Counter. Break ראשון אחרי כדקה, עם הסבר קצר על המסך ("Break! מכה עכשיו").</li>
+<li><b>שלב 2 (60%):</b> שני "Bell Ringers" עם Grave Ward ירוק. מלמד Wards וצבעים.</li>
+<li><b>שלב 3 (25%):</b> Crush אדום ראשון, עם טלגרף ארוך במיוחד (1.4 שנ'). מלמד roll.</li>
+<li>לקבוצה של 1–2: Echo של "Waysister" (מרפאת NPC) מצטרפת, כמו Spirit Ash של ER, בלי להעלות את חיי הבוס <span class="v">✓</span> (ככה זה ב-ER).</li>
+</ul>
+</details>
+
+<h3>5.3 כללי ברזל לעיצוב אויבים</h3>
+<ol>
+<li>כל מכה שאפשר להגיב אליה: <b>לפחות 500ms</b> טלגרף (בדפדפן ובטלפון).</li>
+<li>לכל היותר <b>1 מכל 4</b> מכות של בוס היא אדומה.</li>
+<li>כל delayed attack (מכה מושהית בסגנון ER) מסומנת בשינוי צליל באמצע, כדי שתהיה אפשר ללמוד אותה.</li>
+<li>אין "ספוג": אם בוס עובר 10 דק' בקבוצה מכוונת, מקצרים חיים ולא מוסיפים.</li>
+<li>כל אויב חדש נבדק מול כל 6 הכיתות לבד. לפחות 4 מהן צריכות לנצח אותו בלי ציוד מיוחד.</li>
+</ol>
+</details>
+
+<!-- ============ 6 ============ -->
+<details class="sec" id="s6" open>
+<summary><h2><span class="n">6</span>התקדמות סביב הקרב: כלכלה, מסחר, חישול, בית, גילדות</h2></summary>
+<p class="lead">ממחקר השימור (11.12): <b>Albion</b> הראה שכשכמעט כל פריט מיוצר בידי שחקן, לכל סגנון משחק יש תפקיד. <b>UO</b> הראה שבית בעולם המשותף יוצר מחויבות. <b>OSRS</b> הראה שמטרות ארוכות שהשחקן בוחר (99, Collection Log) מחזיקות אלפי שעות. ו-Koster: כלכלה מונעת שחקנים היא לא עניין של כסף, אלא של תפקיד לכל דרך משחק. אצלנו: <b>כל מערכת כלכלית צריכה לייצר משהו שלוחם צריך באמת, ולצרוך משהו שהקרב משאיר אחריו.</b></p>
+
+<h3>6.1 הלולאה</h3>
+<figure>
+<svg viewBox="0 0 420 440" role="img" aria-label="לולאת כלכלה">
+<defs><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e0b06a"/></marker></defs>
+<rect width="420" height="440" fill="#120e0b"/>
+<text x="210" y="24" fill="#f3d39a" font-size="16" text-anchor="middle" font-family="Georgia">הקרב במרכז הכלכלה</text>
+<circle cx="210" cy="225" r="58" fill="#3a1b16" stroke="#e05a40" stroke-width="2"/>
+<text x="210" y="220" fill="#f6b3a3" font-size="17" text-anchor="middle" font-weight="700">קרב</text>
+<text x="210" y="240" fill="#a89a88" font-size="11.5" text-anchor="middle">שלל · שחיקה · צריכה</text>
+<g font-size="13" text-anchor="middle">
+<rect x="150" y="44" width="120" height="50" rx="10" fill="#1f2a1a" stroke="#86b56f"/><text x="210" y="66" fill="#cfe9bf">איסוף</text><text x="210" y="84" fill="#a89a88" font-size="11">כרייה · כריתה · דיג</text>
+<rect x="296" y="120" width="112" height="50" rx="10" fill="#2a2017" stroke="#e0b06a"/><text x="352" y="142" fill="#f3d39a">חישול ובישול</text><text x="352" y="160" fill="#a89a88" font-size="11">Fine · Master · חותם</text>
+<rect x="296" y="290" width="112" height="50" rx="10" fill="#17283a" stroke="#6fa3d6"/><text x="352" y="312" fill="#cfe1f5">שוק ומסחר</text><text x="352" y="330" fill="#a89a88" font-size="11">trade · AH אזורי</text>
+<rect x="150" y="370" width="120" height="50" rx="10" fill="#2c2140" stroke="#a685d9"/><text x="210" y="392" fill="#dccbf7">בית וגילדה</text><text x="210" y="410" fill="#a89a88" font-size="11">אחסון · מתקנים · ריד</text>
+<rect x="12" y="290" width="112" height="50" rx="10" fill="#3a1b16" stroke="#c2523c"/><text x="68" y="312" fill="#f6b3a3">שקיעה (Sinks)</text><text x="68" y="330" fill="#a89a88" font-size="11">תיקון · שבירה · עמלות</text>
+<rect x="12" y="120" width="112" height="50" rx="10" fill="#2b2617" stroke="#e9d08a"/><text x="68" y="142" fill="#e9d08a">סקילים עד 99</text><text x="68" y="160" fill="#a89a88" font-size="11">XP · Collection Log</text>
+</g>
+<g fill="none" stroke="#e0b06a" stroke-width="1.8">
+<path d="M270 80 Q320 90 340 116" marker-end="url(#a4)"/>
+<path d="M352 172 V286" marker-end="url(#a4)"/>
+<path d="M300 336 Q280 380 274 390" marker-end="url(#a4)"/>
+<path d="M210 368 V286" marker-end="url(#a4)"/>
+<path d="M296 160 Q270 180 262 196" marker-end="url(#a4)"/>
+<path d="M160 250 Q120 280 110 288" marker-end="url(#a4)"/>
+<path d="M68 288 V174" marker-end="url(#a4)"/>
+<path d="M124 130 Q140 100 148 84" marker-end="url(#a4)"/>
+<path d="M155 205 Q130 180 120 172" marker-end="url(#a4)"/>
+</g>
+</svg>
+<figcaption><b>תרשים 11.</b> כל חץ הוא זרם אמיתי של פריטים או כסף. הקרב צורך ציוד (שחיקה), אוכל ושיקויים, ומייצר חומרים נדירים שרק לוחמים מביאים (Bell-Clapper, עורות עלית). כך הנפח צריך את הלוחם, והלוחם צריך את הנפח. <span class="mock">סכמה</span></figcaption>
+</figure>
+
+<h3>6.2 כל מערכת, ואיך היא מזינה את הקרב</h3>
+<div class="tw"><table class="rt">
+<thead><tr><th>מערכת</th><th>היום</th><th>מה מוצע</th><th>הקשר לקרב</th><th>סטטוס</th></tr></thead>
+<tbody>
+<tr><td>ציוד ושלל</td><td>שלל עם rarity (5 דרגות) ו-affixes, תיק של 24, ‏9 משבצות ציוד, בוס ועלית נותנים rarity גבוה יותר</td><td>affixes "של קרב": +Break, חלון parry +20ms, Resolve על Riposte. משקל שריון קובע roll</td><td>ציוד משנה איך אתה נלחם, לא רק כמה</td><td><span class="tag mid">חלקי</span></td></tr>
+<tr><td>חישול</td><td>איכות Poor / Common / Fine / Master, ‏XP חישול מעלה item level, חותם הנפח על Fine ו-Master, תיקון בסדן, ה-Ironwrights (גילדת מלאכה עם 4 משימות)</td><td>"Tempering": הנפח בוחר affix אחד מתוך 3 לפי חומר. חומרים נדירים מבוסים (Master בלבד). בהמשך: נשק עם "זיכרון" של הבוס שהרג</td><td>הנשק הטוב בשרת יוצא מיד של שחקן, לא מבוס</td><td><span class="tag mid">חלקי</span></td></tr>
+<tr><td>שחיקה ותיקון</td><td>durability, שחיקה בכל פגיעה (פעם בדקה), תיקון בסדן לפי ציון עבודה</td><td>Parry מושלם לא שוחק. Crush שחוטפים שוחק ×3. שבירה מלאה = הפריט חלש ב-50% עד תיקון</td><td>טעות בקרב עולה כסף. ה-sink העיקרי</td><td><span class="tag ok">קיים</span></td></tr>
+<tr><td>סקילים עד 99</td><td>Mining, Woodcutting, Fishing, Cooking, Smithing, Thievery. דרגה = ‏XP/10, עד 100, עקומה לינארית</td><td>עקומה של OSRS: 99 דורש 13,034,431 XP, ו-92 הוא חצי הדרך <span class="v">✓</span>. Cape ב-99. בנוסף "סקילי קרב": Swordsmanship, Archery, Arcana, Shapeshifting, עד 99, שמתקדמים בשימוש</td><td>סקיל קרב פותח ואריאנט ליכולת (Overhead ב-50 = טעינה מהירה יותר)</td><td><span class="tag mid">חלקי</span></td></tr>
+<tr><td>בישול ושיקויים</td><td>בישול אצל Nell, דגים, מנות שנשרפות לטירונים</td><td>"Rations" לקרב: +10% סטמינה ל-30 דק', ‏Resolve מתחיל בקטע אחד, מאנה מהירה. שיקוי ריפוי של 3 טעינות (כמו flask של ER)</td><td>הכנה לריד = צורך קבוע באוכל</td><td><span class="tag mid">חלקי</span></td></tr>
+<tr><td>מסחר בין שחקנים</td><td>trade.py: ‏8 מ', הצעה, נעילה, אישור כפול, החלפה אטומית בשרת</td><td>להשאיר. להוסיף: היסטוריית מסחר, "חוזה עבודה" (שלם לנפח מראש על Master)</td><td>הדרך לקנות ציוד קרב מחבר</td><td><span class="tag ok">קיים</span></td></tr>
+<tr><td>שוק / Auction House</td><td>אין. יש חנויות NPC (Westhaven, חנויות Erebor)</td><td><b>שווקים אזוריים</b> בסגנון Albion: לוח בכל עיר (Brackenwatch, Westhaven, Erebor), מחירים שונים, הובלה ביניהם בעגלה או בסוס (שיש כבר), עמלה של 4% כ-sink</td><td>שלל של בוס נמכר בעיר הקרובה לבוס בזול, ובעיר הרחוקה ביוקר</td><td><span class="tag no">חסר</span></td></tr>
+<tr><td>בית (Homestead)</td><td>בקתה אחת לשחקן בעולם הפתוח, נבנית ב-7 שלבים (עצים ובר ברזל לצירים), נשארת כשהבעלים מנותק (UO)</td><td>מתקנים: מעמד שריון (החלפת סט בלחיצה), בובת אימון (מודדת חלון parry ונזק), סדן ביתי, מחסן. בהמשך: מוכר NPC בסגנון UO</td><td>הבית הוא "חדר ההכנה" לקרב</td><td><span class="tag mid">חלקי</span></td></tr>
+<tr><td>גילדות</td><td>v1: שם, תג, 4 דרגות, MOTD, ערוץ, נשמר בשרת. אולם Arcanum בתרומות (3 שכבות). גילדות סיפור (Ironwrights, Night Work)</td><td>בנק גילדה, ריד שבועי, אולם גילדה על חלקת בית, "Guild Forge" (בונוס איכות לחברים), דגלים מבוסים</td><td>הריד הוא הסיבה להצטרף לגילדה</td><td><span class="tag mid">חלקי</span></td></tr>
+<tr><td>Collection Log</td><td>כל חיה ובוס שהובסו, מקומות, משימות, Fine/Master לפי תבנית, דגים ומנות. דרגות 20/50/100% עם כותרת</td><td>משבצות קרב: "Riposte על כל סוג אויב", "parry מושלם ×100", "Saint Veyra בלי מוות"</td><td>מטרה ארוכה שהשחקן בוחר</td><td><span class="tag ok">קיים</span></td></tr>
+<tr><td>עונש מוות</td><td>רוח, הליכה לגופה (30 מ') או Waysister shrine</td><td>להשאיר (ידידותי). להוסיף: שחיקה של 10% על מוות. בלי full loot בעולם הרגיל</td><td>מוות כואב, אבל לא מוחק שעות</td><td><span class="tag ok">קיים</span></td></tr>
+</tbody></table></div>
+
+<h3>6.3 דוגמה אחת מקצה לקצה: חרב ה-Tidecaller</h3>
+<div class="card gold">
+<ol>
+<li><b>Mira (Knight)</b> מנצחת את Saint Veyra עם הגילדה. נופל לה "Bell-Clapper" (חומר, לא נשק).</li>
+<li>היא לא נפחית. היא מוכרת אותו בשוק של <b>Westhaven</b> (רחוק מהריד, מחיר גבוה), או נותנת ל-<b>Oswin</b>, נפח בגילדה, דרך חלון ה-trade.</li>
+<li>Oswin כורה ברזל ב-Redstone Delve (Mining 70), מתיך, ומחשל Longsword ברמת <b>Master</b>. נכנס החותם שלו: "Forged by Oswin" <span class="tag ok">קיים</span>.</li>
+<li>Tempering: הוא בוחר "Tidecaller: Riposte מחזיר 1 קטע Resolve" מתוך 3 אפשרויות.</li>
+<li>Mira נלחמת. כל Crush שהיא חוטפת שוחק את החרב. כל שבוע היא חוזרת ל-Oswin לתיקון ומשלמת בכסף או בדגים מבושלים.</li>
+<li>החרב נכנסת ל-Collection Log של שניהם: "Master Longsword" אצלו, "Tidecaller wielded" אצלה.</li>
+</ol>
+<p class="small">כל שלב פה משתמש במערכת שכבר קיימת, חוץ מ-Tempering, השוק האזורי והחומר מהבוס.</p>
+</div>
+
+<h3>6.4 איזון: ברזים ושקיעות</h3>
+<div class="grid two">
+<div class="card"><h4>ברזים (כסף ופריטים נכנסים)</h4><ul><li>שלל מאויבים ובוסים</li><li>מכירה לחנויות NPC (מחיר נמוך בכוונה)</li><li>משימות</li><li>איסוף (עצים, עפרות, דגים)</li></ul></div>
+<div class="card"><h4>שקיעות (יוצאים)</h4><ul><li>תיקון (העיקרי, קשור ישירות לטעויות בקרב)</li><li>עמלת שוק 4%</li><li>צריכה: אוכל, שיקויים, חצים</li><li>חומרים שנשרפים בחישול שנכשל</li><li>בניית בית וגילדה</li><li>שבירה מלאה של פריט אחרי 3 שבירות בלי תיקון</li></ul></div>
+</div>
+<p class="small">מדד בריאות פשוט: סך כל הכסף בשרת צריך לגדול לאט יותר ממספר השעות שנשחקו. אם הוא גדל מהר יותר, מוסיפים sink.</p>
+</details>
+
+<!-- ============ 7 ============ -->
+<details class="sec" id="s7" open>
+<summary><h2><span class="n">7</span>שליטה במגע בטלפון</h2></summary>
+<p class="lead">היום אין שליטה במגע בכלל <span class="tag no">חסר</span>. המשחק נשלט במקלדת ובעכבר (F לנעילה, Tab, גלגל יכולות, Shift ל-sprint). כדי שהקרב יעבוד בטלפון הוא צריך להיות כזה שאפשר לשחק בשני אגודלים, וזה משפיע על העיצוב כבר עכשיו.</p>
+
+<figure>
+<svg viewBox="0 0 420 250" role="img" aria-label="מוקאפ שליטה במגע">
+<rect width="420" height="250" fill="#120e0b"/>
+<rect x="10" y="12" width="400" height="214" rx="24" fill="#0a0806" stroke="#5a4636" stroke-width="3"/>
+<rect x="22" y="24" width="376" height="190" rx="14" fill="#1a2418"/>
+<rect x="22" y="24" width="376" height="190" rx="14" fill="url(#gr)"/>
+<defs><linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3a44"/><stop offset="1" stop-color="#1a2418"/></linearGradient></defs>
+<g font-size="9.5" fill="#ece4d8">
+<rect x="270" y="32" width="120" height="8" rx="2" fill="#2a1512"/><rect x="280" y="32" width="110" height="8" rx="2" fill="#c2523c"/>
+<rect x="270" y="43" width="120" height="5" rx="2" fill="#1d2a17"/><rect x="300" y="43" width="90" height="5" rx="2" fill="#86b56f"/>
+<rect x="340" y="51" width="24" height="5" rx="1" fill="#e0b06a"/><rect x="366" y="51" width="24" height="5" rx="1" fill="#e0b06a"/><rect x="314" y="51" width="24" height="5" rx="1" fill="#3a3016"/>
+<text x="210" y="40" text-anchor="middle" fill="#f6b3a3">Orc עלית</text>
+<rect x="150" y="45" width="120" height="6" rx="2" fill="#c2523c"/><rect x="150" y="53" width="120" height="4" rx="2" fill="#f3d39a"/>
+</g>
+<circle cx="205" cy="120" r="16" fill="none" stroke="#f3d39a" stroke-width="2.5"/><text x="205" y="124" fill="#f3d39a" font-size="10" text-anchor="middle">!</text>
+<rect x="196" y="140" width="18" height="34" rx="6" fill="#c9a25a"/>
+<circle cx="90" cy="160" r="40" fill="rgba(255,255,255,.06)" stroke="#a89a88"/><circle cx="96" cy="154" r="16" fill="rgba(255,255,255,.18)"/>
+<text x="90" y="214" fill="#a89a88" font-size="9.5" text-anchor="middle">ג'ויסטיק צף</text>
+<g text-anchor="middle" font-size="9.5">
+<circle cx="350" cy="170" r="24" fill="#3a2414" stroke="#d9733f" stroke-width="2"/><text x="350" y="168" fill="#ffd0b0">מכה</text><text x="350" y="180" fill="#a89a88" font-size="8">החזק=heavy</text>
+<circle cx="306" cy="190" r="17" fill="#1c2236" stroke="#9fb8f0" stroke-width="2"/><text x="306" y="194" fill="#cfe1f5">Roll</text>
+<circle cx="370" cy="124" r="17" fill="#17283a" stroke="#6fa3d6" stroke-width="2"/><text x="370" y="128" fill="#cfe1f5">Guard</text>
+<circle cx="316" cy="142" r="13" fill="#2a2017" stroke="#e0b06a"/><text x="316" y="145" fill="#f3d39a" font-size="8.5">1</text>
+<circle cx="290" cy="160" r="13" fill="#2a2017" stroke="#e0b06a"/><text x="290" y="163" fill="#f3d39a" font-size="8.5">2</text>
+<circle cx="330" cy="112" r="13" fill="#2a2017" stroke="#e0b06a"/><text x="330" y="115" fill="#f3d39a" font-size="8.5">3</text>
+<circle cx="276" cy="190" r="0" />
+<circle cx="350" cy="90" r="13" fill="#2a2017" stroke="#e0b06a"/><text x="350" y="93" fill="#f3d39a" font-size="8.5">4</text>
+<rect x="378" y="76" width="18" height="30" rx="5" fill="#2c2140" stroke="#a685d9"/><text x="387" y="95" fill="#dccbf7" font-size="8">A/B</text>
+<rect x="30" y="30" width="34" height="18" rx="5" fill="#2a2017" stroke="#5a4636"/><text x="47" y="43" fill="#a89a88" font-size="8.5">☰</text>
+<rect x="160" y="190" width="90" height="16" rx="5" fill="rgba(0,0,0,.4)"/><text x="205" y="202" fill="#a89a88" font-size="8.5">גרור כאן = מצלמה</text>
+</g>
+</svg>
+<figcaption><b>תרשים 12.</b> פריסה לרוחב: ג'ויסטיק צף בצד שמאל, ובצד ימין "קשת" של כפתורים סביב כפתור המכה. 4 יכולות + החלפת ערכה A/B. ההילה הזהובה מעל הדמות. <span class="mock">מוקאפ</span></figcaption>
+</figure>
+
+<h3>עקרונות</h3>
+<ul>
+<li><b>Soft lock כברירת מחדל</b> (כמו HL): המכה פונה לאויב הכי קרוב בקונוס של 60° מול המצלמה. טאפ כפול על אויב = נעילה קשיחה.</li>
+<li><b>Guard: החזקה. Parry: טאפ</b>, וזה בדיוק המיפוי של Protego ב-HL (טאפ = חסימה, החזקה = Stupefy נגדי) <span class="v">✓</span>. אצלנו: טאפ = parry, החזקה = block. ל-Mage, שחרור אחרי החזקה = Reflect.</li>
+<li><b>4 יכולות בלבד על המסך</b>, ועוד כפתור החלפה לערכה B. זה הסיבה שהמערכת ב-3.7 בנויה על ערכות של 4. בדסקטופ אפשר גם 8 בבת אחת (1–8).</li>
+<li><b>Heavy = החזקה על כפתור המכה</b>, ו-charged = החזקה ארוכה. אין כפתור נפרד.</li>
+<li><b>Roll בהחלקה</b> (swipe) על החצי הימני של המסך, לכיוון ההחלקה. או כפתור.</li>
+<li><b>חלונות רחבים יותר בטלפון:</b> parry מושלם 180ms במקום 160 (מגע איטי בכ-20–40ms מעכבר), ו-input buffer של 0.5 שנ'.</li>
+<li><b>Haptics</b> (‏<span class="ltr">navigator.vibrate</span>, באנדרואיד): 20ms ב-parry, ‏40ms ב-Riposte. ב-iOS Safari זה לא נתמך, ולכן לא לבנות עליו <span class="h">≈</span>.</li>
+<li><b>ביצועים:</b> בטלפון רק הדמות שלך מקבלת hitstop, ואין רעידת מצלמה (בחילה במסך קטן).</li>
+<li><b>מסך לאורך:</b> לא לקרב. לאורך = מפה, תיק, מסחר, צ'אט.</li>
+</ul>
+
+<h3>HUD בדסקטופ</h3>
+<figure>
+<svg viewBox="0 0 420 250" role="img" aria-label="מוקאפ HUD">
+<rect width="420" height="250" fill="#1a2418"/>
+<rect width="420" height="250" fill="url(#gr)"/>
+<g font-size="10">
+<rect x="292" y="10" width="118" height="54" rx="6" fill="rgba(0,0,0,.45)" stroke="#3b2f25"/>
+<text x="402" y="24" fill="#f3d39a" text-anchor="start">Gerard · 12</text>
+<rect x="300" y="30" width="102" height="8" rx="2" fill="#c2523c"/><rect x="300" y="40" width="102" height="5" rx="2" fill="#86b56f"/>
+<rect x="378" y="48" width="24" height="5" fill="#e0b06a"/><rect x="352" y="48" width="24" height="5" fill="#e0b06a"/><rect x="326" y="48" width="24" height="5" fill="#3a3016"/>
+<rect x="10" y="10" width="92" height="74" rx="6" fill="rgba(0,0,0,.45)" stroke="#3b2f25"/>
+<text x="56" y="24" fill="#a89a88" text-anchor="middle">קבוצה</text>
+<rect x="18" y="30" width="76" height="7" fill="#c2523c"/><rect x="18" y="42" width="60" height="7" fill="#c2523c"/><rect x="18" y="54" width="30" height="7" fill="#c2523c"/><rect x="18" y="66" width="70" height="7" fill="#c2523c"/>
+<rect x="140" y="12" width="140" height="34" rx="6" fill="rgba(0,0,0,.45)" stroke="#3b2f25"/>
+<text x="210" y="24" fill="#f6b3a3" text-anchor="middle">Saint Veyra · שלב II</text>
+<rect x="148" y="28" width="124" height="7" fill="#c2523c"/><rect x="148" y="37" width="124" height="4" fill="#f3d39a"/>
+</g>
+<circle cx="210" cy="128" r="18" fill="none" stroke="#e05a40" stroke-width="3" stroke-dasharray="6 3"/>
+<rect x="201" y="148" width="18" height="36" rx="6" fill="#c9a25a"/>
+<g font-size="10" text-anchor="middle">
+<rect x="104" y="206" width="212" height="34" rx="8" fill="rgba(0,0,0,.5)" stroke="#3b2f25"/>
+<g fill="#2a2017" stroke="#e0b06a"><rect x="112" y="211" width="22" height="24" rx="4"/><rect x="138" y="211" width="22" height="24" rx="4"/><rect x="164" y="211" width="22" height="24" rx="4"/><rect x="190" y="211" width="22" height="24" rx="4"/></g>
+<g fill="#1d1712" stroke="#5a4636"><rect x="226" y="211" width="20" height="24" rx="4"/><rect x="250" y="211" width="20" height="24" rx="4"/><rect x="274" y="211" width="20" height="24" rx="4"/><rect x="296" y="211" width="16" height="24" rx="4"/></g>
+<text x="123" y="227" fill="#f3d39a">1</text><text x="149" y="227" fill="#f3d39a">2</text><text x="175" y="227" fill="#f3d39a">3</text><text x="201" y="227" fill="#f3d39a">4</text>
+<text x="236" y="227" fill="#a89a88">5</text><text x="260" y="227" fill="#a89a88">6</text><text x="284" y="227" fill="#a89a88">7</text><text x="304" y="227" fill="#a89a88">8</text>
+</g>
+<text x="210" y="198" fill="#a89a88" font-size="10" text-anchor="middle">ערכה A מוארת · B עמומה · Q מחליף</text>
+</svg>
+<figcaption><b>תרשים 13.</b> HUD בדסקטופ: פסי Plate, HP, סטמינה ו-Resolve למעלה מימין. הבוס, השלב וה-Break במרכז. הקבוצה משמאל. שתי ערכות של 4 למטה. ההילה האדומה מעל הדמות = Crush בדרך. <span class="mock">מוקאפ</span></figcaption>
+</figure>
+</details>
+
+<!-- ============ 8 ============ -->
+<details class="sec" id="s8" open>
+<summary><h2><span class="n">8</span>מפת דרכים: P1 עד P5</h2></summary>
+<p class="lead">גודל: <span class="size">S</span> עד יום עבודה, <span class="size">M</span> ‏2–4 ימים, <span class="size">L</span> שבוע, <span class="size">XL</span> יותר משבוע. הסדר לפי השפעה חלקי מאמץ, כמו במחקר מ-13.12. אחרי כל שלב: סרטון A/B לפני ואחרי, כמו שנעשה היום עם מתגי <span class="ltr">?xx40</span>.</p>
+
+<figure>
+<svg viewBox="0 0 420 230" role="img" aria-label="ציר מפת דרכים">
+<rect width="420" height="230" fill="#120e0b"/>
+<g font-size="12.5">
+<rect x="250" y="20" width="150" height="30" rx="6" fill="#3a2414" stroke="#d9733f"/><text x="325" y="40" fill="#ffd0b0" text-anchor="middle">P1 · תחושה וקריאות</text>
+<rect x="180" y="60" width="150" height="30" rx="6" fill="#2a2017" stroke="#e0b06a"/><text x="255" y="80" fill="#f3d39a" text-anchor="middle">P2 · ליבת המודל</text>
+<rect x="110" y="100" width="150" height="30" rx="6" fill="#17283a" stroke="#6fa3d6"/><text x="185" y="120" fill="#cfe1f5" text-anchor="middle">P3 · כיתות וערכות</text>
+<rect x="60" y="140" width="150" height="30" rx="6" fill="#1f2a1a" stroke="#86b56f"/><text x="135" y="160" fill="#cfe9bf" text-anchor="middle">P4 · קבוצה וריד</text>
+<rect x="20" y="180" width="150" height="30" rx="6" fill="#2c2140" stroke="#a685d9"/><text x="95" y="200" fill="#dccbf7" text-anchor="middle">P5 · כלכלה וטלפון</text>
+</g>
+</svg>
+<figcaption><b>תרשים 14.</b> השלבים חופפים בחלקם. P1 לא משנה איזון בכלל, ולכן אפשר להתחיל בו מיד. <span class="mock">סכמה</span></figcaption>
+</figure>
+
+<h3>P1: תחושה וקריאות (בלי לשנות איזון)</h3>
+<div class="prio"><span class="t">Hitstop לפי משקל: ‏45/110/180ms, תקרה 200, בלקוח בלבד</span><div class="meta"><span class="size">S</span><span class="tag no">חסר</span></div></div>
+<div class="prio"><span class="t">Hit-pose snap ו-cross-fade של 0ms לאנימציות פגיעה</span><div class="meta"><span class="size">M</span><span class="tag no">חסר</span></div></div>
+<div class="prio"><span class="t">הילת טלגרף מעל השחקן המאוים (זהב, אדום, סגול) + צליל לכל צבע</span><div class="meta"><span class="size">M</span><span class="tag mid">חלקי</span> (צבע על האויב קיים)</div></div>
+<div class="prio"><span class="t">שכבות סאונד למכה (whoosh, thud, שכבה גבוהה, חומר)</span><div class="meta"><span class="size">M</span><span class="tag mid">חלקי</span></div></div>
+<div class="prio"><span class="t">פס Break מעוצב: צבע, "מכה אחת לשבירה", כריעה ונקודה זוהרת</span><div class="meta"><span class="size">S</span><span class="tag mid">חלקי</span> (פס Posture קיים)</div></div>
+<div class="prio"><span class="t">Riposte ×3 עם אנימציית סיום (היום ×2)</span><div class="meta"><span class="size">S</span><span class="tag mid">חלקי</span></div></div>
+
+<h3>P2: ליבת המודל</h3>
+<div class="prio"><span class="t">Parry בשתי דרגות (מושלם 0–160ms, מאוחר 160–300ms) + פיצוי השהיה עד 120ms</span><div class="meta"><span class="size">M</span><span class="tag mid">חלקי</span></div></div>
+<div class="prio"><span class="t">Resolve: נבנה מפגיעות, מממן יכולות כבדות. מכות בסיס בלי סטמינה ללוחמים</span><div class="meta"><span class="size">L</span><span class="tag no">חסר</span></div></div>
+<div class="prio"><span class="t">Guard Counter ל-Knight</span><div class="meta"><span class="size">M</span><span class="tag no">חסר</span></div></div>
+<div class="prio"><span class="t">Bulwark (Harden) ל-Knight, כולל הפעלה באמצע swing</span><div class="meta"><span class="size">M</span><span class="tag no">חסר</span></div></div>
+<div class="prio"><span class="t">טבלת Break לפי סוג מכה ונשק + regen בסגנון ER</span><div class="meta"><span class="size">M</span><span class="tag mid">חלקי</span></div></div>
+<div class="prio"><span class="t">Perfect dodge + roll לפי משקל שריון</span><div class="meta"><span class="size">M</span><span class="tag mid">חלקי</span> (roll קיים)</div></div>
+<div class="prio"><span class="t">ביטול wind-up ל-roll ב-30% הראשונים</span><div class="meta"><span class="size">S</span><span class="tag no">חסר</span></div></div>
+
+<h3>P3: כיתות וערכות</h3>
+<div class="prio"><span class="t">שתי ערכות של 4 והחלפה (Q / כפתור A/B)</span><div class="meta"><span class="size">M</span><span class="tag no">חסר</span> (גלגל יכולות קיים)</div></div>
+<div class="prio"><span class="t">Plate ל-Knight ול-Bear, Ward לכשפים (קטיעת cast כשנשבר)</span><div class="meta"><span class="size">L</span><span class="tag no">חסר</span></div></div>
+<div class="prio"><span class="t">Mage: Arcane Ward ו-Reflect, קומבו Shatter ו-Steam</span><div class="meta"><span class="size">L</span><span class="tag no">חסר</span></div></div>
+<div class="prio"><span class="t">Rogue: ערכה מלאה (Stealth, Ambush, Kick, Eviscerate, Evasion...)</span><div class="meta"><span class="size">XL</span><span class="tag mid">חלקי</span> (Dagger Strike בלבד)</div></div>
+<div class="prio"><span class="t">Druid: Form eject, ריפוי חברים</span><div class="meta"><span class="size">M</span><span class="tag no">חסר</span></div></div>
+<div class="prio"><span class="t">Warlock: Shadow Step, Life Tap. ‏Hunter: Mark</span><div class="meta"><span class="size">M</span><span class="tag no">חסר</span></div></div>
+<div class="prio"><span class="t">"בחירת הגנה" בשכבה 3 של ה-talents</span><div class="meta"><span class="size">L</span><span class="tag no">חסר</span></div></div>
+
+<h3>P4: קבוצה, דנג'ן וריד</h3>
+<div class="prio"><span class="t">Break משותף עם תרומה לכל שחקן + Execution קבוצתי</span><div class="meta"><span class="size">M</span><span class="tag no">חסר</span></div></div>
+<div class="prio"><span class="t">ריפוי מכוון לחברים (פרוג'קטיל, עיגול, beam) + נעילה על חבר</span><div class="meta"><span class="size">L</span><span class="tag mid">חלקי</span></div></div>
+<div class="prio"><span class="t">החייאה בסגנון Nightreign (גוסס 15 שנ', ואז afterlife)</span><div class="meta"><span class="size">M</span><span class="tag mid">חלקי</span> (afterlife קיים)</div></div>
+<div class="prio"><span class="t">Wards צבעוניים לאויבים (5 סוגים)</span><div class="meta"><span class="size">M</span><span class="tag no">חסר</span></div></div>
+<div class="prio"><span class="t">סקלה דינמית לעלית בעולם הפתוח + Echo בדנג'ן</span><div class="meta"><span class="size">M</span><span class="tag no">חסר</span></div></div>
+<div class="prio"><span class="t">Bell-Warden כבוס "בית ספר" (3 שלבים)</span><div class="meta"><span class="size">L</span><span class="tag mid">חלקי</span></div></div>
+<div class="prio"><span class="t">Saint Veyra כריד של 10, 3 שלבים, נעילה שבועית</span><div class="meta"><span class="size">XL</span><span class="tag mid">חלקי</span></div></div>
+<div class="prio"><span class="t">Snapshot ב-20Hz לאויבים קרובים בקרב</span><div class="meta"><span class="size">M</span><span class="tag no">חסר</span></div></div>
+
+<h3>P5: כלכלה, בית, גילדה וטלפון</h3>
+<div class="prio"><span class="t">Affixes "של קרב" + Tempering בחישול</span><div class="meta"><span class="size">L</span><span class="tag mid">חלקי</span></div></div>
+<div class="prio"><span class="t">חומרים מבוסים ל-Master בלבד</span><div class="meta"><span class="size">S</span><span class="tag no">חסר</span></div></div>
+<div class="prio"><span class="t">שווקים אזוריים (3 ערים) עם עמלה של 4%</span><div class="meta"><span class="size">XL</span><span class="tag no">חסר</span></div></div>
+<div class="prio"><span class="t">עקומת XP של OSRS ל-99 + סקילי קרב</span><div class="meta"><span class="size">L</span><span class="tag mid">חלקי</span></div></div>
+<div class="prio"><span class="t">מתקני בית: מעמד שריון, בובת אימון, סדן, מחסן</span><div class="meta"><span class="size">L</span><span class="tag mid">חלקי</span> (בקתה קיימת)</div></div>
+<div class="prio"><span class="t">בנק גילדה + ריד שבועי של גילדה + דגלים</span><div class="meta"><span class="size">L</span><span class="tag mid">חלקי</span></div></div>
+<div class="prio"><span class="t">Rations ושיקוי ריפוי של 3 טעינות</span><div class="meta"><span class="size">M</span><span class="tag mid">חלקי</span></div></div>
+<div class="prio"><span class="t">שליטה במגע: ג'ויסטיק, קשת כפתורים, soft lock, swipe roll</span><div class="meta"><span class="size">XL</span><span class="tag no">חסר</span></div></div>
+<div class="prio"><span class="t">Duel ו-Sparring בחצר הגילדה</span><div class="meta"><span class="size">M</span><span class="tag no">חסר</span></div></div>
+
+<div class="card gold">
+<h4>שמונת הצעדים הראשונים, בסדר</h4>
+<ol>
+<li>Hitstop ו-hit-pose (P1)</li>
+<li>הילת טלגרף מעל השחקן + צלילים (P1)</li>
+<li>פס Break מעוצב ו-Riposte ×3 (P1)</li>
+<li>Parry בשתי דרגות עם פיצוי השהיה (P2)</li>
+<li>Guard Counter ו-Bulwark ל-Knight (P2)</li>
+<li>Resolve ללוחמים (P2)</li>
+<li>שתי ערכות של 4 (P3), כי זה גם הבסיס לטלפון</li>
+<li>Break משותף ו-Execution (P4), כי זה הבסיס לכל קרב קבוצתי</li>
+</ol>
+</div>
+</details>
+
+<!-- ============ 9 ============ -->
+<details class="sec" id="s9">
+<summary><h2><span class="n">9</span>מה לא אומת, ומקורות</h2></summary>
+<h3>עובדות שלא הצלחתי לאמת</h3>
+<ul>
+<li><b>Mortal Shell II:</b> בבדיקה החוזרת לא נמצא מקור ל-<b>Resolve</b>, ל-<b>Break bar גלוי</b> (הביקורות מדברות על "stagger bar") ולטלגרף <b>אדום/צהוב</b>. הם מופיעים במחקר הקודם מ-13.12 עם מקורות כמו GamesHorizon ו-DTGRE, אבל לא אומתו שוב. הם מסומנים כאן <span class="h">≈</span>. Harden, Shells, היעדר stamina bar והיעדר co-op <b>כן</b> אומתו.</li>
+<li><b>Hogwarts Legacy:</b> צבע ההילה שאפשר לחסום מתואר פעם ככתום ופעם כצהוב (eip.gg). Spell Knowledge I ו-II: ב-Fextralife ברמה 5, ב-Sportskeeda ברמה 6. לא נמצא talent בשם "Ancient Magic Hotswap". Revelio הוא כלי חקירה, לא לחש קרב.</li>
+<li><b>Elden Ring:</b> מספרי Stance, i-frames ו-co-op מגיעים מוויקי קהילה (wiki.gg, Fextralife), ועשויים להשתנות בין פאצ'ים. מספרי Stance damage של jump ו-guard counter בנשק colossal הם טענה בפורום. לא בדקתי את המעגל המתכווץ של Nightreign, ואת Ashes of War ו-Spirit Ashes לא בדקתי מעבר לכך ש-Spirit Ashes לא מעלים חיים של בוס (מקור משני).</li>
+<li><b>WoW:</b> חלון ה-spell batching של 400ms ב-Classic הוא טענה של שחקנים. ה-SpellQueueWindow של 400ms הוא כן הגדרה רשמית.</li>
+<li><b>Overwatch:</b> קראתי רק סיכום משני של הרצאת GDC 2017, לא את ההרצאה.</li>
+<li><b>Black Desert, Lost Ark, TERA:</b> לא נבדקו.</li>
+<li><b>הקוד של Brackenwatch:</b> הסטטוסים מבוססים על grep וקריאה של הקבצים, לא על הרצה. "Prediction של תנועה" מבוסס על הערות בקוד הלקוח. ריפוי חברים סומן חסר כי כל יכולות הריפוי מוגדרות <span class="ltr">kind='self'</span>.</li>
+<li><b>Haptics ב-iOS Safari:</b> לפי הידע שלי <span class="ltr">navigator.vibrate</span> לא נתמך שם. לא נבדק מחדש.</li>
+<li><b>כל המספרים המוצעים ל-Brackenwatch</b> (חלונות, Break, מכפילים, עלויות) הם נקודות פתיחה לכיוונון, לא ערכים שנבדקו.</li>
+</ul>
+
+<h3>מקורות</h3>
+<h4>Hogwarts Legacy</h4>
+<ul class="small">
+<li><a href="https://hogwartslegacy.wiki.fextralife.com/Spells">Fextralife: Spells</a> · <a href="https://hogwartslegacy.wiki.fextralife.com/Combat">Fextralife: Combat</a> · <a href="https://hogwartslegacy.wiki.fextralife.com/Core+Talents">Core Talents</a> · <a href="https://hogwartslegacy.wiki.fextralife.com/Talents">Talents</a></li>
+<li><a href="https://eip.gg/hogwarts-legacy/guides/how-to-break-shields/">eip.gg: How to break shields</a> · <a href="https://eip.gg/combat-basics">eip.gg: Combat basics</a></li>
+<li><a href="https://www.pcgamer.com/hogwarts-legacy-best-talents">PC Gamer: best talents</a> · <a href="https://twinfinite.net/guides/all-talents-in-hogwarts-legacy/">Twinfinite: all talents</a></li>
+<li><a href="https://gamesradar.com/hogwarts-legacy-review">GamesRadar review</a> · <a href="https://screenrant.com/hogwarts-legacy-enemies-types-variety-combat/">Screen Rant: enemy variety</a> · <a href="https://gamespot.com/videos/hogwarts-legacy-video-review/2300-6460660/">GameSpot video review</a></li>
+<li><a href="https://press-start.com.au/features/2023/01/26/hogwarts-legacy-interview-crafting-the-most-fully-realised-hogwarts-to-date/amp/">Press Start: interview ("long-range fencing")</a></li>
+</ul>
+<h4>Elden Ring</h4>
+<ul class="small">
+<li><a href="https://eldenring.wiki.gg/wiki/Stance">Eldenpedia: Stance</a> · <a href="https://eldenring.wiki.fextralife.com/Stance">Fextralife: Stance</a> · <a href="https://eldenring.wiki.gg/wiki/Guard_Counter">Guard Counter</a> · <a href="https://eldenring.wiki.gg/wiki/Invincibility_Frames">Invincibility Frames</a> · <a href="https://eldenring.wiki.gg/wiki/Buckler_Parry">Buckler Parry</a></li>
+<li><a href="https://eldenring.wiki.gg/wiki/Multiplayer_Correction">Eldenpedia: Multiplayer Correction</a> · <a href="https://www.bandainamcoent.com/news/elden-ring-introduction-part-4-combat-guide">Bandai Namco: Combat Guide</a></li>
+<li><a href="https://opencritic.com/news/12094/you-can-revive-teammates-in-elden-ring-nightreign-by-attacking-them">OpenCritic: Nightreign revive</a> · <a href="https://www.gamesradar.com/games/action-rpg/elden-ring-nightreign-is-the-first-fromsoftware-game-built-around-co-op-and-the-team-synergy-already-feels-amazing">GamesRadar: Nightreign co-op</a></li>
+</ul>
+<h4>Mortal Shell II</h4>
+<ul class="small">
+<li><a href="https://www.shacknews.com/article/150373/mortal-shell-2-review-score">Shacknews review</a> · <a href="https://www.windowscentral.com/gaming/mortal-shell-2-is-both-a-love-letter-and-an-inspiration-to-the-soulslike-genre">Windows Central</a> · <a href="https://kotaku.com/mortal-shell-2-the-kotaku-review-2000725071">Kotaku review</a></li>
+<li><a href="https://www.playstation.com/en-au/games/mortal-shell-2/">PlayStation Store (1 player)</a> · <a href="https://gameshorizon.com/guides/mortal-shell-2-the-complete-combat-guide/">GamesHorizon: combat guide</a> · <a href="https://www.dtgre.com/2026/08/mortal-shell-2-posture-guide.html">DTGRE: Posture guide</a></li>
+</ul>
+<h4>רשת, MMO וכלכלה</h4>
+<ul class="small">
+<li><a href="https://pcgamer.com/new-world-is-not-client-authoritative-amazon-says">PC Gamer: New World is not client-authoritative</a> · <a href="https://www.nme.com/features/new-worlds-creative-director-explains-why-combat-in-the-mmo-feels-so-good-3007474">NME: New World combat</a></li>
+<li><a href="https://gdcvault.com/play/1024001">GDC 2017: Overwatch Gameplay Architecture and Netcode</a> · <a href="https://edgegap.com/blog/game-backend-deep-dive-overwatch-2016-netcode-architecture-rollback">Edgegap: summary</a></li>
+<li><a href="https://warcraft.wiki.gg/wiki/Global_Cooldown">Warcraft Wiki: Global Cooldown</a> · <a href="https://us.forums.blizzard.com/en/wow/t/input-lag-spellqueuewindow-and-spell-batching/1210379">Blizzard forums: SpellQueueWindow</a></li>
+<li><a href="https://store.steampowered.com/app/761890/Albion_Online">Albion Online (Steam)</a> · <a href="https://guildorder.com/games/albion/wiki/market-arbitrage-and-regional-pricing">Albion: regional pricing</a> · <a href="https://oldschool.runescape.wiki/w/Skill_mastery">OSRS Wiki: Skill mastery</a></li>
+</ul>
+<h4>תחושת מכה</h4>
+<ul class="small">
+<li><a href="https://gamedeveloper.com/programming/the-role-of-animations-in-hit-effects">Game Developer: animations in hit effects</a> · <a href="https://gdcvault.com/play/1026423/Evolving-Combat-in-God-of">GDC: Evolving Combat in God of War</a> · <a href="https://sourcegaming.info/2015/11/11/thoughts-on-hitstop-sakurais-famitsu-column-vol-490-1/">Sakurai on hitstop</a></li>
+</ul>
+<h4>מסמכים פנימיים</h4>
+<ul class="small">
+<li>מחקר קרב Mortal Shell 2 מול Elden Ring, 13.12.2026 (<span class="ltr">Combat_MS2_Research</span>)</li>
+<li>מחקר התמכרות ושימור, 11.12.2026 (<span class="ltr">Retention_Research_Site</span>)</li>
+<li>קוד Brackenwatch: <span class="ltr">zone.py, content/talents.py, content/homestead.py, content/guilds.py, content/guild_r33.py, content/mobs.py, content/dungeon.py, instances.py, trade.py, collection.py, professions.py, afterlife.py, public/targeting.js, public/game.js</span>, וקומיטים עד <span class="ltr">4d2123d</span></li>
+</ul>
+</details>
+</main>
+
+<footer>Brackenwatch · תוכנית אב למערכת הקרב · 13.12.2026 · מסמך תכנון, לא קוד</footer>
+<button id="totop" aria-label="למעלה">↑</button>
+
+<script>
+(function(){
+  var b=document.body;
+  document.getElementById('tocbtn').onclick=function(){b.classList.toggle('tocopen')};
+  document.getElementById('shade').onclick=function(){b.classList.remove('tocopen')};
+  function openTo(id){var el=document.getElementById(id);if(!el)return;var p=el;while(p){if(p.tagName==='DETAILS')p.open=true;p=p.parentElement}}
+  document.querySelectorAll('#toc a').forEach(function(a){a.onclick=function(){b.classList.remove('tocopen');openTo(a.getAttribute('href').slice(1))}});
+  if(location.hash)openTo(location.hash.slice(1));
+  window.addEventListener('hashchange',function(){openTo(location.hash.slice(1))});
+  document.getElementById('openall').onclick=function(){document.querySelectorAll('details').forEach(function(d){d.open=true})};
+  document.getElementById('closeall').onclick=function(){document.querySelectorAll('details').forEach(function(d){d.open=false})};
+  window.addEventListener('scroll',function(){document.getElementById('totop').style.display=scrollY>700?'block':'none'});
+  document.querySelectorAll('td.num').forEach(function(td){td.innerHTML='<span class="ltr">'+td.innerHTML+'</span>'});
+  document.getElementById('totop').onclick=function(){window.scrollTo(0,0)};
+  // tables become cards on phones: label each cell with its column header
+  document.querySelectorAll('table.rt').forEach(function(t){
+    var hs=[].map.call(t.querySelectorAll('thead th'),function(h){return h.textContent});
+    t.querySelectorAll('tbody tr').forEach(function(r){var i=0;[].forEach.call(r.children,function(td){td.setAttribute('data-l',hs[i]||'');i+=(+td.getAttribute('colspan')||1)})});
+  });
+})();
+</script>
+</body>
+</html>
