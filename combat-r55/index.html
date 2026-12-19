@@ -108,7 +108,7 @@ h2{font-size:24px}.jumps a,.pills a{padding:8px;font-size:14px}
 <main>
 <header class="hero" id="top" style="--art:url(img/good_block.webp)"><div class="copy"><span class="eyebrow" dir="ltr">BRACKENWATCH · R55</span><h1>ספר הלחימה</h1><p>שש מחלקות, תשעה סגנונות משחק ושלוש דרכים להילחם עם הפטיש והמגן של Ashwing.</p></div></header><div id="classes"><div class="jumps"><a class="primary" href="#paladin">תכנון הפלדין</a><a href="#cls-paladin-now">הפלדין היום</a><a href="#gallery">9 מוקאפים</a></div>
 <h2>בחר סגנון לחימה</h2>
-<div class="pills"><a href="#cls-gerard">Gerard</a><a href="#cls-gothic">Gothic</a><a href="#cls-paladin-now">Paladin</a><a href="#cls-mage">Mage</a><a href="#cls-cael">Cael</a><a href="#cls-warlock">Warlock</a><a href="#cls-hunter">Hunter</a><a href="#cls-rogue">Rogue</a><a href="#cls-druid">Druid</a></div>
+<div class="pills"><a href="#cls-gerard">Gerard</a><a href="#cls-gothic">Gothic</a><a href="#paladin">Paladin</a><a href="#cls-mage">Mage</a><a href="#cls-cael">Cael</a><a href="#cls-warlock">Warlock</a><a href="#cls-hunter">Hunter</a><a href="#cls-rogue">Rogue</a><a href="#cls-druid">Druid</a></div>
 <div class="jumps"><a href="#overview">תמונת מצב</a><a href="#sys">מערכות</a><a href="#talents">טאלנטים</a></div>
 <p class="src">לפי גרסת R55 מ־19.12.2026. פרקי הדמויות מתארים את הקוד במועד הבדיקה של פלינט. הצעות לניסוי מסומנות בנפרד. אפשר לפתוח כל סעיף בלחיצה על הכותרת שלו.</p>
 </div>
@@ -367,7 +367,7 @@ h2{font-size:24px}.jumps a,.pills a{padding:8px;font-size:14px}
 <p class="src">מקורות: gothic_guard.py; zone.py:101,385–431,565–567,1381–1488,1640–1723,1874–1940,2218–2245,2581–2620,2815–2849,3030–3066,5060; knight_arts54.py:16–66; content/talents52.py:41–75; content/talents.py:240–243; public/classes.js:493,571–623,1633–1649; public/gothic52.js; _flint/R55/track2_gothic.md; _flint/STATUS.md.</p>
 <div class="jumps"><a href="#classes">כל המחלקות</a><a href="#action">מבחן הפלדין</a></div></section>
 <section class="cls" id="cls-paladin-now"><h2>Paladin · The High Mantle (מה שקיים היום)</h2>
-<p class="lead">Paladin הוא בחירת שריון (Armour) של ה־Knight, ‏<code>appearance='paladin'</code>, ש־Apollo הוסיף ב־T365 (<code>_flint/STATUS.md:137–140</code>). כרגע זה שינוי מראה בלבד: גוף Ashwing עם פטיש ומגן. מבחינת המשחק זה Gerard, ה־Knight הקלאסי. ‏<code>GOTHIC.active()</code> דורש <code>'gothic'</code>, לכן אף יכולת של האביר הגותי לא זמינה לו. אין לו סקילים או מספרים משלו.</p><div class="proposal"><b>הצעה לניסוי בקרב</b><p>להשוואה בין ההתנהגות הנוכחית לבין פטיש בעל משקל, נריץ את אותו מארב בכל אחת משלוש השבועות. לכל אחת תהיה דרך נפרדת להציל את הקוסם.</p></div>
+<p class="lead">Paladin הוא בחירת שריון (Armour) של ה־Knight, ‏<code>appearance='paladin'</code>, ש־Apollo הוסיף ב־T365 (<code>_flint/STATUS.md:137–140</code>). כרגע זה שינוי מראה בלבד: גוף Ashwing עם פטיש ומגן. מבחינת המשחק זה Gerard, ה־Knight הקלאסי. ‏<code>GOTHIC.active()</code> דורש <code>'gothic'</code>, לכן אף יכולת של האביר הגותי לא זמינה לו. אין לו סקילים או מספרים משלו.</p><div class="proposal"><b>הצעה לניסוי בקרב</b><p>להשוואה בין ההתנהגות הנוכחית לבין פטיש בעל משקל, נריץ את אותו מארב בכל אחד משלושת המסלולים. לכל אחד תהיה דרך נפרדת להציל את הקוסם.</p></div>
 <details><summary>נשקים וסטנסים</summary>
 <ul>
 <li><b>בשרת</b>: נשק הפתיחה עדיין <code>base='arming_sword'</code>. רק השם מוחלף ל־<b>Ashwing Warhammer</b> (<code>zone.py:886–887</code>), והנתונים זהים ל־Recruit's Arming Sword. אין בשרת סוג נשק hammer.</li>
@@ -986,7 +986,7 @@ h2{font-size:24px}.jumps a,.pills a{padding:8px;font-size:14px}
 <div id="action">
 <h3>מה קורה כשהאויב מניף גרזן?</h3>
 <p>אותו אורק מרים גרזן מול הקוסם שלך. בתחילת ההנפה עוד אפשר להטעות אותו. כשהכתף שלו יורדת, כיוון המכה ננעל. עכשיו אתה בוחר מי יספוג אותה. זה המבחן הראשון שהייתי בונה לשלושת המסלולים.</p>
-<h3>תשע חלופות לפיתוח</h3><div class="grid3">
+<div class="grid3">
 <div class="proposal"><h4><a href="#pal-good">טוב · להיכנס לקו המכה</a></h4>חצה את הקו בין הגרזן לקוסם. חסימה ברגע הפגיעה טוענת את המגן. סובב אותו ושלח גל הדף אל התוקף השני. אם הגעת מהצד הלא נכון, הקוסם נפגע.</div>
 <div class="proposal"><h4><a href="#pal-zealot">קנאי · להקדים את המכה</a></h4>סמן את הזרוע, עבור לאחיזה בשתי ידיים ושחרר את הפטיש בזמן שהאורק נחשף. שברת את היציבה? המכה נעצרת. איחרת? אין לך מגן והלהט ממשיך לעלות.</div>
 <div class="proposal"><h4><a href="#pal-dark">אפל · לשבור את הכלל</a></h4>התחלת מכה כבדה בכיוון שגוי. שבור חותם כדי לנטוש אותה גם אחרי נקודת ההתחייבות, עבור דרך הצל של האורק והכה מאחור. אפשר לעשות זאת גם באפס סיבולת, על חשבון החיים שלך.</div>
@@ -1013,7 +1013,7 @@ h2{font-size:24px}.jumps a,.pills a{padding:8px;font-size:14px}
 <p><b>מסך מגע.</b> אגודל שמאל לתנועה, גרירה בימין למבט. שלושה כפתורים קבועים למכה, הגנה והתחמקות. טעינה בהחזקה, מעבר אחיזה בכפתור נפרד, ולחצן הקשר אחד לטיפוס או לסיום. כששניהם זמינים, היעד הנעול קובע והסמל מופיע לפני הלחיצה. אפשר להחליף צד וגודל. שחרור מגע או יציאה מהטאב מנקים קלט תקוע.</p>
 <p><b>רשת.</b> הלקוח מתחיל את ההנפה מיד. השרת מאשר טווח, זווית, קו ראייה, משאב ופגיעה אחת לכל מטרה בכל הנפה. לכל פעולה מספר סידורי כדי שחבילה חוזרת לא תשלם או תפגע פעמיים. נסיגה בבדיקת התזמון מוגבלת לשתי פעימות בניסוי. נזק, הוצאה להורג והחזר חיים מחכים לאישור השרת.</p>
 </details>
-<details id="prototype"><summary>מה בונים קודם ואיך יודעים שהקרב עובד</summary>
+<details id="prototype" open=""><summary>מה בונים קודם ואיך יודעים שהקרב עובד</summary>
 <ol>
 <li><b>אולם אימונים.</b> בונים פטיש אמיתי בשתי האחיזות מול לוחם, קשת ומטיל. מצלמים מלפנים ומהצד בהילוך איטי. בודקים אחיזה בכף היד, מגע בראש הפטיש, רגליים יציבות, מעבר לגב והחטאה בלי נזק.</li>
 <li><b>אותו מארב בשלושה מסלולים.</b> מריצים את מבחן הגרזן פעם עם G1, פעם עם Z1 ופעם עם D1 בתוספת ביטול אחד מ־D3. מודדים מי ניצל, מה שולם, מתי היריב יכול להגיב והאם שחקן מבדיל בין שלושתם בלי לקרוא טקסט.</li>
@@ -1022,7 +1022,7 @@ h2{font-size:24px}.jumps a,.pills a{padding:8px;font-size:14px}
 </ol>
 </details>
 </div>
-<div class="grid3">
+<h3>תשע חלופות לפיתוח</h3><div class="grid3">
 <div class="card" style="border-color:#e2c56a"><h4><a href="#pal-good">טוב · Oathkeeper</a></h4><ul>
 <li><b>G1 Bulwark</b>: טנק מגן. חסימה מושלמת בונה Oath, מגן על בני ברית. <i>מומלץ</i></li>
 <li><b>G2 Lightbringer</b>: מכות בקצב בונות Holy Power, נפרק ב-Verdict.</li>
