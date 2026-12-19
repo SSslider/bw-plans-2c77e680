@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="he"><head><meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
+<title>Brackenwatch · ספר הלחימה | R55</title><style>
+*{box-sizing:border-box}html{scroll-padding-top:56px}
+body{margin:0;background:#12110f;color:#e9e4da;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;-webkit-text-size-adjust:100%}
+nav#tabs{position:sticky;top:0;z-index:10;display:flex;gap:6px;overflow-x:auto;padding:8px;background:#1c1a17ee;backdrop-filter:blur(6px);border-bottom:1px solid #3a342a;scrollbar-width:none}
+nav#tabs::-webkit-scrollbar{display:none}
+nav#tabs a{flex:0 0 auto;padding:6px 11px;border-radius:16px;background:#2a2620;color:#e9d9b0;text-decoration:none;font-size:14px;white-space:nowrap}
+nav#tabs a.on{background:#c9a24a;color:#1a1408;font-weight:700}
+main{max-width:980px;margin:0 auto;padding:12px 14px 80px}
+header.hero h1{font-size:24px;margin:10px 0 4px;color:#f1d48a}header.hero p{margin:4px 0;color:#bdb3a2}
+h2{font-size:22px;color:#f1d48a;border-bottom:2px solid #4a3f2a;padding-bottom:4px;margin:28px 0 8px}
+h3{font-size:19px;color:#e8c66d;margin:22px 0 8px}
+section.cls{margin-top:18px}
+.lead{font-size:16.5px;color:#d9cfbd}
+details{background:#1d1b18;border:1px solid #3a342a;border-radius:10px;margin:8px 0;padding:0 12px}
+details>summary{cursor:pointer;padding:11px 0;font-weight:700;color:#efe3c4;list-style:none;position:relative;padding-inline-start:22px}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"◂";position:absolute;inset-inline-start:0;transition:transform .15s;color:#c9a24a}
+details[open]>summary::before{transform:rotate(-90deg)}
+details[open]{padding-bottom:10px}
+details.dir{border-color:#6a5530;background:#211e19}
+.path.good details.dir{border-inline-start:4px solid #e2c56a}.path.zeal details.dir{border-inline-start:4px solid #e0602c}.path.dark details.dir{border-inline-start:4px solid #8a5cc9}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0;border:1px solid #3a342a;border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:14px}
+th,td{padding:7px 8px;border-bottom:1px solid #2f2a22;text-align:start;vertical-align:top}
+thead th{background:#2b261e;color:#f1d48a;position:sticky;top:0}
+tbody tr:nth-child(even){background:#1a1815}
+kbd{background:#33302a;border:1px solid #5a5244;border-bottom-width:2px;border-radius:4px;padding:0 5px;font:13px/1.5 ui-monospace,Consolas,monospace;color:#fff;direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+b.num{color:#ffd57a}code{overflow-wrap:anywhere;direction:ltr;unicode-bidi:isolate;background:#2a2620;padding:0 4px;border-radius:4px;font-size:13px}
+figure{margin:12px 0}figure img{width:100%;height:auto;border-radius:10px;display:block;background:#222;aspect-ratio:3/2}
+figcaption{font-size:13.5px;color:#b3a891;margin-top:4px}
+.src,.ref{font-size:13px;color:#9d927f}.note{background:#2a2216;border-inline-start:3px solid #c9a24a;padding:8px 10px;border-radius:6px}
+a{color:#e8c66d}ul.refs li{margin:4px 0;font-size:14px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.tools button{background:#2a2620;color:#e9d9b0;border:1px solid #4a3f2a;border-radius:8px;padding:6px 10px;font-size:14px}
+.grid3{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:900px){figure{max-width:780px}.grid3{grid-template-columns:repeat(3,1fr)}}
+.card{background:#1d1b18;border:1px solid #3a342a;border-radius:10px;padding:10px}
+table.fit{min-width:0}
+.card h4{margin:0 0 4px;color:#f1d48a}
+
+html{scroll-behavior:auto;scroll-padding-top:68px;background:#111210;color-scheme:dark}
+body{background:#111210;color:#eeeae1;overflow-wrap:anywhere;line-height:1.65}
+main{max-width:1050px;padding:0 18px 72px}
+*{min-width:0}
+a{color:#f2d796;text-underline-offset:4px}
+:focus-visible{outline:3px solid #ffdd89;outline-offset:3px}
+.bar{display:flex;position:sticky;top:0;z-index:15;justify-content:center;background:#161714;border-bottom:1px solid #453b2d;padding:4px 5px;gap:5px}
+.bar a,.pills a,.jumps a{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:7px;text-decoration:none;font-weight:600;font-size:15px;line-height:1.35;padding:8px 13px}
+.bar a:first-child{color:#ece8df}.bar a:nth-child(2),.jumps .primary{background:#ebce8d;color:#221d13}
+.bar a:hover,.pills a:hover,.jumps a:hover{background:#f4dfa8;color:#211b13}
+.hero,.banner{background:linear-gradient(90deg,#15141122 0%,#111210e8 65%,#111210 100%),var(--art) left 32%/cover no-repeat;border-bottom:1px solid #645239;isolation:isolate;padding:44px 20px 30px;min-height:238px}
+.hero .copy{max-width:60%}
+header.hero h1,.banner h2{font-size:clamp(31px,5vw,55px);line-height:1.12;letter-spacing:-.03em;color:#fff3d9;border:0;margin:8px 0 14px}
+.eyebrow{font:700 12px/1.5 Georgia,serif;letter-spacing:.16em;color:#eac87b;display:block;text-align:right}
+header.hero p{color:#e0dbcc;font-size:16px;margin:0}
+h2{line-height:1.32;font-size:27px}h3{line-height:1.4}
+h4{font-size:18px}p{margin:9px 0 13px}
+.jumps,.pills{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}
+.jumps a,.pills a{border:1px solid #514533;background:#24231e;color:#f1dfb7}
+.jumps a{flex:1 1 112px}.pills a{flex:1 1 88px}
+.pathlinks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:17px 0 12px}
+.pathlinks a,.shot{display:block;text-decoration:none;background:#201f1c;border-radius:10px;overflow:hidden;border:1px solid #59492d}
+.pathlinks a:nth-child(2){border-color:#ab623c}.pathlinks a:nth-child(3){border-color:#8564a7}
+.pathlinks img,.shot img{display:block;width:100%;height:auto}
+.pathlinks strong,.pathlinks small{display:block;padding:3px 11px;text-align:center}
+.pathlinks strong{font-size:19px;margin-top:6px}.pathlinks small{font-size:14px;padding-bottom:10px;color:#d8d0c0}
+.pathlinks a:nth-child(2) strong,.zeal h3{color:#ffad75}.pathlinks a:nth-child(3) strong,.dark h3{color:#ceafff}
+details{background:#1c1d1a;border-color:#403e35;padding:0 14px}
+details>summary{min-height:48px;line-height:1.55;padding:13px 0;padding-inline-start:24px}
+details>summary:before{font-size:18px;transform-origin:center}
+details[open]>summary:before{transform:rotate(-90deg)}
+ol,ul{padding-inline-start:1.3em}
+li{margin:5px 0}.card,.proposal{background:#1b1d19;border:1px solid #423e31;border-radius:9px;padding:14px}
+.proposal{border-inline-start:3px solid #ceae69;margin:14px 0}
+.proposal h3,.proposal h4{margin:0 0 8px}.proposal p:last-child{margin-bottom:0}
+.src,.ref,figcaption{color:#bfb7a7;font-size:14px}
+figure{max-width:100%;margin:12px 0 18px}figure img{aspect-ratio:auto}
+.grid3,.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.strip figure{margin:0} .strip a{display:block}
+.strip img{border:1px solid #534935}
+.path{padding-top:5px}.path>h3{font-size:26px;margin-top:10px}
+table{min-width:0}th,td{overflow-wrap:anywhere}kbd{white-space:normal}
+thead th{position:static}
+.tools button{min-height:44px;cursor:pointer}
+@media(max-width:800px){
+.grid3,.strip{grid-template-columns:1fr}
+main{padding-inline:13px}.tw{border:0;overflow:visible}
+table,tbody,tr,td,th{display:block;width:100%}
+table{min-width:0!important}table thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+tr{margin:8px 0 14px;border-radius:9px;border:1px solid #474131;background:#171814}
+tbody tr:nth-child(even){background:#1c1d19}
+td,tbody th{font-size:15px;padding:7px 10px;border-bottom:1px solid #37352e}
+td:first-child{color:#f4d99b;font-weight:700;background:#28261e;border-radius:8px 8px 0 0}
+td:last-child{border:0}td[data-label]::before{content:attr(data-label);display:block;font-weight:500;font-size:12.5px;color:#cbbd9d}
+details{padding-inline:10px}.pathlinks{gap:6px}.pathlinks small{font-size:12px;padding:0 2px 8px}.pathlinks strong{font-size:16px;padding-inline:2px}
+}
+@media(max-width:600px){
+.hero{background:linear-gradient(180deg,transparent 20%,#111210 63%),var(--art) center top/100% auto no-repeat;padding:36vw 2px 16px;min-height:0}
+.hero .copy{max-width:100%}.bar{gap:2px}.bar a{flex:auto;font-size:14px;padding:8px 5px}
+h2{font-size:24px}.jumps a,.pills a{padding:8px;font-size:14px}
+.pathlinks img{height:30vw;object-fit:cover;object-position:center 32%}
+}
+@media(max-width:355px){.bar a{font-size:13px;padding-inline:3px}.pathlinks small{font-size:11px}}
+</style><meta content="noindex,nofollow,noarchive" name="robots"/><meta content="no-referrer" name="referrer"/><meta content="תוכנית הקרב של Brackenwatch לכל המחלקות, עם שלושה מסלולים לפלדין ותשעה מוקאפים." name="description"/></head><body>
+<nav aria-label="ניווט ראשי" class="bar"><a href="#classes">מחלקות</a><a href="#paladin" lang="en">Paladin</a><a href="#gallery">גלריה</a><a href="#pal-compare">השוואה</a></nav>
+<main>
+<header class="hero" id="top" style="--art:url(img/good_block.webp)"><div class="copy"><span class="eyebrow" dir="ltr">BRACKENWATCH · R55</span><h1>ספר הלחימה</h1><p>שש מחלקות, תשעה סגנונות משחק ושלוש דרכים להילחם עם הפטיש והמגן של Ashwing.</p></div></header><div id="classes"><div class="jumps"><a class="primary" href="#paladin">תכנון הפלדין</a><a href="#cls-paladin-now">הפלדין היום</a><a href="#gallery">9 מוקאפים</a></div>
+<h2>בחר סגנון לחימה</h2>
+<div class="pills"><a href="#cls-gerard">Gerard</a><a href="#cls-gothic">Gothic</a><a href="#cls-paladin-now">Paladin</a><a href="#cls-mage">Mage</a><a href="#cls-cael">Cael</a><a href="#cls-warlock">Warlock</a><a href="#cls-hunter">Hunter</a><a href="#cls-rogue">Rogue</a><a href="#cls-druid">Druid</a></div>
+<div class="jumps"><a href="#overview">תמונת מצב</a><a href="#sys">מערכות</a><a href="#talents">טאלנטים</a></div>
+<p class="src">לפי גרסת R55 מ־19.12.2026. פרקי הדמויות מתארים את הקוד במועד הבדיקה של פלינט. הצעות לניסוי מסומנות בנפרד. אפשר לפתוח כל סעיף בלחיצה על הכותרת שלו.</p>
+</div>
+<section class="cls" id="overview">
+<h2>תמונת מצב בעמוד אחד</h2>
+<div class="grid3">
+<div class="card"><h4>מה למדנו מהקוד</h4><ul>
+<li>הקרב כולו רץ על השרת (zone.py, ‏20 Hz). הלקוח רק מציג.</li>
+<li><b>רק Knight</b> (Gerard, Gothic, Paladin) יכול לחסום ולעשות פארי. לכל השאר יש רק גלגול (<b class="num">0.58</b> ש', i-frames <b class="num">0.03-0.42</b>, <b class="num">18</b> סטמינה; ל-Mage ול-Warlock בחינם, zone.py:95, 595).</li>
+<li><b>רק Knight מטפס על ענק</b> (grip53.py:158). שאר המחלקות עוזרות מהקרקע.</li>
+<li>חסימה מושלמת, Guard Counter, Harden והוצאות להורג מלאות קיימים היום <b>רק אצל Gothic Knight</b>.</li>
+</ul></div>
+<div class="card"><h4>Paladin היום</h4><p>בחירת שריון של Knight ‏(appearance='paladin'). מבחינת משחק הוא Gerard: אותן מכות, אותם מספרים, הפטיש מונף בתנועות חרב, והנשק בשרת עדיין <code>arming_sword</code> (zone.py:886). אין לו יכולות משלו. חלק ב מתכנן לו לחימה אמיתית.</p></div>
+<div class="card"><h4>איך לקרוא</h4><p>פתח כותרת כדי לראות את הנתונים. במסך צר כל שורת טבלה מוצגת ככרטיס. מספרים בצהוב מפנים לנתונים מהקוד.</p></div>
+</div>
+<div class="tw"><table><thead><tr><th>מחלקה</th><th>נשק / סטנס</th><th>משאב</th><th>הגנה</th><th>פיניש</th><th>על ענק</th></tr></thead><tbody>
+<tr><td data-label="מחלקה"><a href="#cls-gerard">Gerard</a></td><td data-label="נשק / סטנס">חרב+מגן (sns) / חרב ארוכה (ls)</td><td data-label="משאב">סטמינה <b class="num">110</b>, מאנה 40</td><td data-label="הגנה">חסימה, פארי <b class="num">0.28</b> ש', riposte <b class="num">1.8</b> ש', גלגול</td><td data-label="פיניש">riposte; טייקים זוגיים מול Bandit</td><td data-label="על ענק">מטפס, דקירה בעורף</td></tr>
+<tr><td data-label="מחלקה"><a href="#cls-gothic">Gothic Knight</a></td><td data-label="נשק / סטנס">כמו Gerard + great46</td><td data-label="משאב">סטמינה</td><td data-label="הגנה">Harden, חסימה מושלמת, Guard Counter, quickstep</td><td data-label="פיניש">riposte, crit, backstab</td><td data-label="על ענק">מטפס</td></tr>
+<tr><td data-label="מחלקה"><a href="#cls-cael">Cael</a></td><td data-label="נשק / סטנס">ספר לחשי דו-קרב (Mage duelist)</td><td data-label="משאב">מאנה + Ancient Magic</td><td data-label="הגנה">Protego מושלם → Stupefy, Blink, גלגול</td><td data-label="פיניש">Ancient Magic (הרמה והטחה, 72 נזק)</td><td data-label="על ענק">מהקרקע</td></tr>
+<tr><td data-label="מחלקה"><a href="#cls-mage">Mage</a></td><td data-label="נשק / סטנס">מטה, אש/כפור/ברק, Grimoire</td><td data-label="משאב">מאנה</td><td data-label="הגנה">גלגול, Blink</td><td data-label="פיניש">אין</td><td data-label="על ענק">מהקרקע</td></tr>
+<tr><td data-label="מחלקה"><a href="#cls-warlock">Warlock</a></td><td data-label="נשק / סטנס">קללות, שדים</td><td data-label="משאב">מאנה</td><td data-label="הגנה">גלגול; Voidwalker מושך אליו אויבים</td><td data-label="פיניש">אין</td><td data-label="על ענק">מהקרקע</td></tr>
+<tr><td data-label="מחלקה"><a href="#cls-hunter">Lia + זאב</a></td><td data-label="נשק / סטנס">קשת בליסטית + בן לוויה</td><td data-label="משאב">סטמינה (+מאנה לחיה)</td><td data-label="הגנה">גלגול</td><td data-label="פיניש">אין</td><td data-label="על ענק">מהקרקע</td></tr>
+<tr><td data-label="מחלקה"><a href="#cls-rogue">Corvin (Rogue)</a></td><td data-label="נשק / סטנס">שני פגיונות</td><td data-label="משאב">סטמינה</td><td data-label="הגנה">גלגול, Stealth, Riposte</td><td data-label="פיניש">אין</td><td data-label="על ענק">מהקרקע</td></tr>
+<tr><td data-label="מחלקה"><a href="#cls-druid">Fenrath (Druid)</a></td><td data-label="נשק / סטנס">צורה רגילה / דוב / פנתר / נשר</td><td data-label="משאב">מאנה (רגיל), סטמינה (צורות)</td><td data-label="הגנה">גלגול; דוב כטנק</td><td data-label="פיניש">אין</td><td data-label="על ענק">מהקרקע</td></tr>
+</tbody></table></div>
+<p class="src">הפרטים המלאים, המספרים והמקורות נמצאים בכל מחלקה למטה. השורה של כל מחלקה מבוססת על הבלוקים שלה.</p>
+</section>
+
+<section class="cls" id="sys"><h2>מערכות משותפות</h2>
+<p class="lead">הקרב רץ כולו על השרת (zone.py, שעון של 20 Hz). כל פעולה בודקת עמידות (stamina), מצב busy וזמן הגלגול. מצד האויב יש מד יציבות (posture): כששוברים אותו נפתח חלון של מכה מכרעת. רוב המספרים כאן לקוחים ישירות מהקוד. מנגנונים שקיימים רק אצל ה-Gothic Knight מסומנים במפורש.</p>
+<details><summary>עמידות (Stamina)</summary>
+<ul>
+<li>מקסימום לפי מחלקה (zone.py:385): Knight <b class="num">110</b>, Hunter/Druid <b class="num">100</b>, Rogue <b class="num">120</b>, Mage/Warlock <b class="num">90</b>. ל-Mage ול-Warlock אין עמידות בפועל: המד מתמלא בכל טיק, וגלגול, קפיצה וריצה לא עולים להם כלום (zone.py:595, 5264). המתג <code>BW_STA29</code> מבטל את הפטור הזה.</li>
+<li>התחדשות של <b class="num">14</b>/שנ' × (1+sta_regen מכישרונות). אין התחדשות בזמן busy, הגנה מורמת או גלגול. ספרינט מוריד <b class="num">11</b>/שנ' (zone.py:5262-5263).</li>
+<li>עלויות: קפיצה <b class="num">4</b> (zone.py:1376), גלגול <b class="num">18</b> × max(0.3, 1−roll_cost) (zone.py:95, 1380). כל מיומנויות האביר משלמות מ-<code>sta</code>, חוץ מ-War Cry ו-Second Wind שמשלמות ממאנה.</li>
+<li>כל חסימה מורידה עמידות (ראו "חסימה, פארי"). כשהעמידות מגיעה ל-0 ההגנה יורדת. אי אפשר להרים הגנה עם <b class="num">3</b> עמידות או פחות (zone.py:5051).</li>
+</ul></details>
+<details><summary>יציבות (Posture) ושבירת עמידה</summary>
+<ul>
+<li>מקסימום יציבות לאויב: <code>(40 + maxhp×0.55)</code> × <b class="num">1.6</b> לבוס, × <b class="num">1.2</b> לעילית (zone.py:2341).</li>
+<li>כשהמד מתמלא העמידה נשברת (<code>broken</code>): האויב המום <b class="num">2.8</b> שנ' (בוס <b class="num">1.8</b>), וההתקפה שהוא הכין (telegraph) מתבטלת (zone.py:2344-2352).</li>
+<li>דעיכה: אם לא נוספה יציבות במשך <b class="num">2.5</b> שנ', המד יורד ב-<b class="num">14%</b> מהמקסימום בשנייה (zone.py:2354).</li>
+<li>תוספת יציבות לכל מכה = הנזק × מקדם: <b class="num">2.2</b> ל-bash/heavy/overhead/charge/shieldslam, <b class="num">1.25</b> לשאר מכות התגרה, <b class="num">0.5</b> לכל השאר (zone.py:2279). בפארי האויב מקבל נתח קבוע מהמקסימום (ראו להלן).</li>
+<li>שוברי הגנה (GUARD_BREAKERS, zone.py:101): heavy, overhead, bash, charge, shieldslam, execute, shieldbound, stamp, kick, pierce, וגם ironknell, bellfall ו-anvilfall (knight_arts54.BREAKERS). מכות כאלה מאפסות את ספירת המכות שלפיה האויב מחליט להרים מגן.</li>
+<li>גם אויבים מתגוננים (MOB_FENCE, zone.py:97): מהמכה ה-<b class="num">3</b> ברצף לחוץ (עד <b class="num">1.4</b> שנ' בין מכות) הם חוסמים, כך שהמכה עוברת רק ב-<b class="num">20%</b>, או מזנקים <b class="num">1.6</b> מ' אחורה. אחר כך יש להם קירור של <b class="num">2.2</b> שנ'. בנוסף, כל מכה N שלהם היא "heavy": אצל Bandit/Skeleton/Grunt/Bear כל רביעית, אצל Orc/Troll/Golem כל שלישית.</li>
+</ul></details>
+<details><summary>חסימה, פארי וחסימה מושלמת</summary>
+<ul>
+<li>רק ה-Knight יכול להרים הגנה (<code>can_guard</code>, zone.py:5049). הקלט: החזקת <kbd>RMB</kbd> או <kbd>0</kbd> (game.js:1409-1410).</li>
+<li><b>פארי:</b> חלון של <b class="num">0.28</b> שנ' מרגע הרמת ההגנה (PARRY_WINDOW, zone.py:107; הזמן נרשם ב-zone.py:5058). המכה חייבת להיות מכת תגרה (לא crush), מתוקף שנמצא פחות מ-<b class="num">4.5</b> מ' בטווח חזית של ±<b class="num">1.4</b> רד'. התוצאה: האויב המום <b class="num">1.3</b> שנ' (בוס <b class="num">0.6</b>), הוא מקבל יציבות של <b class="num">40%</b> מהמקסימום (<b class="num">60%</b> אחרי heavy, <b class="num">22%</b> לבוס), השחקן מחזיר <b class="num">+6</b> עמידות ומקבל חלון riposte של <b class="num">1.8</b> שנ' (zone.py:2594-2600).</li>
+<li><b>Riposte:</b> מכת melee/dash על האויב שנחסם, בתוך החלון, עושה נזק ×(<b class="num">2.0</b>+riposte_dmg) ונחשבת קריטית (zone.py:2232).</li>
+<li><b>חסימה רגילה:</b> בסטנס חרב ומגן (sns) עובר <b class="num">20%</b> מהנזק (<b class="num">60%</b> מול heavy) והחסימה עולה <b class="num">8</b> עמידות. בחרב ארוכה (ls) עובר <b class="num">50%</b> (<b class="num">80%</b> מול heavy) והחסימה עולה <b class="num">12</b> עמידות. מול heavy העלות מוכפלת ב-<b class="num">2.5</b>, כפול max(0.3, 1−guard_sta). מכת crush לא נחסמת בכלל (zone.py:2602-2606).</li>
+<li><b>חסימה מושלמת</b> (perfect52, חלון של <b class="num">0.4</b> שנ'), חלון Guard Counter והסטת קליעים: קיימים רק ל-Gothic Knight (zone.py:2589, 2614-2617). Gerard לא מקבל אותם.</li>
+<li>סטגר על השחקן: Knight ודרואיד בצורת דוב או חתול נכנסים לסטגר ממכה heavy/crush/של בוס, או ממכה של לפחות <b class="num">12%</b> מה-HP. משך הסטגר <b class="num">0.55</b> שנ', או <b class="num">0.9</b> שנ' ממכת crush או ממכה heavy של 15% ומעלה. הסטגר מבטל את המכה שבהכנה, את הקומבו ואת Charge/Intervene/Lunge/Colossus באמצע (zone.py:2682-2705).</li>
+</ul></details>
+<details><summary>גלגול והתחמקות</summary>
+<ul>
+<li>גלגול נמשך <b class="num">0.58</b> שנ', i-frames בטווח <b class="num">0.03–0.42</b> שנ', מהירות <b class="num">7.4</b> מ'/שנ', עלות <b class="num">18</b> (zone.py:95). המהירות דועכת אחרי 55% מהגלגול (zone.py:5240).</li>
+<li>מקשים: <kbd>Alt</kbd>, <kbd>V</kbd>, או הקשה כפולה על <kbd>W</kbd>/<kbd>A</kbd>/<kbd>S</kbd>/<kbd>D</kbd> בתוך <b class="num">260</b> ms. אצל ה-Knight הקשה כפולה על W לא מגלגלת (game.js:1752-1753).</li>
+<li>אצל ה-Knight הגלגול לא הולך קדימה אף פעם. הוא נשאר פונה לאויב: בלי כיוון (או עם כיוון קדימה) הוא נסוג אחורה, ועם רכיב צידי הוא מתגלגל לצד (zone.py:1400-1410).</li>
+<li>Buffer: קלט שמגיע ב-<b class="num">0.4</b> שנ' האחרונות של פעולה נשמר <b class="num">0.5</b> שנ' (BUFFER_T/KEEP, zone.py:567).</li>
+<li><b>צעד צד של אביר (knight_arts54.sidestep):</b> צעד קצר לשמאל או לימין, בסטנס sns או ls (לא great46), שעובר דרך מכה חיה של אויב (heavy/melee/lunge/crush) בטווח של <b class="num">0.03–0.23</b> שנ' מתחילתו, מאויב שנמצא עד <b class="num">3.5</b> מ' ובזווית של עד <b class="num">1.42</b> רד'. הצעד פותח חלון step_opening של <b class="num">1.08</b> שנ' (zone.py:1432-1433). לחיצת Slash בתוך החלון הזה הופכת למכת חזרה (Return Cut). לפי ה-docstring ב-knight_arts54.py, ה-Return Cuts "נשארים Gothic only", אבל בקוד <code>counter()</code> אין בדיקת appearance. זה לא ודאי.</li>
+</ul></details>
+<details><summary>נעילה על מטרה (Lock-on)</summary>
+<ul>
+<li><kbd>F</kbd> נועל על האויב הנראה הקרוב ביותר בטווח <b class="num">24</b> מ' (המיון לוקח בחשבון גם את הזווית למצלמה), ולחיצה נוספת משחררת. <kbd>Tab</kbd> עובר בין אויבים בטווח <b class="num">26</b> מ' לפי זווית. אפשר גם ללחוץ על אויב בעכבר (public/targeting.js).</li>
+<li>הנעילה משתחררת כשהמטרה מתרחקת מעבר ל-<b class="num">34</b> מ', מתה, או מוסתרת יותר מ-<b class="num">350</b> ms. בזמן שהמטרה מוסתרת אין סימון דרך קירות ואין כיוון אוטומטי (targeting.js:20-30).</li>
+<li>גלגול של Knight מכוון לפי המצלמה או המטרה הנעולה (ryaw). Heroic Leap נוחת על המטרה הנעולה אם יש כזו (zone.py:404).</li>
+</ul></details>
+<details><summary>קומבו (COMBO29)</summary>
+<div class="tw"><table><thead><tr><th>שרשרת</th><th>busy לכל צעד (שנ')</th><th>מגע (שנ')</th><th>נזק</th><th>מכה מסיימת</th></tr></thead><tbody>
+<tr><td data-label="שרשרת">Slash (sns)</td><td data-label="busy לכל צעד (שנ')">0.47 / 0.52 / 0.78</td><td data-label="מגע (שנ')">0.36 / 0.31 / 0.33</td><td data-label="נזק">12 / 14 / 22</td><td data-label="מכה מסיימת">knock 1.4, stun 0.45</td></tr>
+<tr><td data-label="שרשרת">Sweep (ls)</td><td data-label="busy לכל צעד (שנ')">0.52 / 0.52 / 0.62 / 0.98</td><td data-label="מגע (שנ')">0.37 / 0.32 / 0.29 / 0.53</td><td data-label="נזק">15 / 16 / 18 / 30</td><td data-label="מכה מסיימת">knock 1.8, stun 0.6</td></tr>
+</tbody></table></div>
+<p>המקור: zone.py:565-566. בצד הלקוח (public/classes.js:289) כל צעד מנגן קטע מקליפ ה-chain של הפאק (SSH_Attack_01→02→03) בקצב האמיתי שלו. כשאין לחיצה נוספת, הצעד ממשיך לתנועת החזרה שלו (recovery), ותזוזה קוטעת את החזרה. <code>?combo28</code> מחזיר את התזמון של R28. התקפת שרשרת עולה 9 (Slash) או 12 (Sweep) עמידות.</p></details>
+<details><summary>הוצאות להורג ופינישרים</summary>
+<ul>
+<li><b>מכה מכרעת על עמידה שבורה</b> (כל המחלקות, zone.py:2224-2231): כל מכת melee/dash על אויב ב-<code>broken</code> עושה נזק ×<b class="num">2.6</b> (בוס ×<b class="num">1.8</b>) ונחשבת קריטית. היא מאפסת את היציבות ומעבירה את האויב ל-stun של <b class="num">0.35</b> שנ' לפחות.</li>
+<li><b>טייקים זוגיים (paired54.py):</b> תנועה מכוונת של האביר אל האויב, מתוזמנת על ידי השרת. שחקנים אחרים ממשיכים לזוז ולהכות בזמן הטייק. אצל Gerard זה עובד רק על Bandit שאינו בוס ואינו ענק, בגובה של עד <b class="num">0.34</b> מ' ממנו ובקנה מידה של עד <b class="num">1.15</b>. קלט צד לפני המכה בוחר את הווריאנט (אף פעם לא את הקורבן): sns ימינה <code>s2</code> ושמאלה <code>s4</code>, ls ימינה <code>l2</code> ושמאלה <code>l3</code>. סף הצד הוא <b class="num">0.52</b>.</li>
+</ul>
+<div class="tw"><table><thead><tr><th>טייק</th><th>מרחק עצירה (מ')</th><th>מגע (שנ')</th><th>סוף (שנ')</th><th>שחרור (שנ')</th><th>הטלה (מ')</th></tr></thead><tbody>
+<tr><td data-label="טייק">s2</td><td data-label="מרחק עצירה (מ')">0.84</td><td data-label="מגע (שנ')">0.40</td><td data-label="סוף (שנ')">1.85</td><td data-label="שחרור (שנ')">1.02</td><td data-label="הטלה (מ')">1.25</td></tr>
+<tr><td data-label="טייק">s4</td><td data-label="מרחק עצירה (מ')">0.84</td><td data-label="מגע (שנ')">0.55</td><td data-label="סוף (שנ')">2.12</td><td data-label="שחרור (שנ')">1.39</td><td data-label="הטלה (מ')">0.81</td></tr>
+<tr><td data-label="טייק">l2</td><td data-label="מרחק עצירה (מ')">1.16</td><td data-label="מגע (שנ')">0.55</td><td data-label="סוף (שנ')">2.04</td><td data-label="שחרור (שנ')">1.19</td><td data-label="הטלה (מ')">1.02</td></tr>
+<tr><td data-label="טייק">l3</td><td data-label="מרחק עצירה (מ')">1.14</td><td data-label="מגע (שנ')">0.50</td><td data-label="סוף (שנ')">2.16</td><td data-label="שחרור (שנ')">1.36</td><td data-label="הטלה (מ')">0.94</td></tr>
+</tbody></table></div>
+<p>האויב מוחזק (stun) רק עד המגע ועוד <b class="num">0.09</b> שנ'. אם הטייק נקטע לפני המגע, האויב לא נשאר מוחזק לכל אורך האנימציה. אחרי מגע, Bandit נבעט לאחור (<code>eject54</code>) למרחק <b class="num">1.47</b> מ' כברירת מחדל, או לפי עמודת ההטלה של הטייק, ונשאר המום עוד כ-<b class="num">1.94</b> שנ' (paired54.landed/recoil). ריפוסט וקריטי על עמידה שבורה, עם קליפי Execution, הם וריאנטים של gothic_guard (טווח קריטי <b class="num">3.4</b> מ'). ל-Gerard הם פועלים רק כשהמטרה היא Bandit (zone.py:1690-1692). גב-דקירה קיים ל-Gothic בלבד.</p></details>
+<details><summary>טבלת שליטה</summary>
+<div class="tw"><table><thead><tr><th>מקש</th><th>פעולה</th></tr></thead><tbody>
+<tr><td data-label="מקש"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></td><td data-label="פעולה">תנועה. <kbd>Shift</kbd> לריצה (<b class="num">11</b> עמידות/שנ'). <kbd>C</kbd> מחליף בין הליכה לג'וג (במים או בצורת נשר: צלילה)</td></tr>
+<tr><td data-label="מקש"><kbd>LMB</kbd> / <kbd>1</kbd>-<kbd>4</kbd></td><td data-label="פעולה">התקפה ראשית / משבצות בסרגל הפעולות (HUD.useSlot)</td></tr>
+<tr><td data-label="מקש"><kbd>RMB</kbd> או <kbd>0</kbd></td><td data-label="פעולה">הרמת הגנה (Knight). על ענק: brace</td></tr>
+<tr><td data-label="מקש"><kbd>Alt</kbd> / <kbd>V</kbd> / הקשה כפולה</td><td data-label="פעולה">גלגול</td></tr>
+<tr><td data-label="מקש"><kbd>Space</kbd></td><td data-label="פעולה">קפיצה (על ענק: קפיצה ממנו)</td></tr>
+<tr><td data-label="מקש"><kbd>F</kbd> / <kbd>Tab</kbd></td><td data-label="פעולה">נעילה / מעבר בין מטרות. <kbd>Shift</kbd>+<kbd>F</kbd> פותח HallView</td></tr>
+<tr><td data-label="מקש"><kbd>X</kbd></td><td data-label="פעולה">החלפת סטנס (HUD.requestStance)</td></tr>
+<tr><td data-label="מקש"><kbd>Q</kbd> (<kbd>Shift</kbd>+<kbd>Q</kbd>)</td><td data-label="פעולה">HUD.qDown/qUp. נראה שזה גלגל המיומנויות (לא ודאי)</td></tr>
+<tr><td data-label="מקש"><kbd>R</kbd> / <kbd>G</kbd></td><td data-label="פעולה">שימוש בפריט מהיר / מעבר בין פריטים</td></tr>
+<tr><td data-label="מקש"><kbd>E</kbd></td><td data-label="פעולה">אינטראקציה. ליד ענק כורע: אחיזה בגבו</td></tr>
+<tr><td data-label="מקש"><kbd>Z</kbd> / <kbd>T</kbd></td><td data-label="פעולה">שליפה או נדן לנשק / לפיד</td></tr>
+<tr><td data-label="מקש"><kbd>Home</kbd>/<kbd>End</kbd>/<kbd>PgUp</kbd>/<kbd>PgDn</kbd></td><td data-label="פעולה">מצלמה מאחור/מלפנים, זום</td></tr>
+</tbody></table></div><p>המקור: public/game.js:1409-1765.</p></details>
+<details><summary>טיפוס על ענקים (grip53 + worldgiant55)</summary>
+<ul>
+<li><b>Mireback</b> (worldgiant55.py): טרול יחיד בעולם, בעמק Elven Road. הוא מסייר בלולאה של <b class="num">18</b> נקודות, במהירות <b class="num">1.45</b> מ'/שנ' ובסיבוב של עד <b class="num">0.75</b> רד'/שנ'. כשגיבור נמצא בטווח <b class="num">17</b> מ' עם קו ראייה פנוי, הטרול מסתער: הכנה של <b class="num">1.15</b> שנ' (פס חיצים אדום על הקרקע), ואז ריצה ישרה במהירות <b class="num">9</b> מ'/שנ' לאורך של עד <b class="num">20</b> מ'. מכת crush אחת שאי אפשר לחסום (×<b class="num">1.55</b> מנזק הטרול). אפשר להתחמק ממנה רק עם i-frames של גלגול (_flint/R55/track10_worldgiant.md).</li>
+<li><b>כריעה = חלון הטיפוס:</b> הטרול כורע <b class="num">4.2</b> שנ' אחרי ריצה, <b class="num">4.8</b> שנ' אחרי התנגשות בעץ או בגוף, או כשהשחקנים על הקרקע שוברים לו את העמידה (חלון ה-broken ועוד <b class="num">0.9</b> שנ'). רק בחלון הזה <kbd>E</kbd> תופס את הגב (grip53.catch), מהצד או מאחור. אוחז אחד בכל פעם (<code>rider53</code>).</li>
+<li><b>על הגב:</b> <kbd>W</kbd>/<kbd>S</kbd> מטפסים בקצב <b class="num">0.38</b> יחידות גובה/שנ' (זנב או ירכיים: <b class="num">0.28</b>) לכיוון העורף. העמידות יורדת <b class="num">5</b>/שנ' במנוחה, <b class="num">5.5</b> בתנועה (<b class="num">6.25</b> בזנב) ו-<b class="num">12</b> ב-brace. כשהעמידות נגמרת השחקן נופל. כל <b class="num">3.55</b> שנ' הענק מנער, עם אזהרה <b class="num">0.86</b> שנ' מראש. מי שמחזיק <kbd>RMB</kbd> (brace) ויש לו לפחות <b class="num">9</b> עמידות נשאר עליו, והברייס עולה <b class="num">9</b>. מי שלא, נזרק. הניעור הראשון מגיע אחרי <b class="num">1.4</b> שנ' (grip53.py:11-17, 336-365).</li>
+<li><b>מכות על הגב</b> (<kbd>LMB</kbd>). אם הגובה <b class="num">0.88</b> ומעלה (קרוב לעורף), המכה בסגנון של האוחז. נמוך מזה, jab. מכה אחת בכל פעם, ואי אפשר להכות בזמן brace:</li>
+</ul>
+<div class="tw"><table><thead><tr><th>מהלך</th><th>מגע (שנ')</th><th>התאוששות (שנ')</th><th>עמידות</th><th>נזק</th></tr></thead><tbody>
+<tr><td data-label="מהלך">blade (נעיצה בעורף)</td><td data-label="מגע (שנ')">0.46 (עם שליפה 0.55)</td><td data-label="התאוששות (שנ')">0.91 (1.43)</td><td data-label="עמידות">22</td><td data-label="נזק">46</td></tr>
+<tr><td data-label="מהלך">bash</td><td data-label="מגע (שנ')">0.28</td><td data-label="התאוששות (שנ')">0.73</td><td data-label="עמידות">17</td><td data-label="נזק">26</td></tr>
+<tr><td data-label="מהלך">jab</td><td data-label="מגע (שנ')">0.24 (0.38)</td><td data-label="התאוששות (שנ')">0.57 (0.80)</td><td data-label="עמידות">11</td><td data-label="נזק">14</td></tr>
+<tr><td data-label="מהלך">carve</td><td data-label="מגע (שנ')">0.54</td><td data-label="התאוששות (שנ')">1.18</td><td data-label="עמידות">19</td><td data-label="נזק">24</td></tr>
+<tr><td data-label="מהלך">twin (שתי דקירות)</td><td data-label="מגע (שנ')">0.43</td><td data-label="התאוששות (שנ')">1.48</td><td data-label="עמידות">24</td><td data-label="נזק">16</td></tr>
+<tr><td data-label="מהלך">hook (פעם אחת בכל טיפוס, מעכב את הניעור ב-1.2 שנ')</td><td data-label="מגע (שנ')">0.54</td><td data-label="התאוששות (שנ')">1.44</td><td data-label="עמידות">18</td><td data-label="נזק">24</td></tr>
+</tbody></table></div>
+<p>המקור: grip53.py:19-31, 286-317. כשהרוכב דוקר, הטרול מתנער (buck). מכות של שחקנים על הקרקע (4 נזק ומעלה) גורמות לו להירתע ולצעוד לעברם, לכל היותר פעם ב-<b class="num">1.45</b> שנ' (giant_party54.py). פרס: XP של <code>300+60×lvl</code> ומטבעות <code>40+5×lvl</code>, מחולקים לפי חלק בקרב: נזק, <b class="num">+60</b> על שבירת העמידה, <b class="num">6</b>/שנ' על הגב, <b class="num">+40</b> על הגעה לעורף. מקבל רק מי שנמצא עד 80 מ' ותרם לפחות 2%. הטרול חוזר אחרי <b class="num">240</b> שנ'. track11_dragon.md עוסק בעיקר בביצועים (קפיאות shader), ושם הקרב בדרקון Emberwake משתמש באותה מערכת grip53.</p></details>
+</section>
+<section class="cls" id="cls-gerard"><h2>Gerard · אביר/לוחם</h2>
+<p class="lead">Gerard of the March הוא ה-Knight (<code>cls='knight'</code>): <b class="num">130</b> HP, <b class="num">40</b> מאנה, <b class="num">110</b> עמידות (zone.py:385). הוא הלוחם היחיד שמרים הגנה, ומחליף בין שני סטנסים: חרב קצרה ומגן (<code>sns</code>) וחרב ארוכה בשתי ידיים (<code>ls</code>). מאז R55 יש לו גם שש "אמנויות הפאק" מ-knight_arts54.py. מהלכי ה-Gothic Knight (Harden, Shield Bound, Stamp, Kick, Piercing Thrust) חסומים בפניו (zone.py:1648, 1671).</p><div class="proposal"><b>הצעה לניסוי בקרב</b><p>הטעיית חרב קצרה מושכת חסימה. צעד אל הצד החשוף פותח דקירה, בעוד יריב שנשאר במקום יכול להדוף אותה. נבדוק שהחרב אינה מתקנת כיוון אחרי היציאה לדקירה.</p></div>
+<details><summary>נשקים וסטנסים</summary>
+<ul>
+<li>נשק התחלתי: Recruit's Arming Sword (zone.py:882). שריון: Gerard's Barbute, Plate Harness, Gauntlets, Cuisses ו-Sabatons (zone.py:3284). war_axe בחריץ הנשק מוצג ביד שלו (zone.py:6446).</li>
+<li>החלפת סטנס (<kbd>X</kbd>): אצל Gerard זה רק sns↔ls. ההחלפה לוקחת busy של <b class="num">0.6</b> שנ', וקירור הסטנס הוא <b class="num">1.0</b> שנ' (zone.py:1486-1488). <code>great46</code> מנוהל ב-GOTHIC.switch, כך שהוא שייך למסלול ה-Gothic.</li>
+<li>שליפה אוטומטית (draw_art54): בחירת אמנות מהסטנס השני מחליפה סטנס ומשחררת את האמנות מה-buffer (zone.py:1452-1470).</li>
+<li>הגנה בסטנס ls: עוברים יותר נזק (50%) ויותר עמידות יורדת (12) מאשר ב-sns (20%, 8). Phalanx ו-Shield Bash זמינים רק ב-sns.</li>
+</ul></details>
+<details><summary>שליטה</summary>
+<p><kbd>LMB</kbd>/<kbd>1</kbd> לשרשרת (Slash או Sweep), <kbd>RMB</kbd> הגנה, <kbd>Alt</kbd>/<kbd>V</kbd> גלגול לצד או לאחור בלבד, <kbd>X</kbd> סטנס, <kbd>F</kbd> נעילה. מיומנויות נוספות דרך משבצות <kbd>1</kbd>-<kbd>4</kbd> והגלגל (ui-actionbar.js). ל-Heavy Strike ול-Overhead יש <code>charge=1.2</code>: מחזיקים את המקש כדי לטעון עד נזק כפול, וטעינה מלאה של Heavy מפילה את האויב.</p></details>
+<details><summary>התקפות ושרשראות</summary>
+<div class="tw"><table><thead><tr><th>מיומנות</th><th>סטנס</th><th>עלות</th><th>CD (שנ')</th><th>נזק</th><th>טווח/קשת</th><th>אפקט</th></tr></thead><tbody>
+<tr><td data-label="מיומנות">Slash</td><td data-label="סטנס">sns</td><td data-label="עלות">9</td><td data-label="CD (שנ')">0</td><td data-label="נזק">12/14/22</td><td data-label="טווח/קשת">2.6 / 1.15</td><td data-label="אפקט">3 מכות, הסיום מעיף לאחור</td></tr>
+<tr><td data-label="מיומנות">Heavy Strike</td><td data-label="סטנס">sns</td><td data-label="עלות">18</td><td data-label="CD (שנ')">5</td><td data-label="נזק">30 (טעינה עד ×2)</td><td data-label="טווח/קשת">2.7 / 0.95</td><td data-label="אפקט">stun 0.5, knock 1.6</td></tr>
+<tr><td data-label="מיומנות">Sweep</td><td data-label="סטנס">ls</td><td data-label="עלות">12</td><td data-label="CD (שנ')">0</td><td data-label="נזק">15/16/18/30</td><td data-label="טווח/קשת">3.1 / 1.6</td><td data-label="אפקט">4 מכות</td></tr>
+<tr><td data-label="מיומנות">Overhead</td><td data-label="סטנס">ls (רמה 2)</td><td data-label="עלות">25</td><td data-label="CD (שנ')">7</td><td data-label="נזק">44 (טעינה)</td><td data-label="טווח/קשת">3.3 / 0.8</td><td data-label="אפקט">stun 0.6, שובר הגנה</td></tr>
+<tr><td data-label="מיומנות">Whirlwind</td><td data-label="סטנס">ls (רמה 5)</td><td data-label="עלות">30</td><td data-label="CD (שנ')">12</td><td data-label="נזק">9×5 (פעם ב-0.45 שנ')</td><td data-label="טווח/קשת">3.4 / 360°</td><td data-label="אפקט">נע תוך כדי (0.95), כל אויב שנחתך מתמקד בו</td></tr>
+<tr><td data-label="מיומנות">Lunge</td><td data-label="סטנס">ls (רמה 3)</td><td data-label="עלות">18</td><td data-label="CD (שנ')">8</td><td data-label="נזק">22</td><td data-label="טווח/קשת">דאש 5.5 מ'</td><td data-label="אפקט"></td></tr>
+<tr><td data-label="מיומנות">Colossus Strike</td><td data-label="סטנס">ls</td><td data-label="עלות">34</td><td data-label="CD (שנ')">14</td><td data-label="נזק">58</td><td data-label="טווח/קשת">3.6 / 1.05</td><td data-label="אפקט">הכנה 0.85, ריצה עד 9 מ', stun 1.6, knock 3</td></tr>
+<tr><td data-label="מיומנות">Shield Charge</td><td data-label="סטנס">sns</td><td data-label="עלות">22</td><td data-label="CD (שנ')">10</td><td data-label="נזק">16</td><td data-label="טווח/קשת">דאש 7.5 מ'</td><td data-label="אפקט">stun 1.0 לאויב הראשון</td></tr>
+<tr><td data-label="מיומנות">Charge (warcharge)</td><td data-label="סטנס">כל</td><td data-label="עלות">10</td><td data-label="CD (שנ')">12</td><td data-label="נזק">10</td><td data-label="טווח/קשת">עד 22 מ', 24 מ'/שנ'</td><td data-label="אפקט">stun 1.2</td></tr>
+<tr><td data-label="מיומנות">Heroic Leap</td><td data-label="סטנס">כל</td><td data-label="עלות">24</td><td data-label="CD (שנ')">14</td><td data-label="נזק">26</td><td data-label="טווח/קשת">עד 12 מ', רדיוס 3.6</td><td data-label="אפקט">stun 0.9</td></tr>
+</tbody></table></div>
+<p>המקור: zone.py:395-420. מכות heavy/overhead/bash/charge מוסיפות יציבות ×<b class="num">2.2</b> מהנזק (zone.py:2279).</p>
+<p><b>אמנויות הפאק (knight_arts54.SKILLS, פתוחות מרמה 1, משבצות 30-35):</b></p>
+<div class="tw"><table><thead><tr><th>אמנות</th><th>סטנס</th><th>עלות</th><th>CD</th><th>busy/מגע (שנ')</th><th>נזק</th><th>טווח/קשת</th><th>מיוחד</th></tr></thead><tbody>
+<tr><td data-label="אמנות">Iron Knell</td><td data-label="סטנס">sns</td><td data-label="עלות">12</td><td data-label="CD">4</td><td data-label="busy/מגע (שנ')">0.75/0.35</td><td data-label="נזק">15</td><td data-label="טווח/קשת">1.34/0.59</td><td data-label="מיוחד">מכת מגן שפותחת את האויב ל-Low Thorn למשך 2 שנ', stun 0.77. שוברת הגנה</td></tr>
+<tr><td data-label="אמנות">Low Thorn</td><td data-label="סטנס">sns</td><td data-label="עלות">13</td><td data-label="CD">3</td><td data-label="busy/מגע (שנ')">0.89/0.40</td><td data-label="נזק">25</td><td data-label="טווח/קשת">1.94/0.29</td><td data-label="מיוחד">×1.7 על אויב פתוח, slow 1.35</td></tr>
+<tr><td data-label="אמנות">Bellfall</td><td data-label="סטנס">sns</td><td data-label="עלות">23</td><td data-label="CD">6</td><td data-label="busy/מגע (שנ')">1.26/0.70</td><td data-label="נזק">43</td><td data-label="טווח/קשת">1.82/0.68</td><td data-label="מיוחד">stun 0.55, knock 1.08. שוברת הגנה. החטאה משאירה חשוף</td></tr>
+<tr><td data-label="אמנות">Reaping Cut</td><td data-label="סטנס">ls</td><td data-label="עלות">18</td><td data-label="CD">4</td><td data-label="busy/מגע (שנ')">0.84/0.35</td><td data-label="נזק">27</td><td data-label="טווח/קשת">1.88/1.28</td><td data-label="מיוחד">עוברת 3 סקטורים. פגיעה בשניים ומעלה מעצימה את Undertow ל-2 שנ'</td></tr>
+<tr><td data-label="אמנות">Undertow</td><td data-label="סטנס">ls</td><td data-label="עלות">16</td><td data-label="CD">4</td><td data-label="busy/מגע (שנ')">0.94/0.30</td><td data-label="נזק">27</td><td data-label="טווח/קשת">1.78/0.74</td><td data-label="מיוחד">×1.45 כשמועצמת, stun 0.44, knock 1.02</td></tr>
+<tr><td data-label="אמנות">Pike Guard</td><td data-label="סטנס">ls</td><td data-label="עלות">17</td><td data-label="CD">5</td><td data-label="busy/מגע (שנ')">1.36/0.52</td><td data-label="נזק">19</td><td data-label="טווח/קשת">2.13/0.27</td><td data-label="מיוחד">אויב שהתקרב לפחות 0.64 מ' בזמן ההכנה חוטף ×2.35</td></tr>
+</tbody></table></div>
+<p>כל אמנות כוללת צעד קדימה עם עצירה ליד הגוף של האויב (טבלת MOTION). החטאה מוסיפה זמן התאוששות. האמנויות לא זמינות ברכיבה, בשחייה, על ספינה, בתעופה, בזמן אחיזה בענק או כשההגנה נשברה (<code>can_draw</code>).</p></details>
+<details><summary>הגנה</summary>
+<ul>
+<li>הגנה עם פארי של <b class="num">0.28</b> שנ' ו-riposte ×<b class="num">2.0</b> בתוך <b class="num">1.8</b> שנ' (הפרטים במערכות המשותפות). חסימה מושלמת ו-Guard Counter קיימים ל-Gothic בלבד.</li>
+<li><b>Bash אחרי פארי:</b> אם Gerard משתמש ב-riposte שלו על Bandit כדי לבצע Shield Bash (במקום מכת חרב), האויב מסומן <code>knell54</code> ל-<b class="num">2</b> שנ'. זה פותח Low Thorn ×1.7 גם לבני ברית (zone.py:2235-2240).</li>
+<li><b>Phalanx</b> (sns, <b class="num">20</b> עמידות, CD <b class="num">16</b>): המגן נשתל ל-<b class="num">6</b> שנ'. Gerard וכל בעל ברית שמאחוריו בטווח <b class="num">4.5</b> מ' מקבלים <b class="num">60%</b> פחות נזק מאויבים מלפנים, וההגנה נשארת מורמת.</li>
+<li><b>Intervene</b> (<b class="num">16</b>, CD <b class="num">12</b>): ריצה לבעל ברית בטווח <b class="num">16</b> מ' וספיגת המכות המיועדות לו במשך <b class="num">6</b> שנ'.</li>
+<li><b>Single Combat</b> (<b class="num">6</b>, CD <b class="num">9</b>): קורא לאויב אחד בטווח <b class="num">18</b> מ' לעמוד מולו <b class="num">3</b> שנ'. <b>War Cry</b> (<b class="num">15</b> מאנה, CD <b class="num">20</b>): taunt ברדיוס <b class="num">12</b> מ' ו-<b class="num">+20%</b> נזק ל-<b class="num">8</b> שנ'.</li>
+<li>עם הכישרון <code>block_bash</code>, כל חסימה ב-sns מקצרת את הקירור של Shield Bash (zone.py:2618).</li>
+</ul></details>
+<details><summary>משאבים</summary>
+<p>עמידות (<b class="num">110</b>) מממנת את כל ההתקפות, ההגנה והגלגולים, ומתחדשת ב-<b class="num">14</b>/שנ' רק כשהוא לא תוקף, לא מגן ולא מתגלגל. פארי מוצלח מחזיר <b class="num">6</b>. מאנה (<b class="num">40</b>) משמשת רק ל-War Cry ול-Second Wind (<b class="num">20</b> מאנה, CD <b class="num">25</b>, מרפא <b class="num">40</b> HP, פתוח מרמה 4). המאנה מתחדשת ב-<b class="num">2.4</b>/שנ' בקרב וב-<b class="num">5.0</b>/שנ' מחוץ לקרב (zone.py:5265).</p></details>
+<details><summary>מיומנויות</summary>
+<p>מעבר לטבלאות למעלה: Shield Bash (sns, <b class="num">16</b>, CD <b class="num">6</b>, <b class="num">10</b> נזק, stun <b class="num">1.6</b> שנ', טווח 2.3). הערכה המלאה של Gerard: Slash, Bash, Shield Charge, Heavy, Sweep, Overhead, Whirlwind, Lunge, Charge, Colossus, Heroic Leap, Phalanx, Intervene, Single Combat, War Cry, Second Wind ושש האמנויות. רמות הפתיחה: Overhead רמה 2, Lunge רמה 3, Second Wind רמה 4, Whirlwind רמה 5, כל השאר רמה 1 (zone.py:398-420). הכישרונות (talents55.py) לא תועדו כאן.</p></details>
+<details><summary>פינישרים והוצאות להורג</summary>
+<ul>
+<li>מכה על אויב בעמידה שבורה: ×<b class="num">2.6</b> (בוס ×<b class="num">1.8</b>), אצל כל המחלקות.</li>
+<li>מול Bandit רגיל, Slash או Sweep על אויב שבור או אחרי פארי הופכים ל"טייק" מכוון (paired54), עם בחירת צד s2/s4/l2/l3 ובעיטה לאחור בסוף (crit52s_1/crit52l_1). מול אויבים אחרים Gerard לא מקבל את הטייק, רק את מכפיל הנזק (zone.py:1688-1692).</li>
+<li>Return Cuts אחרי צעד צד: High Return <b class="num">35</b>, Anvilfall <b class="num">52</b> (שוברת הגנה), Cross Left <b class="num">30</b>, Cross Right <b class="num">36</b> (knight_arts54.RETURN). ה-docstring מגדיר אותם Gothic בלבד (לא ודאי, ראו "פערים"). Wheel Cut ו-punish מוגבלים במפורש ל-<code>appearance=='gothic'</code>.</li>
+</ul></details>
+<details><summary>תפקיד על ענק</summary>
+<p>Gerard הוא "הסייף" שעליו בנויה מערכת grip53: על הקרקע הוא שובר לענק את העמידה (Bellfall, Heavy, Overhead) ומקבל <b class="num">+60</b> לחלק בקרב, ואז נאחז בגבו בחלון הכריעה. על הגב הוא מטפס לעורף ומכה ב-blade, bash, jab, carve, twin ו-hook (טבלה במערכות המשותפות). הוא עושה brace עם <kbd>RMB</kbd> כשהענק מנער, וקופץ ממנו עם <kbd>Space</kbd>. בדרקון Emberwake נוספים תנאים: hook מותר רק בזמן נשיפת אש, ואחרי ניעור כנפיים הניעור הבא מגיע תוך <b class="num">2.65</b> שנ' (grip53.py:306-309, 362-364).</p></details>
+<details><summary>פערים/לא ודאי</summary>
+<ul>
+<li>Return Cuts אצל Gerard: לפי ה-docstring הם "Gothic only", אבל ב-<code>counter()</code> אין בדיקת appearance. לא ודאי אם הם פעילים בפועל.</li>
+<li><code>great46</code> לא מופיע במסלול ההחלפה של Gerard (רק sns↔ls). לא ודאי אם Gerard יכול להגיע אליו.</li>
+<li>המיפוי המלא של <kbd>Q</kbd> (גלגל) ושל המשבצות ב-ui-actionbar.js לא נקרא לעומק.</li>
+<li>recovery54.py לא נמצא במאגר (יש רק test_recovery54.py).</li>
+<li>הנזק הסופי עובר גם דרך <code>z.outgoing</code> (סטטים ופריטים) ושריון האויב (<code>1−armor</code>), כך שהמספרים כאן הם ערכי בסיס.</li>
+</ul></details>
+<p class="src">מקורות: zone.py (95-107, 385-420, 556-567, 1371-1490, 1686-1720, 2190-2250, 2279, 2341-2357, 2575-2620, 2682-2705, 5040-5065, 5255-5265), knight_arts54.py, paired54.py, grip53.py, giant_party54.py, worldgiant55.py, gothic_guard.py, public/classes.js:280-310, public/game.js:1409-1830, public/targeting.js, _flint/R55/track10_worldgiant.md, _flint/R55/track11_dragon.md</p>
+<div class="jumps"><a href="#classes">כל המחלקות</a><a href="#action">מבחן הפלדין</a></div></section>
+<section class="cls" id="cls-gothic"><h2>Gothic Knight · אביר גותי</h2>
+<p class="lead">זה ה־Knight עם הופעה <code>gothic</code>. המכניקה שלו פעילה רק כש־<code>appearance=='gothic'</code> וגם <code>cls=='knight'</code> (<code>gothic_guard.py: active()</code>). הוא מקבל את כל ערכת Gerard, ומעליה שכבה בסגנון Elden Ring ו־Mortal Shell: Harden, ‏Guard Counter, הוצאות להורג (riposte ו־crit), backstab, התקפת קפיצה, התקפת ריצה, quickstep ו־Ashes of War. בצד הלקוח הגוף שלו משתמש בשלד Mantle46 (<code>classes.js:589</code>, <code>Mantle46.solve</code>), והאפקטים נמצאים ב־<code>gothic52.js</code>.</p><div class="proposal"><b>הצעה לניסוי בקרב</b><p>עצור הנפה כבדה בהתקשות, ספוג מכה אחת והמשך מאותה תנוחה. אויב שמשהה את המכה יגרום לך לבזבז את ההגנה. נבדוק שההתקשות אינה מתחדשת מהחזקה רצופה.</p></div>
+<details><summary>נשקים וסטנסים</summary>
+<ul>
+<li><b>SnS</b>: חרב ומגן (<code>stance='sns'</code>). זה סטנס הפתיחה, והשרשרת בו היא Slash.</li>
+<li><b>LS</b>: חרב ארוכה בשתי ידיים (<code>stance='ls'</code>). השרשרת בו היא Sweep.</li>
+<li><b>Great46</b>: אחיזת greatsword כבדה. זה מצב-משנה של LS עם הדגל <code>great46</code>. <kbd>X</kbd> עובר במחזור SnS ← LS ← LS‑great ← SnS (<code>gothic_guard.switch</code>). ב־great46 השרשרת <code>GREAT</code> מחליפה את Sweep, ואין quickstep צדדי (<code>zone.py:1432</code>).</li>
+<li>החלפת סטנס נמשכת <b class="num">0.6</b> ש׳ (busy) ויש לה cooldown של <b class="num">1.0</b> ש׳ (<code>zone.py:1488</code>). בחירת art מהגלגל מחליפה סטנס אוטומטית, בתשלום אחד (<code>draw_art54</code>).</li>
+<li>הגוף <code>HERO_ART.knight_gothic</code> מוסיף צעדים משלו (<code>gothic.steps</code>, <code>classes.js:591</code>). ללהב יש trail לבן (<code>classes.js:493</code>).</li>
+</ul></details>
+<details><summary>שליטה</summary>
+<ul>
+<li><kbd>X</kbd> מחליף סטנס. <kbd>F</kbd> נועל מטרה, ו־<kbd>Tab</kbd> מחליף מטרה (<code>game.js:1746,1762</code>). <kbd>Q</kbd> פותח את גלגל ה־arts (<code>game.js:1763</code>).</li>
+<li>Guard מופעל בהחזקה. בזמן guard הגותי זז במהירות <b class="num">1.24</b> (<code>zone.py:5060</code>).</li>
+<li>Quickstep: גלגול כשהקלט <code>inp[4]</code> פעיל הופך לצעד קצר (<code>zone.py:1381</code>). המקש הפיזי: לא ודאי.</li>
+<li>מזהי slot בשרת (לא מקשים): Harden <kbd>25</kbd>, ‏Shield Bound <kbd>26</kbd>, ‏Stamp <kbd>27</kbd>, ‏Kick <kbd>28</kbd>, ‏Piercing Thrust <kbd>29</kbd>, ‏pack arts <kbd>30</kbd>–<kbd>35</kbd>.</li>
+<li>Buffer: קלט מ־<b class="num">0.4</b> השניות האחרונות של פעולה נשמר <b class="num">0.5</b> ש׳ (<code>zone.py:567</code>).</li>
+</ul></details>
+<details><summary>התקפות ושרשראות</summary>
+<p>נזק השרשראות מגיע מ־<code>COMBO29</code> (<code>zone.py:565</code>). אצל הגותי, <code>GOTHIC.CHAINS</code> מחליף רק את התזמונים (<code>gothic_guard.py</code>, <code>zone.py:1897</code>).</p>
+<div class="tw"><table><thead><tr><th>מהלך</th><th>נזק</th><th>busy (ש׳)</th><th>delay למגע (ש׳)</th><th>stamina</th><th>הערות</th></tr></thead><tbody>
+<tr><td data-label="מהלך">Slash ‏SnS, 3 צעדים</td><td data-label="נזק"><b class="num">12/14/22</b></td><td data-label="busy (ש׳)">.59/.49/.89</td><td data-label="delay למגע (ש׳)">.44/.29/.44</td><td data-label="stamina">9</td><td data-label="הערות">move .26. הצעד השלישי מעיף לאחור (knock 1.4, ‏stun .45)</td></tr>
+<tr><td data-label="מהלך">Sweep ‏LS, 4 צעדים</td><td data-label="נזק"><b class="num">15/16/18/30</b></td><td data-label="busy (ש׳)">.69/.59/.69/1.1</td><td data-label="delay למגע (ש׳)">.49/.34/.39/.5</td><td data-label="stamina">12</td><td data-label="הערות">צעד 4 (<code>sweep52_4</code>): סיבוב מכופף בקשת π, טווח 3.5 מ׳, ‏posture ‏+25%</td></tr>
+<tr><td data-label="מהלך">Great46 (Sweep ב־great)</td><td data-label="נזק"><b class="num">27/30/47</b></td><td data-label="busy (ש׳)">.90/.96/1.47</td><td data-label="delay למגע (ש׳)">.63/.57/.81</td><td data-label="stamina">20</td><td data-label="הערות">r 3.32, קשת 1.28. בסיום stun .82 ו־knock 1.65. ‏posture ×2.35 (<code>zone.py:2279</code>)</td></tr>
+<tr><td data-label="מהלך">Thrust (lunge46)</td><td data-label="נזק"><b class="num">19</b></td><td data-label="busy (ש׳)">.67</td><td data-label="delay למגע (ש׳)">.25</td><td data-label="stamina">8</td><td data-label="הערות">Slash ב־SnS בתוך <code>step_opening</code> אחרי quickstep. גם צורת ה־backstab</td></tr>
+<tr><td data-label="מהלך">Running attack ‏SnS/LS</td><td data-label="נזק"><b class="num">24 / 33</b></td><td data-label="busy (ש׳)">.74 / .86</td><td data-label="delay למגע (ש׳)">.27 / .40</td><td data-label="stamina">13 / 16</td><td data-label="הערות">רק מתוך ספרינט (מעל 4.8 מ׳/ש׳), בלימה של 0.25 ש׳. פותח את השרשרת, כך שהלחיצה הבאה היא צעד 2</td></tr>
+<tr><td data-label="מהלך">Jump attack (plunge)</td><td data-label="נזק">heavy ×1.3</td><td data-label="busy (ש׳)">חופשי <b class="num">1.0</b> ש׳ אחרי הנחיתה</td><td data-label="delay למגע (ש׳)">.073 (SnS) / .107 (LS) ש׳ אחרי הנחיתה</td><td data-label="stamina">14, ובכבדה ‎+8</td><td data-label="הערות">posture .35 (בכבדה .6). מתביית על מטרה נעולה עד 7 מ׳ במהירות 4 מ׳/ש׳. ‏roll-cancel אחרי .22 ש׳</td></tr>
+<tr><td data-label="מהלך">Heavy Strike ‏(SnS)</td><td data-label="נזק">30, עד ×2 בטעינה</td><td data-label="busy (ש׳)">.8</td><td data-label="delay למגע (ש׳)">.42</td><td data-label="stamina">18</td><td data-label="הערות">cd 5. טעינה של 1.2 ש׳</td></tr>
+<tr><td data-label="מהלך">Overhead ‏(LS)</td><td data-label="נזק">44, עם טעינה</td><td data-label="busy (ש׳)">1.0</td><td data-label="delay למגע (ש׳)">.6</td><td data-label="stamina">25</td><td data-label="הערות">cd 7</td></tr>
+</tbody></table></div>
+<p>חלון השרשור: הצעד הבא נקלט אם לוחצים תוך <b class="num">0.8</b> ש׳ (<code>zone.py:1901</code>). Stone hold (R54): Harden באמצע הנפה מקפיא אותה עד <b class="num">0.70</b> ש׳. מגע ב־<b class="num">0.20</b> השניות הראשונות נחשב perfect ומקצר את ה־cd של Harden ב־<b class="num">2</b> ש׳ (<code>gothic_guard.hold54/release54</code>).</p>
+</details>
+<details><summary>הגנה</summary>
+<ul>
+<li><b>Parry</b>: חלון של <b class="num">0.20</b> ש׳ מרגע הרמת ה־guard (אצל Gerard ‏<b class="num">0.28</b>). אפשר להרים שוב אחרי <b class="num">0.55</b> ש׳. Parry מוצלח פותח חלון riposte של <b class="num">1.4</b> ש׳ ומחזיר 6 stamina. התוקף מקבל stun ל־1.3 ש׳ (בוס 0.6) ונזק posture של 40% (60% מול heavy, ‏22% לבוס) (<code>zone.py:2588–2600</code>).</li>
+<li><b>Deflect</b>: רק אצל הגותי. Parry בתזמון הנכון מסיט קליע (<code>zone.py:2589</code>).</li>
+<li><b>Block</b>: ב־SnS עובר 20% מהנזק, וב־LS ‏50%. מכה heavy מעבירה 60% ב־SnS ו־80% ב־LS. כל חסימה עולה 8 stamina ב־SnS ו־12 ב־LS, ופי 2.5 מול heavy. כשה־stamina מגיע ל־0 ה־guard נשבר והדמות נכנסת ל־stagger של <b class="num">0.85</b> ש׳ (<code>break_guard</code>).</li>
+<li><b>Guard Counter</b>: חסימת מכת קרב פותחת חלון של <b class="num">0.75</b> ש׳. ב־SnS ההתקפה הבאה קופצת ישר למכת הסיום, עם נזק ×1.45 ו־posture של 45%. ב־LS, ‏Sweep או Overhead בחלון הופכים ל־<code>gcount52</code>: נזק 34, ‏10 stamina, ‏stun .7, ‏knock 1.4, ‏posture 45%. Perfect block, כלומר guard שהורם עד <b class="num">0.4</b> ש׳ לפני המכה, מוסיף ×1.3.</li>
+<li><b>Harden</b>: עולה 12 stamina, ‏cd של <b class="num">7</b> ש׳, ונמשך <b class="num">1.5</b> ש׳. המכה הבאה נשברת על האבן, והתוקף סופג posture של 25% (חצי מזה לבוס). התקפה מתוך האבן, או עד <b class="num">0.9</b> ש׳ אחרי שהאבן ספגה מכה, מקבלת נזק ×1.4 ועוד 30% posture.</li>
+<li><b>Quickstep</b>: עולה <b class="num">11</b> stamina, ‏i‑frames ב־<b class="num">.03–.23</b> ש׳, ומזיז כ־<b class="num">2.07</b> מ׳ (<code>STEP_CURVE</code>). גלגול רגיל עולה 18, נמשך .58 ש׳, ‏i‑frames ב־.03–.42. ‏Quickstep צדדי שעובר דרך מכה חיה מסמן cross54, וה־Slash הבא הופך ל־return cut.</li>
+<li>בזמן Shield Bound, מכה מלפנים עוברת רק ב־25%. בזמן ה־wind-up של Stamp נזק נכנס יורד ב־30% ואין stagger.</li>
+</ul></details>
+<details><summary>משאבים</summary>
+<p>Knight: ‏HP <b class="num">130</b>, ‏MP <b class="num">40</b>, ‏stamina <b class="num">110</b> (<code>zone.py:385</code>). כל המהלכים הפיזיים עולים stamina. ‏War Cry ו־Second Wind עולים MP. אין לגותי משאב ייחודי. ה־posture של האויב פועל כמשאב התקפי: כשהוא נשבר (<code>broken</code>), נפתח crit. לגותי עץ כישרונות משלו, <code>T52.GOTHIC</code> (<code>content/talents52.py:41</code>), עם שלושה ענפים: Stone, ‏Execution ו־Pilgrimage. דוגמאות: Shell of Stone מוסיף 0.25 ש׳ ל־Harden בכל דרגה, Guard Counter מוסיף 12% נזק ו־0.1 ש׳ לחלון. נקודות Knight ישנות מוחזרות (<code>zone.py:1033</code>).</p></details>
+<details><summary>מיומנויות</summary>
+<div class="tw"><table><thead><tr><th>מיומנות</th><th>סטנס</th><th>stamina</th><th>cd (ש׳)</th><th>נזק</th><th>לפי הקוד</th></tr></thead><tbody>
+<tr><td data-label="מיומנות">Harden</td><td data-label="סטנס">שניהם</td><td data-label="stamina">12</td><td data-label="cd (ש׳)">7</td><td data-label="נזק">–</td><td data-label="לפי הקוד">אבן ל־1.5 ש׳. בתוך הנפה מפעיל Stone hold</td></tr>
+<tr><td data-label="מיומנות">Shield Bound</td><td data-label="סטנס">SnS</td><td data-label="stamina">20</td><td data-label="cd (ש׳)">8</td><td data-label="נזק">34</td><td data-label="לפי הקוד">זינוק של כ־4.5 מ׳ מאחורי המגן. מגע ב־.62, ‏busy 1.45, ‏posture 30%, שובר guard</td></tr>
+<tr><td data-label="מיומנות">Stamp</td><td data-label="סטנס">LS</td><td data-label="stamina">22</td><td data-label="cd (ש׳)">7</td><td data-label="נזק">44</td><td data-label="לפי הקוד">כריעה עם hyperarmor (‎-30% נזק) ואז מכה לקרקע. לחיצה נוספת אחרי .2–.95 ש׳: ‏Rising cut, ‏32 נזק, ‏10 stamina, ‏knock 1.7</td></tr>
+<tr><td data-label="מיומנות">Piercing Thrust</td><td data-label="סטנס">LS</td><td data-label="stamina">16</td><td data-label="cd (ש׳)">5</td><td data-label="נזק">24, עד ×2</td><td data-label="לפי הקוד">טעינה בהחזקה עד 1.0 ש׳. זינוק של .6 מ׳ ועוד עד 1.0 מ׳ לפי הטעינה. טעינה מלאה שוברת guard ומוסיפה posture של 45%</td></tr>
+<tr><td data-label="מיומנות">Kick</td><td data-label="סטנס">שניהם</td><td data-label="stamina">8</td><td data-label="cd (ש׳)">4</td><td data-label="נזק">6</td><td data-label="לפי הקוד">המגן של היריב נשאר למטה <b class="num">2.5</b> ש׳. ‏posture 20%</td></tr>
+<tr><td data-label="מיומנות">Pack arts (R54)</td><td data-label="סטנס">SnS/LS</td><td data-label="stamina">12–23</td><td data-label="cd (ש׳)">3–6</td><td data-label="נזק">15–43</td><td data-label="לפי הקוד">Iron Knell, ‏Low Thorn, ‏Bellfall ב־SnS. ‏Reaping Cut, ‏Undertow, ‏Pike Guard ב־LS (<code>knight_arts54.py:16</code>)</td></tr>
+<tr><td data-label="מיומנות">Return cuts / Wheel Cut</td><td data-label="סטנס">–</td><td data-label="stamina">–</td><td data-label="cd (ש׳)">–</td><td data-label="נזק">30–52</td><td data-label="לפי הקוד">רק לגותי: crossleft 30, ‏crossright 36, ‏highreturn 35, ‏anvilfall 52. ‏Wheel Cut ‏(34) מחליף את Reaping Cut אחרי parry</td></tr>
+<tr><td data-label="מיומנות">ערכת Gerard</td><td colspan="5" data-label="סטנס">Bash, ‏Charge, ‏Heavy, ‏Overhead, ‏Whirlwind, ‏Heroic Leap, ‏Lunge, ‏Single Combat, ‏Phalanx, ‏Intervene, ‏Charge, ‏Colossus Strike, ‏War Cry, ‏Second Wind (<code>zone.py:395–431</code>)</td></tr>
+</tbody></table></div></details>
+<details><summary>פינישרים והוצאות להורג</summary>
+<ul>
+<li><b>Riposte</b>: ‏Slash או Sweep בתוך 1.4 ש׳ אחרי parry, בטווח <b class="num">3.2</b> מ׳. האויב מוחזק במקום. נזק 30 ב־SnS ‏(busy 1.2) ו־40 ב־LS ‏(busy 1.35), כפול <b class="num">2.0</b>, ותמיד crit (<code>zone.py:2232</code>).</li>
+<li><b>Stance-break critical</b>: אם ה־posture של אויב שבור ויש לו פחות מ־<b class="num">3.4</b> מ׳, ‏Slash או Sweep הופכים לנעיצה (<code>crit52s/l</code>). הנזק 26 או 34, כפול <b class="num">2.6</b> (מול בוס ×1.8).</li>
+<li><b>Backstab</b>: מכה מחוץ לכ־130° שבחזית האויב (<code>BACKSTAB_ARC 2.27</code> רדיאנים). נזק ×<b class="num">2.4</b>, ‏stun ל־1.1 ש׳, ואפשר לחזור עליו אחרי 3 ש׳. ‏Slash ב־SnS מבוצע במקרה הזה כ־Thrust.</li>
+<li>Execute (מכשרון <code>k_exec</code>): נזק 78, ‏30 stamina, ‏cd 14. כשהמטרה מתחת ל־30% HP כשרון מוסיף בונוס (<code>content/talents.py:243</code>, <code>zone.py:2176</code>).</li>
+</ul></details>
+<details><summary>תפקיד על ענק</summary>
+<p>ריפוסט ו־crit עובדים גם על ענק (<code>giant53</code>). הענק נשאר ב־stun, והאביר מוצב במרחק <code>CRIT_GAP</code> ממנו: 1.25 מ׳ ב־SnS ו־1.4 מ׳ ב־LS (<code>zone.py:1700–1716</code>). Backstab לא עובד על בוס (<code>not a['boss']</code>). posture מ־Harden ומ־Guard Counter פועל על בוס בחצי. ב־R54 נוספו טיפוס ונעיצה על הדרקון (STATUS.md, ‏<code>grip53.js</code>). הפרטים של ה־grip לא נבדקו לעומק (לא ודאי).</p></details>
+<details><summary>פערים/לא ודאי</summary>
+<ul>
+<li>לא ידוע באיזה מקש פיזי מופעלים guard ו־quickstep (<code>inp[4]</code>).</li>
+<li>R55 track2 עסק במצלמה (sight55), ב־pack arts ל־Gerard ובסיבוב הלהב בזמן שליפה. לא מצאתי שינוי במספרי הקרב של הגותי ב־R55.</li>
+<li>בקשה פתוחה של Thomas: עוד מתקפות והוצאות להורג מהחבילות (STATUS.md, עצירת R54, סעיף 3).</li>
+</ul></details>
+<p class="src">מקורות: gothic_guard.py; zone.py:101,385–431,565–567,1381–1488,1640–1723,1874–1940,2218–2245,2581–2620,2815–2849,3030–3066,5060; knight_arts54.py:16–66; content/talents52.py:41–75; content/talents.py:240–243; public/classes.js:493,571–623,1633–1649; public/gothic52.js; _flint/R55/track2_gothic.md; _flint/STATUS.md.</p>
+<div class="jumps"><a href="#classes">כל המחלקות</a><a href="#action">מבחן הפלדין</a></div></section>
+<section class="cls" id="cls-paladin-now"><h2>Paladin · The High Mantle (מה שקיים היום)</h2>
+<p class="lead">Paladin הוא בחירת שריון (Armour) של ה־Knight, ‏<code>appearance='paladin'</code>, ש־Apollo הוסיף ב־T365 (<code>_flint/STATUS.md:137–140</code>). כרגע זה שינוי מראה בלבד: גוף Ashwing עם פטיש ומגן. מבחינת המשחק זה Gerard, ה־Knight הקלאסי. ‏<code>GOTHIC.active()</code> דורש <code>'gothic'</code>, לכן אף יכולת של האביר הגותי לא זמינה לו. אין לו סקילים או מספרים משלו.</p><div class="proposal"><b>הצעה לניסוי בקרב</b><p>להשוואה בין ההתנהגות הנוכחית לבין פטיש בעל משקל, נריץ את אותו מארב בכל אחת משלוש השבועות. לכל אחת תהיה דרך נפרדת להציל את הקוסם.</p></div>
+<details><summary>נשקים וסטנסים</summary>
+<ul>
+<li><b>בשרת</b>: נשק הפתיחה עדיין <code>base='arming_sword'</code>. רק השם מוחלף ל־<b>Ashwing Warhammer</b> (<code>zone.py:886–887</code>), והנתונים זהים ל־Recruit's Arming Sword. אין בשרת סוג נשק hammer.</li>
+<li><b>בלקוח</b>: ‏<code>HERO_ART.knight_paladin = Ashwing.variant(HERO_ART.knight, ashwingBody)</code> (<code>classes.js:265</code>). הגוף מגיע מ־<code>art/heroes/ashwing.glb</code>, וה־def, ה־sockets והאנימציות נשארים של Gerard. הגובה <b class="num">1.92</b> (<code>ashwing.js:5–7</code>).</li>
+<li>הפטיש והמגן יושבים על ה־sockets של Gerard (<code>sword</code>/<code>longsword</code>/<code>shield</code>). הסטנסים כמו אצל Gerard: ‏<b>SnS</b> הוא פטיש ביד אחת עם מגן, ו־<b>LS</b> הוא פטיש בשתי ידיים (<kbd>X</kbd>). אין great46, כי ההחלפה היא רק <code>sns↔ls</code> (<code>zone.py:1486</code>).</li>
+<li><b>מגן על הגב</b>: ‏<code>Ashwing.equip</code> בונה <code>backRack</code> (עותקים של sword, ‏longsword ו־shield על <code>spine_03</code>), שמוצג רק כשהנשק בנדן (<code>classes.js:1646</code>). הוא בונה גם <code>shieldSeat54</code>, מושב מגן על הגב שנשאר <code>visible=false</code>. לפי הקוד הוא נדלק רק בזמן טיפוס על ענק או דרקון (<code>grip53.js:292</code>, ‏<code>style==='blade'</code>). <b>ב־LS רגיל על הקרקע</b>, <code>setStanceLook</code> מסתיר גם את המגן ביד וגם את המגן במתלה. לפי הקוד <b>המגן לא נראה בכלל</b>, וזה צריך בדיקה ויזואלית.</li>
+<li>במעבר בין סטנסים (<code>swap54</code>) עותק של המגן עובר בין הגב לבין <code>shield_l</code> דרך <code>Ashwing.grip</code> (<code>classes.js:2278–2293</code>).</li>
+</ul></details>
+<details><summary>שליטה</summary>
+<p>כמו Knight קלאסי: <kbd>X</kbd> לסטנס, <kbd>F</kbd>/<kbd>Tab</kbd> לנעילה, <kbd>Q</kbd> לגלגל. בבחירת הדמות (<code>select.js:434–447</code>) יש ב־<code>#knightModel</code> אפשרות paladin, עם התגית "Paladin · Ashwing Warhammer &amp; Shield" והתיאור "Bash through a guard, then press X to wield the warhammer with both hands for a crushing overhead blow". הרצף שהתיאור מבטיח הוא Shield Bash, החלפת סטנס ו־Overhead, כולם של Gerard.</p></details>
+<details><summary>התקפות ושרשראות</summary>
+<p>כל האנימציות הן של Gerard (<code>animations: base.gltf.animations</code>), כולל <code>KNIGHT_MOVES</code> ו־<code>answers54</code> (<code>classes.js:591</code>). אין קליפים ייעודיים לפטיש, אז הוא מונף בתנועות של חרב.</p>
+<div class="tw"><table><thead><tr><th>מהלך</th><th>נזק</th><th>busy</th><th>delay</th><th>stamina</th></tr></thead><tbody>
+<tr><td data-label="מהלך">Slash ‏(SnS, COMBO29)</td><td data-label="נזק"><b class="num">12/14/22</b></td><td data-label="busy">.47/.52/.78</td><td data-label="delay">.36/.31/.33</td><td data-label="stamina">9</td></tr>
+<tr><td data-label="מהלך">Sweep ‏(LS, COMBO29)</td><td data-label="נזק"><b class="num">15/16/18/30</b></td><td data-label="busy">.52/.52/.62/.98</td><td data-label="delay">.37/.32/.29/.53</td><td data-label="stamina">12</td></tr>
+<tr><td data-label="מהלך">Heavy Strike ‏(SnS)</td><td data-label="נזק">30, עד ×2 בטעינה</td><td data-label="busy">.8</td><td data-label="delay">.42</td><td data-label="stamina">18 (cd 5)</td></tr>
+<tr><td data-label="מהלך">Overhead ‏(LS), ה־"crushing overhead"</td><td data-label="נזק">44, עם טעינה</td><td data-label="busy">1.0</td><td data-label="delay">.6</td><td data-label="stamina">25 (cd 7)</td></tr>
+</tbody></table></div>
+<p>אין לו running attack, ‏jump attack, ‏Thrust אחרי quickstep או great46. כל אלה שמורים לגותי.</p></details>
+<details><summary>הגנה</summary>
+<ul>
+<li>Parry: חלון של <b class="num">0.28</b> ש׳. ‏Parry מוצלח פותח riposte ל־<b class="num">1.8</b> ש׳, מחזיר 6 stamina ומכניס את התוקף ל־stun (<code>zone.py:2595–2600</code>).</li>
+<li>Block: ב־SnS עובר 20% מהנזק וב־LS ‏50%. כל מכה מורידה 8 או 12 stamina. כשה־stamina מגיע ל־0 ה־guard יורד, בלי stagger מיוחד.</li>
+<li>גלגול: 18 stamina, ‏.58 ש׳, ‏i‑frames ב־.03–.42. אין לו quickstep, ‏Harden, ‏Guard Counter או deflect לקליעים.</li>
+<li>יש לו Phalanx (בני ברית מאחוריו סופגים 60% פחות למשך 6 ש׳) ו־Intervene, כמו ל־Gerard.</li>
+</ul></details>
+<details><summary>משאבים</summary><p>HP <b class="num">130</b>, ‏MP <b class="num">40</b>, ‏stamina <b class="num">110</b>, כמו כל Knight. עץ הכישרונות הוא עץ ה־Knight הרגיל (<code>TALENTS['knight']</code>, <code>zone.py:588</code>), לא העץ הגותי. אין לו משאב קודש או Faith.</p></details>
+<details><summary>מיומנויות</summary>
+<p><b>אין לו מיומנויות Paladin משלו.</b> הוא מקבל את כל ערכת Gerard: ‏Bash ‏(16 stamina, ‏cd 6, ‏stun 1.6), ‏Shield Charge ‏(22, ‏cd 10, ‏7.5 מ׳), ‏Heavy, ‏Overhead, ‏Whirlwind ‏(30, ‏cd 12, חמש פגיעות של 9), ‏Heroic Leap ‏(24, ‏cd 14, ‏26 נזק, עד 12 מ׳), ‏Lunge, ‏Single Combat, ‏Phalanx, ‏Intervene, ‏Charge ‏(22 מ׳), ‏Colossus Strike ‏(34, ‏cd 14, ‏58 נזק), ‏War Cry ‏(15 MP) ו־Second Wind ‏(+40 HP). מ־R55 יש לו גם את שש ה־pack arts: ‏Iron Knell, ‏Low Thorn, ‏Bellfall, ‏Reaping Cut, ‏Undertow ו־Pike Guard (<code>zone.py:1452</code>). ‏Harden, ‏Shield Bound, ‏Stamp, ‏Kick ו־Piercing Thrust חסומים עם ההודעה "That is the Gothic Knight's art" (<code>zone.py:1648,1671</code>).</p></details>
+<details><summary>פינישרים והוצאות להורג</summary>
+<ul>
+<li>Riposte ו־crit פועלים כמו אצל Gerard: רק מול <b>Bandit</b> שאינו בוס ואינו ענק, ורק כשהוא המטרה המפורשת (<code>directed54</code>, <code>zone.py:1691</code>). אז משתמשים בקליפים <code>ripo52</code>/<code>crit52</code>. ‏riposte כפול 2.0, ונזק לאויב עם posture שבור כפול 2.6.</li>
+<li>Bash על Bandit שהוא עשה לו parry פותח Low Thorn לבן ברית (<code>zone.py:2237</code>). ‏Execute זמין רק עם הכשרון.</li>
+</ul></details>
+<details><summary>תפקיד על ענק</summary><p>אין לו תפקיד ייעודי. מול ענק riposte ו־crit לא נפתחים, כי ההוצאה להורג המכוונת מוגבלת ל־Bandit. נשארת ערכת Gerard הכללית: ‏Phalanx ו־Intervene להגנה על הקבוצה, ו־Heroic Leap ו־Colossus לנזק. ‏<code>grip53.js</code> מטפל ב־<code>shieldSeat54</code> בזמן טיפוס, ומכאן שהוא כנראה יכול לטפס על ענק או דרקון כמו Knight. היקף הטיפוס שלו: לא ודאי.</p></details>
+<details><summary>פערים/לא ודאי</summary>
+<ul>
+<li>אין שום התנהגות של פטיש: לא crush, לא קליפים, לא נתונים. מבחינת השרת זה arming_sword בשם אחר.</li>
+<li>המגן על הגב בסטנס 2H על הקרקע לא מוצג לפי הקוד. ‏<code>shieldSeat54</code> נדלק רק בטיפוס.</li>
+<li>לא ידוע אם ב־ashwing.glb יש פטיש אחד או שניים (ב־<code>sword</code> וב־<code>longsword</code>). את ה־GLB לא פתחתי.</li>
+</ul></details>
+<p class="src">מקורות: public/ashwing.js; public/classes.js:129,265,571–623,1633–1649,2278–2348; public/grip53.js:292,826,1466–1471; public/game.js:593; public/select.js:434–447; zone.py:385,395–431,565,588,886–890,1486,1648,1671,1691–1716,2226–2245,2588–2620; knight_arts54.py:1–3; _flint/STATUS.md:137–140.</p>
+<div class="jumps"><a href="#classes">כל המחלקות</a><a href="#action">מבחן הפלדין</a></div></section>
+<section class="cls" id="cls-cael"><h2>Cael · דואליסט-קוסם</h2>
+<p class="lead">Cael Veyr הוא לא מחלקה נפרדת: זה Mage עם appearance='duelist' (<code>duelist46.py:112</code>), ומרגע שהוא פעיל, כל הסט הרגיל של ה-Mage מוחלף בספר לחשים בסגנון Hogwarts Legacy, עם 18 לחשים מסוג 'duel' ועוד Blink, Heal, Nova ו-Icelance שנשארים לו (<code>duelist46.py:116</code>). הקרב בנוי על שרשרת Basic Cast בעכבר השמאלי ש"שוזרים" לתוכה לחשי שליטה (הרמה, משיכה, הטחה), על Protego מושלם שהופך ל-Stupefy, ועל מד Ancient Magic שמתמלא מכל לחש שפוגע.</p><div class="proposal"><b>הצעה לניסוי בקרב</b><p>הרם אויב קל, העף אותו אל הקיר ושלח קסם קצר לפני הנחיתה. אם אין קיר, בחר הטחה לקרקע. נבדוק שחסינות לשליטה עוצרת את ההרמה אך משאירה משוב של פגיעה.</p></div>
+<details><summary>נשקים וסטנסים</summary>
+<ul>
+<li>נשק יחיד: שרביט. אין לו סטנסים כמו לאביר. בשרת הנשק שלו נחשב שלוף כברירת מחדל (<code>zone.py:1334-1335</code>), ו-<kbd>Z</kbd> שולף או מחזיר אותו (<code>game.js:1755</code>).</li>
+<li>במקום סטנסים יש 7 "גלגלים" של 4 משבצות (<code>ui-actionbar.js:14</code>): <b>Wand</b> (Levioso, Accio, Descendo, Protego) · <b>Escape</b> (Blink, Heal, Nova, Icelance) · <b>Force</b> (Depulso, Ancient Magic, Expelliarmus, Arresto) · <b>Damage</b> (Incendio, Confringo, Diffindo, Protego) · <b>Storm</b> (Stormlash, Depulso, Arresto, Protego) · <b>Hexes</b> (Briar Hex, Borrowed Will, Emerald Ruin, Protego) · <b>Frost</b> (Rimebind, Basic Cast, Confringo, Protego).</li>
+<li>Protego מופיע ב-5 מתוך 7 הגלגלים, כך שההגנה כמעט תמיד במרחק לחיצה אחת.</li>
+<li>עץ כישרונות נפרד משל עצמו: Cadence / Gravity / Glass (<code>duelist46.py:85-110</code>). פירוט בבלוק "מיומנויות".</li>
+</ul>
+</details>
+<details><summary>שליטה</summary>
+<div class="tw"><table><thead><tr><th>מקש</th><th>פעולה</th><th>מקור</th></tr></thead><tbody>
+<tr><td data-label="מקש"><kbd>LMB</kbd></td><td data-label="פעולה">Basic Cast (thread). לחיצה על אויב גם נועלת עליו ויורה מיד</td><td data-label="מקור"><code>game.js:1601, 1796</code></td></tr>
+<tr><td data-label="מקש"><kbd>1</kbd>-<kbd>4</kbd></td><td data-label="פעולה">4 המשבצות של הגלגל הפעיל</td><td data-label="מקור"><code>game.js:1767-1768</code></td></tr>
+<tr><td data-label="מקש"><kbd>Q</kbd> / <kbd>Shift</kbd>+<kbd>Q</kbd></td><td data-label="פעולה">מעבר לגלגל הבא / הקודם</td><td data-label="מקור"><code>game.js:1763</code>, <code>ui-actionbar.js:355</code></td></tr>
+<tr><td data-label="מקש"><kbd>Alt</kbd> / <kbd>V</kbd> / הקשה כפולה על <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></td><td data-label="פעולה">גלגול לכל אחד מ-4 הכיוונים ביחס למצלמה או לנעילה (f/b/l/r)</td><td data-label="מקור"><code>game.js:1752-1753</code>, <code>zone.py:1411-1424</code></td></tr>
+<tr><td data-label="מקש"><kbd>F</kbd> / <kbd>Tab</kbd></td><td data-label="פעולה">נעילה על מטרה / מעבר בין מטרות</td><td data-label="מקור"><code>game.js:1746</code></td></tr>
+<tr><td data-label="מקש"><kbd>F6</kbd></td><td data-label="פעולה">מבחני לחשים (Trials). כך לומדים את 4 הסגנונות Carving, Sealwork, Cadence ו-Current</td><td data-label="מקור"><code>game.js:1705</code>, <code>track1c_cael.md</code></td></tr>
+<tr><td data-label="מקש">החזקה של Stormlash</td><td data-label="פעולה">ממשיך את הפולסים כל עוד המקש לחוץ (held53)</td><td data-label="מקור"><code>duelist46.py:398-428</code></td></tr>
+</tbody></table></div>
+<p>יש גם כוונה עם סמן: ב-4 השניות שאחרי תנועת עכבר, Basic Cast ו-Confringo מכוונים לנקודה שמתחת לסמן. Confringo יכול גם להצית פנסים או פלטות אש בעולם (<code>game.js:1437-1442</code>).</p>
+</details>
+<details><summary>התקפות ושרשראות</summary>
+<p>מבנה ההגדרה הוא <code>spell(key,label,desc,cost,cd,wind,lock,reach,move)</code> (<code>duelist46.py:5</code>): wind הוא הזמן עד שהלחש משתחרר, lock הוא הזמן שהגיבור תפוס, ו-move הוא מקדם המהירות בזמן ההטלה. כל הנזקים שבטבלה הם נזקי בסיס, לפני כישרונות ולפני crit (<code>duelist46.py:470-471</code>). שדה key בהגדרה הוא רק מספר סידורי ולא מקש במקלדת.</p>
+<div class="tw"><table><thead><tr><th>לחש</th><th>נזק בסיס</th><th>מאנה</th><th>CD</th><th>שחרור / נעילה</th><th>טווח</th><th>אפקט</th></tr></thead><tbody>
+<tr><td data-label="לחש">Basic Cast 1-3</td><td data-label="נזק בסיס"><b class="num">7</b> (על אויב מורם <b class="num">10</b>)</td><td data-label="מאנה">0</td><td data-label="CD">0</td><td data-label="שחרור / נעילה">.16 / .36</td><td data-label="טווח">24</td><td data-label="אפקט">ימין-שמאל-ימין, כל אחד ממלא את המד</td></tr>
+<tr><td data-label="לחש">Basic Cast 4 (heavy)</td><td data-label="נזק בסיס"><b class="num">19</b></td><td data-label="מאנה">0</td><td data-label="CD">0</td><td data-label="שחרור / נעילה">.31 / .62</td><td data-label="טווח">24</td><td data-label="אפקט">הדיפה של <b class="num">1.35</b> מ' (על אויב מורם <b class="num">.55</b>) והלם <b class="num">.45</b> ש'</td></tr>
+<tr><td data-label="לחש">Levioso (updraft)</td><td data-label="נזק בסיס"><b class="num">7</b></td><td data-label="מאנה">12</td><td data-label="CD">5</td><td data-label="שחרור / נעילה">.29 / .51</td><td data-label="טווח">18</td><td data-label="אפקט">מרים את האויב לאוויר ל-<b class="num">2.5</b> ש'. אויב כבד, או חלל צר עם תקרה נמוכה מ-.16, מקבלים פגיעה ב-posture במקום</td></tr>
+<tr><td data-label="לחש">Accio (drawnear)</td><td data-label="נזק בסיס"><b class="num">5</b></td><td data-label="מאנה">10</td><td data-label="CD">4</td><td data-label="שחרור / נעילה">.23 / .44</td><td data-label="טווח">17</td><td data-label="אפקט">מושך את האויב עד <b class="num">2.9</b> מ' לפניו ו-<b class="num">.7</b> מ' ימינה, בקצב 16 מ'/ש', ואז האויב מועד <b class="num">.62</b> ש'</td></tr>
+<tr><td data-label="לחש">Descendo (downbeat)</td><td data-label="נזק בסיס"><b class="num">18</b>, על אויב מורם <b class="num">38</b></td><td data-label="מאנה">15</td><td data-label="CD">4.2</td><td data-label="שחרור / נעילה">.39 / .68</td><td data-label="טווח">19</td><td data-label="אפקט">מוריד את האויב לקרקע. אויב מורם מקבל הלם <b class="num">.95</b> ש' (<b class="num">1.4</b> עם Fault Line), אויב על הקרקע <b class="num">.28</b> ש'</td></tr>
+<tr><td data-label="לחש">Protego (glassward)</td><td data-label="נזק בסיס">—</td><td data-label="מאנה">8</td><td data-label="CD">2.8</td><td data-label="שחרור / נעילה">0 / .24</td><td data-label="טווח">—</td><td data-label="אפקט">חלון מגן של <b class="num">.76</b> ש'. פירוט בבלוק "הגנה"</td></tr>
+<tr><td data-label="לחש">Depulso (repel)</td><td data-label="נזק בסיס"><b class="num">12</b>, ופגיעה בקיר <b class="num">+24</b></td><td data-label="מאנה">14</td><td data-label="CD">6</td><td data-label="שחרור / נעילה">.27 / .56</td><td data-label="טווח">16</td><td data-label="אפקט">זורק את האויב <b class="num">6</b> מ' לאחור. פוגע בקיר, עץ או סלע: הלם <b class="num">1.5</b> ש'. בלי קיר: <b class="num">.55</b> ש'. אויבים ברוחב 2 מ' משני צידי הקו נדחפים <b class="num">2.6</b> מ' ומקבלים <b class="num">6</b></td></tr>
+<tr><td data-label="לחש">Ancient Magic</td><td data-label="נזק בסיס"><b class="num">72</b>, וגל הדף <b class="num">28.8</b></td><td data-label="מאנה">0 (המד צריך להיות מלא)</td><td data-label="CD">1</td><td data-label="שחרור / נעילה">.2 / 1.45</td><td data-label="טווח">18</td><td data-label="אפקט">פירוט בבלוק "פינישרים"</td></tr>
+<tr><td data-label="לחש">Confringo (ember)</td><td data-label="נזק בסיס"><b class="num">24</b>, ו-<b class="num">45%</b> לכל מי שב-<b class="num">2.6</b> מ'</td><td data-label="מאנה">12</td><td data-label="CD">3.5</td><td data-label="שחרור / נעילה">.25 / .5</td><td data-label="טווח">20</td><td data-label="אפקט">אויב רגיל נשרף <b class="num">3</b>/ש' למשך <b class="num">3</b> ש' ונרתע <b class="num">.45</b> ש'. אויבים בפיצוץ: הלם <b class="num">.3</b></td></tr>
+<tr><td data-label="לחש">Arresto Momentum</td><td data-label="נזק בסיס"><b class="num">4</b></td><td data-label="מאנה">12</td><td data-label="CD">9</td><td data-label="שחרור / נעילה">.22 / .46</td><td data-label="טווח">18</td><td data-label="אפקט">מקפיא את האויב במקומו ל-<b class="num">3</b> ש', גם באוויר. אויב מורם נשאר מורם</td></tr>
+<tr><td data-label="לחש">Incendio</td><td data-label="נזק בסיס"><b class="num">14</b> לכל אחד בקונוס</td><td data-label="מאנה">10</td><td data-label="CD">4</td><td data-label="שחרור / נעילה">.2 / .62</td><td data-label="טווח">7 (קונוס 6.5 מ', ±.52 רד')</td><td data-label="אפקט">שריפה של <b class="num">3</b>/ש' למשך <b class="num">4</b> ש' והלם <b class="num">.25</b>. האש לא עוברת דרך קירות</td></tr>
+<tr><td data-label="לחש">Diffindo</td><td data-label="נזק בסיס"><b class="num">22</b></td><td data-label="מאנה">10</td><td data-label="CD">3</td><td data-label="שחרור / נעילה">.18 / .42</td><td data-label="טווח">20</td><td data-label="אפקט">דימום של <b class="num">3</b>/ש' למשך <b class="num">4</b> ש' והלם <b class="num">.3</b></td></tr>
+<tr><td data-label="לחש">Stormlash</td><td data-label="נזק בסיס">הפגיעה הראשונה <b class="num">14</b>, וכל פולס נוסף <b class="num">6</b></td><td data-label="מאנה">8, ועוד 4 לכל פולס</td><td data-label="CD">4</td><td data-label="שחרור / נעילה">.2 / .46</td><td data-label="טווח">18</td><td data-label="אפקט">בהחזקה: עד 7 פולסים נוספים כל <b class="num">.35</b> ש'. נשבר אם אין קו ראייה, אם יוצאים מהטווח, כשנגמרת המאנה או כש-Cael חוטף מכה (<code>zone.py:2647</code>)</td></tr>
+<tr><td data-label="לחש">Briar Hex</td><td data-label="נזק בסיס"><b class="num">6</b>, ואז <b class="num">5</b>/ש' למשך <b class="num">5</b> ש'</td><td data-label="מאנה">12</td><td data-label="CD">8</td><td data-label="שחרור / נעילה">.26 / .51</td><td data-label="טווח">18</td><td data-label="אפקט">העקיצה הראשונה קוטעת אויב רגיל (<b class="num">.67</b> ש')</td></tr>
+<tr><td data-label="לחש">Borrowed Will (usurp)</td><td data-label="נזק בסיס">—</td><td data-label="מאנה">21</td><td data-label="CD">18</td><td data-label="שחרור / נעילה">.36 / .66</td><td data-label="טווח">16</td><td data-label="אפקט">אויב רגיל נלחם בחבריו <b class="num">7</b> ש' (פירוט בבלוק "מיומנויות")</td></tr>
+<tr><td data-label="לחש">Emerald Ruin (verdant)</td><td data-label="נזק בסיס"><b class="num">43</b></td><td data-label="מאנה">20</td><td data-label="CD">9</td><td data-label="שחרור / נעילה">.47 / .82</td><td data-label="טווח">22</td><td data-label="אפקט">ההדיפה <b class="num">1.68</b> מ' וההלם <b class="num">.53</b> ש' חלים רק על אויב רגיל</td></tr>
+<tr><td data-label="לחש">Rimebind</td><td data-label="נזק בסיס"><b class="num">12</b></td><td data-label="מאנה">16</td><td data-label="CD">12</td><td data-label="שחרור / נעילה">.36 / .72</td><td data-label="טווח">19</td><td data-label="אפקט">כלוב קרח של <b class="num">3.4</b> ש'. הפגיעה הישירה הבאה מנפצת אותו (<b class="num">+35%</b> לפי התיאור)</td></tr>
+<tr><td data-label="לחש">Expelliarmus (disarm)</td><td data-label="נזק בסיס"><b class="num">8</b></td><td data-label="מאנה">12</td><td data-label="CD">9</td><td data-label="שחרור / נעילה">.24 / .52</td><td data-label="טווח">18</td><td data-label="אפקט">הנשק עף <b class="num">3.4</b> מ'. במשך <b class="num">5</b> ש' האויב נלחם בידיים, ב-<b class="num">40%</b> מהנזק וללא ירי. הלם <b class="num">.6</b>. עובד רק על סוגי האויבים שברשימת ARMED</td></tr>
+</tbody></table></div>
+<p>מקור הנתונים: <code>duelist46.py:9-37</code> (עלות, CD, שחרור/נעילה, טווח), <code>duelist46.py:469-470</code> (נזק בסיס), <code>duelist46.py:39-76</code> (קבועים).</p>
+<h3>שרשראות</h3>
+<ul>
+<li><b>שרשרת Basic Cast:</b> 4 שלבים. אחרי כל הטלה יש <b class="num">.95</b> ש' מסוף הנעילה לפני שהשרשרת מתאפסת לשלב 1 (<code>duelist46.py:135-137, 268</code>). השלב הרביעי איטי יותר וזה שהודף.</li>
+<li><b>שזירה (R55d):</b> לחש מיוחד באמצע השרשרת לא מאפס אותה. בסדר בסיס, בסיס, לחש, בסיס, ההטלה האחרונה היא השלב השלישי ולא שלב 1 חדש (<code>duelist46.py:163-168</code>).</li>
+<li><b>Levioso ואז Descendo:</b> הנזק כמעט מוכפל, <b class="num">38</b> במקום <b class="num">18</b>, וההלם <b class="num">.95</b> ש' (או <b class="num">1.4</b> ש' עם Fault Line). כל לחש אחר שפוגע באויב מורם עושה <b class="num">10</b> במקום <b class="num">7</b> (<code>duelist46.py:470, 535-541</code>).</li>
+<li><b>Levioso ואז Arresto:</b> האויב נתקע באוויר עד סוף 3 השניות של Arresto (<code>duelist46.py:542-562</code>).</li>
+<li><b>Accio ואז Incendio או Basic:</b> המשיכה עוצרת 2.9 מ' לפני Cael, בתוך הקונוס של Incendio (6.5 מ'). זה צירוף שעולה מהמספרים ולא שילוב מוגדר בקוד.</li>
+<li><b>Rimebind ואז פגיעה ישירה:</b> המכה הבאה של כל תוקף, חוץ מ-DoT וחוץ מ-Rimebind עצמו, מנפצת את הקרח ועושה <b class="num">×1.35</b> (ועוד כישרון rime_shatter). הניפוץ נצרך פעם אחת בלבד (<code>zone.py:2265-2270</code>).</li>
+<li><b>Depulso אל קיר:</b> <b class="num">12+24</b> נזק והלם <b class="num">1.5</b> ש'. הקוד בודק את מסלול הזריקה בצעדים של <b class="num">.2</b> מ' (<code>duelist46.py:571-592</code>).</li>
+</ul>
+</details>
+<details><summary>הגנה</summary>
+<ul>
+<li><b>Protego:</b> ההגנה נדלקת מיד (wind 0) וחלון הקליטה נמשך <b class="num">.76</b> ש' (<code>duelist46.py:173-177</code>). הוא קולט מכה אחת בלבד, קליע או מכת תגרה. מכת crush בלי wind-up לא נקלטת (<code>duelist46.py:183-188</code>).
+<ul><li><b>Protego מושלם</b> (המכה מגיעה עד <b class="num">.215</b> ש' מרגע ההרמה): Cael לא סופג נזק, והשרת רושם 'parry' (<code>zone.py:2556-2557</code>). קליע חוזר אל מי שירה אותו (<code>reflect55</code>): נזק <b class="num">18</b>, הלם <b class="num">1.1</b> ש', טיסה ב-<b class="num">20</b> מ'/ש' ועד <b class="num">30</b> מ'. תוקף תגרה נהדף <b class="num">2.2</b> מ' וממוטט <b class="num">.9</b> ש' (בוס מקבל רק 30% מהמרחק ו-40% מההלם). בנוסף נפתח חלון Stupefy של <b class="num">2</b> ש'.</li>
+<li><b>Protego מאוחר:</b> Cael סופג <b class="num">28%</b> מהנזק, והתוקף נהדף <b class="num">1.2</b> מ' / <b class="num">.5</b> ש'.</li></ul></li>
+<li><b>Stupefy (duel_return):</b> לחיצה על Basic Cast בתוך חלון ה-2 שניות: נזק <b class="num">29</b> (ועוד 4 לכל דרגה של Refraction), הדיפה <b class="num">1.5</b> מ' והלם <b class="num">2.4</b> ש'. זמן השחרור .22 והנעילה .52 (<code>duelist46.py:131-132, 594-602</code>). בממשק מופיע הרמז "Counter · LMB" (<code>ui-actionbar.js:521</code>).</li>
+<li><b>תור Protego:</b> כש-Protego מחכה בתור, לחשים אחרים לא נכנסים (<code>zone.py:1666</code>). אפשר להרים את Protego גם באמצע הטלה, כל עוד אין פגיעה ממתינה (<code>zone.py:1725-1728</code>, לפי סריקה).</li>
+<li><b>גלגול:</b> לכסמים הגלגול חינם (<code>zone.py:1380</code>, NO_STAMINA). משך <b class="num">.58</b> ש', פריימים של חסינות <b class="num">.03-.42</b>, מהירות <b class="num">7.4</b> (<code>zone.py:95</code>). גלגול מבטל לחש שעוד לא השתחרר, אבל לא קליע שכבר באוויר (<code>zone.py:1391-1393</code>).</li>
+<li><b>Blink ו-Nova:</b> נשארים לו מה-Mage (בגלגל Escape). Blink מזנק <b class="num">7.5</b> מ' בצעדים של .25 מ' ונעצר במכשול, עם <b class="num">.25</b> ש' חסינות (<code>zone.py:2120-2130</code>). שאר המספרים בסעיף של ה-Mage.</li>
+</ul>
+</details>
+<details><summary>משאבים</summary>
+<ul>
+<li>רק HP ומאנה. לכסמים אין פס סטמינה בממשק, והשרת לא מוציא אותה (<code>ui-actionbar.js:10-12</code>).</li>
+<li>Basic Cast ו-Ancient Magic עולים 0 מאנה. כל השאר עולים 8-21 מאנה (טבלה). Stormlash גובה עוד <b class="num">4</b> לכל פולס (<code>duelist46.py:381</code>).</li>
+<li><b>מד Ancient Magic (ancient51):</b> מתמלא ב-<b class="num">+1</b> על כל לחש שפוגע (ועוד ancient_fill מכישרונות). לא משנה כמה אויבים נפגעו או כמה פולסים היו. המד מלא ב-<b class="num">10</b> (<code>duelist46.py:39, 346-353</code>).</li>
+<li>Fourth Note: שלב 4 של השרשרת שפוגע מחזיר <b class="num">6</b> מאנה (<code>duelist46.py:510-511</code>). Second Heart: Protego מושלם מחזיר <b class="num">5%</b> מה-HP המקסימלי (<code>duelist46.py:193-194</code>).</li>
+</ul>
+</details>
+<details><summary>מיומנויות</summary>
+<ul>
+<li><b>Borrowed Will</b> (<code>will53.py</code>): אויב רגיל (לא בוס, לא elite, לא מוגן ולא באמצע telegraph) מתעורר ל-<b class="num">.85</b> ש', פונה אל Cael, ואז תוקף את חבריו במשך <b class="num">7</b> ש'. מחפש קורבן עד <b class="num">12</b> מ', ומשתחרר אם התרחק <b class="num">23</b> מ'. כשההשפעה נגמרת הוא כורע ריק <b class="num">1.6</b> ש' (<code>will53.py:4-29</code>).</li>
+<li><b>עץ הכישרונות</b> (<code>duelist46.py:85-110</code>):
+<ul>
+<li><b>Cadence:</b> +7% לנזק של Basic Cast לכל דרגה, +1% crit, CD של Blink קצר ב-.7 ש', +3% לנזק הלחשים, ו-Fourth Note.</li>
+<li><b>Gravity:</b> CD של Levioso, Accio ו-Descendo קצר ב-.3 ש', +9% לנזק Descendo, +15% לנזק Levioso ו-Accio, +12 מאנה מקסימלית, ו-Fault Line (+.45 ש' להלם הנחיתה).</li>
+<li><b>Glass:</b> CD של Protego קצר ב-.15 ש', +14 HP, 2% שריון, +8% לחידוש המאנה, Refraction, ו-Second Heart.</li>
+</ul></li>
+<li><b>לחשי עולם:</b> Confringo על פנסים ופלטות אש (prop53/lamp53, <code>duelist46.py:271-281</code>). Wardlock פותח דלתות נעולות (אומת בלקוח, <code>track1c_cael.md</code>).</li>
+</ul>
+</details>
+<details><summary>פינישרים והוצאות להורג</summary>
+<ul>
+<li><b>Ancient Magic:</b> כשהמד מלא, האויב מורם ל-<b class="num">1.25</b> ש' ו-<b class="num">1.05</b> ש' אחר כך מוטח לקרקע. נזק <b class="num">72</b>. אויב רגיל נשאר בהלם <b class="num">2</b> ש', ואויב כבד מקבל <b class="num">50.4</b> ל-posture. גל ההדף ברדיוס <b class="num">4.5</b> מ' פוגע בכל השאר ב-<b class="num">40%</b> (<b class="num">28.8</b>), הודף <b class="num">2.4</b> מ' ומהלם <b class="num">.9</b> ש'. הגל לא עובר דרך קירות (<code>duelist46.py:286-292, 360-377</code>).</li>
+<li>בממשק, כשאין חלון Counter, הרמז מציג "Finisher · LMB" (<code>ui-actionbar.js:521</code>). אין לו הוצאה להורג נפרדת לפי HP כמו לאביר.</li>
+</ul>
+</details>
+<details><summary>תפקיד על ענק</summary>
+<ul>
+<li><b>Cael לא מטפס:</b> רק knight יכול להיתפס על ענק (<code>grip53.py:158</code>).</li>
+<li>על "heavy" (בוס, elite, אויב באמצע telegraph, ענק): לחשי השליטה הופכים לנזק ל-posture בגובה <b class="num">70%</b> מהבסיס, ולא מרימים, מושכים או מקפיאים (<code>duelist46.py:468, 529-531</code>). Rimebind מתייחס ל-giant53, branch50 ו-wingLift53 כאל heavy (<code>duelist46.py:476-477</code>). Ancient Magic על ענק נותן <b class="num">50.4</b> posture.</li>
+<li>שבירת ה-posture מהקרקע מכריעה את הענק על ברכיו ופותחת חלון למטפסים. שוברי הסטנס מקבלים <b class="num">+60</b> נקודות השתתפות (<code>worldgiant55.py:163-175</code>, <code>track10_worldgiant.md</code>).</li>
+<li>כשמישהו רוכב על ה-troll, כל מכה מהקרקע של <b class="num">4</b> נזק ומעלה מסובבת אותו צעד לכיוון התוקף, לכל היותר פעם ב-<b class="num">1.45</b> ש' (<code>giant_party54.py:7-29</code>). בסרטון נראה ש"לחשי Cael מסובבים אותו".</li>
+</ul>
+</details>
+<details><summary>פערים/לא ודאי</summary>
+<ul>
+<li>תיאורי הכישרונות משתמשים בשמות ישנים (Silver Thread, Updraft, Glass Ward, Ice Lance), ו-d_cold/d_rime משפרים Icelance ו-Nova של ה-Mage. ההתאמה לשמות הלחשים מכוונת.</li>
+<li>עוצמת Blink, Heal, Nova ו-Icelance אצל Cael זהה כנראה לזו של ה-Mage. <b>לא ודאי.</b></li>
+<li>אין סאונד (בהמתנה, לפי track1b/1c). Accio נוחת תמיד מימין ל-Cael, כי לשרת אין מצלמה.</li>
+<li>לא מצאתי מקש ייעודי ל-Protego. הוא יושב על משבצת בגלגל.</li>
+</ul>
+</details>
+<p class="src">מקורות: duelist46.py:5-110, 112-377, 380-643 · will53.py:4-30 · zone.py:95, 1334, 1378-1424, 1666, 2550-2560, 6315-6325 · public/game.js:1437, 1601, 1705, 1746-1768, 1796 · public/ui-actionbar.js:10-14, 521 · grip53.py:158 · giant_party54.py:4-29 · worldgiant55.py:160-175 · _flint/R55/track1_cael.md, track1b_cael.md, track1c_cael.md, track10_worldgiant.md</p>
+<div class="jumps"><a href="#classes">כל המחלקות</a><a href="#action">מבחן הפלדין</a></div></section>
+<section class="cls" id="cls-mage"><h2>Mage · Old Aldwin, מכשף המטה</h2>
+<p class="lead">ה-Mage הקלאסי, "Old Aldwin", נלחם עם מטה ומשגר קליעים: אש, כפור, ברק וספר הלחשים Grimoire. יש לו רק HP ומאנה, והמאנה מתחדשת אצלו פי <b class="num">1.6</b> מאשר אצל ה-Warlock. אין לו סטנסים ואין הוצאה להורג. העומק בא מקומבינציות טכניקה (פתיחה ואז המשך על אותו אויב) ומ-Arcane Power.</p><div class="proposal"><b>הצעה לניסוי בקרב</b><p>הקפא את שביל ההתקרבות ובחר אם לנפץ את הקרח מיד או לשמור אותו כדי לפצל את הקבוצה. יריב יכול לעקוף. נבדוק שאזור הנזק תואם לסימן על הקרקע.</p></div>
+<details><summary>נשקים וסטנסים</summary>
+<ul>
+<li>נשק פתיחה: Oak Staff (<code>zone.py:882</code>). בלי נשק בחריץ הוא נלחם בידיים ריקות (<code>zone.py:6443</code>). אין סטנסים ואין סטים של נשקים.</li>
+<li>שישה גלגלים (<code>ui-actionbar.js:17-18</code>): <b>Fire &amp; Frost</b> (fireball, icelance, lightning, nova) · <b>Arcane</b> (blink, heal, barrier, meteor) · <b>Staff</b> (staff, blink, meteor, lightning) · <b>Grimoire</b> (glyphbolt, binding, chapter, runeburst) · <b>Codex</b> (pagestorm, wardpage, scriptmend, tome) · <b>Lexicon</b> (inkwyrm, scriptbeam, powerword, mirrorpage).</li>
+<li>Spell cores (<code>spell-cores.js</code>), <code>mage52.js</code> ו-<code>spells55.js</code> מציירים רק את האפקטים: שובלים, כדורים, אש על הגוף. אין בהם השפעה על המשחק.</li>
+</ul>
+</details>
+<details><summary>שליטה</summary>
+<ul>
+<li><kbd>LMB</kbd>: Staff Strike, התקפת ברירת המחדל (<code>game.js:1602</code>, <code>ui-actionbar.js:8</code>).</li>
+<li><kbd>1</kbd>-<kbd>4</kbd>: משבצות הגלגל הפעיל. <kbd>Q</kbd> / <kbd>Shift</kbd>+<kbd>Q</kbd>: מעבר בין גלגלים (<code>game.js:1763-1768</code>).</li>
+<li>Fireball: מחזיקים את המקש כדי לטעון ומשחררים כדי לירות (charge=1.0; <code>zone.py:435, 1888-1891</code>; שחרור ב-<code>game.js:1775</code>).</li>
+<li>גלגול: <kbd>Alt</kbd>, <kbd>V</kbd> או הקשה כפולה על כיוון. נעילה: <kbd>F</kbd>, ו-<kbd>Tab</kbd> עובר בין מטרות. נשק: <kbd>Z</kbd>.</li>
+</ul>
+</details>
+<details><summary>התקפות ושרשראות</summary>
+<div class="tw"><table><thead><tr><th>לחש</th><th>רמה</th><th>מאנה</th><th>CD</th><th>שחרור / נעילה</th><th>נזק / אפקט</th></tr></thead><tbody>
+<tr><td data-label="לחש">Staff Strike</td><td data-label="רמה">1</td><td data-label="מאנה">0</td><td data-label="CD">0</td><td data-label="שחרור / נעילה">.24 / .5</td><td data-label="נזק / אפקט">קומבו של 2 מכות, <b class="num">9</b> ואז <b class="num">12</b>. טווח 2.4</td></tr>
+<tr><td data-label="לחש">Fireball</td><td data-label="רמה">1</td><td data-label="מאנה">12</td><td data-label="CD">1.2</td><td data-label="שחרור / נעילה">.42 / .55</td><td data-label="נזק / אפקט"><b class="num">26</b>, פיצוץ ברדיוס <b class="num">1.9</b>, מהירות 20. טעינה של עד 1 ש' מגיעה עד <b class="num">×2</b> בנזק</td></tr>
+<tr><td data-label="לחש">Ice Lance</td><td data-label="רמה">1</td><td data-label="מאנה">8</td><td data-label="CD">2.5</td><td data-label="שחרור / נעילה">.28 / .42</td><td data-label="נזק / אפקט"><b class="num">14</b>, והאויב מואט לחצי מהירות למשך <b class="num">3</b> ש'</td></tr>
+<tr><td data-label="לחש">Frost Nova</td><td data-label="רמה">1</td><td data-label="מאנה">18</td><td data-label="CD">12</td><td data-label="שחרור / נעילה">.2 / .5</td><td data-label="נזק / אפקט"><b class="num">10</b> לכל מי שברדיוס <b class="num">5</b> מסביבו, ושורש של <b class="num">2.5</b> ש'</td></tr>
+<tr><td data-label="לחש">Lightning Bolt</td><td data-label="רמה">1</td><td data-label="מאנה">14</td><td data-label="CD">4</td><td data-label="שחרור / נעילה">.3 / .5</td><td data-label="נזק / אפקט"><b class="num">20</b>, קופץ ל-2 אויבים נוספים עד 6 מ' ב-<b class="num">70%</b> כל אחד, הלם .35</td></tr>
+<tr><td data-label="לחש">Arcane Power</td><td data-label="רמה">1</td><td data-label="מאנה">10</td><td data-label="CD">40</td><td data-label="שחרור / נעילה">.2 / .5</td><td data-label="נזק / אפקט">ל-10 ש': <b class="num">+30%</b> נזק, CD <b class="num">×0.6</b>, עלות <b class="num">×1.3</b></td></tr>
+<tr><td data-label="לחש">Blink</td><td data-label="רמה">2</td><td data-label="מאנה">10</td><td data-label="CD">9</td><td data-label="שחרור / נעילה">0 / .2</td><td data-label="נזק / אפקט">זינוק של <b class="num">7.5</b> מ'</td></tr>
+<tr><td data-label="לחש">Mend</td><td data-label="רמה">3</td><td data-label="מאנה">20</td><td data-label="CD">8</td><td data-label="שחרור / נעילה">.75 / .85</td><td data-label="נזק / אפקט">ריפוי <b class="num">36</b>, ועוד 5 לכל רמה. תנועה ×0.4 בזמן ההטלה</td></tr>
+<tr><td data-label="לחש">Force Shield</td><td data-label="רמה">5</td><td data-label="מאנה">16</td><td data-label="CD">20</td><td data-label="שחרור / נעילה">.15 / .4</td><td data-label="נזק / אפקט">סופג <b class="num">32</b> נזק למשך <b class="num">10</b> ש'</td></tr>
+<tr><td data-label="לחש">Meteor</td><td data-label="רמה">6</td><td data-label="מאנה">30</td><td data-label="CD">15</td><td data-label="שחרור / נעילה">1.15 / .8</td><td data-label="נזק / אפקט"><b class="num">46</b> בנקודת הכוונה, רדיוס <b class="num">3.6</b>, הלם .8, טווח 20. ערוץ</td></tr>
+</tbody></table></div>
+<p><b>Grimoire</b> (<code>zone.py:447-457</code>, לפי סריקה):</p>
+<ul>
+<li>Glyph Bolt: 11 מאנה, CD 1.3, נזק <b class="num">24</b>, פיצוץ 1.4.</li>
+<li>Binding Script: 14 מאנה, CD 9, נזק 10, הלם <b class="num">1.4</b>, האטה 3.</li>
+<li>Chapter Volley: 18 מאנה, CD 6, מניפה של 3×<b class="num">12</b>.</li>
+<li>Rune Burst: 22 מאנה, CD 8, נזק <b class="num">32</b>, רדיוס 3.2.</li>
+<li>Page Storm: 20 מאנה, CD 11, נזק 16, רדיוס 5, הדיפה 2.2.</li>
+<li>Ink Wyrm: 18 מאנה, CD 5, נזק <b class="num">36</b>, פיצוץ 2.4.</li>
+<li>Lance of Verses: 16 מאנה, CD 8, קרן של 6×8 כל .35 ש', נעילה 2.6.</li>
+<li>Word of Power: 26 מאנה, CD 12, נזק <b class="num">30</b>, רדיוס 4.2, הלם <b class="num">1.8</b>.</li>
+</ul>
+<p><b>לחשים שנפתחים מכישרונות</b> (<code>content/talents.py:248-253</code>):</p>
+<ul>
+<li>Pyroblast: 28 מאנה, CD 10, נזק <b class="num">58</b>.</li>
+<li>Flamestrike: 30 מאנה, CD 14, 2 גלים של 28.</li>
+<li>Frostbolt: 14 מאנה, CD 4, נזק <b class="num">30</b> והאטה 4.</li>
+<li>Blizzard: 32 מאנה, CD 16, 4 גלים של 10.</li>
+<li>Arcane Barrage: 14 מאנה, CD 3, 3 קליעים של 13.</li>
+<li>Arcane Surge: 26 מאנה, CD 14, נזק 28 ברדיוס 5.5 והלם 1.</li>
+</ul>
+<p>Meteor, Blizzard ו-Flamestrike הם ערוצים, ובזמנם התנועה ×0.78 (<code>zone.py:2064-2067</code>).</p>
+<h3>שרשראות</h3>
+<ul>
+<li><b>טכניקות</b> (<code>content/talents.py:336-367</code>, <code>zone.py:2152-2172</code>): מכה של הפותח מסמנת את האויב ל-<b class="num">4</b> ש'. מכת ההמשך על אותו אויב עושה <b class="num">×1.25</b>. בגרסת ה-recovery היא מחזירה מאנה במקום, לכל היותר פעם ב-4 ש'.</li>
+<li>הזוגות: Fireball ואז Pyroblast (Short Fuse, או 14 מאנה) · Frostbolt ואז Ice Lance (Fracture, או 12) · Arcane Barrage ואז Lightning (Arc Conduit, או 15) · Binding Script ואז Glyph Bolt (Bound Verse, או 13).</li>
+<li><b>Nova ואז Ice Lance:</b> בונוס root_lance על אויב משורש (כישרון Shatter, <b class="num">+10%</b> לכל דרגה; <code>zone.py:2194</code>).</li>
+<li><b>Blink ואז Lightning:</b> בונוס blink_bolt למשך 3 ש' אחרי ה-Blink (<code>zone.py:2192</code>).</li>
+</ul>
+</details>
+<details><summary>הגנה</summary>
+<ul>
+<li><b>גלגול:</b> חינם לכסמים. <b class="num">.58</b> ש', חסינות <b class="num">.03-.42</b> (<code>zone.py:95, 1380</code>).</li>
+<li><b>Blink:</b> נעצר במכשול ונותן <b class="num">.25</b> ש' חסינות (<code>zone.py:2120-2130</code>).</li>
+<li><b>Force Shield:</b> סופג 32 נזק. אם מכת תגרה, heavy או lunge נספגת כולה, והתוקף אינו בוס, התוקף נהדף <b class="num">1.15</b> מ' (<b class="num">.8</b> ב-heavy) ומהולם <b class="num">.8</b> ש' (<code>zone.py:2631-2645</code>, test_mage52.py).</li>
+<li><b>Mirror Page ו-Warding Page:</b> מגנים של <b class="num">30</b> ל-8 ש' ושל <b class="num">40</b> ל-10 ש'.</li>
+<li><b>שליטה בהמון:</b> Frost Nova (שורש), Binding Script ו-Word of Power (הלם). על בוס רק <b class="num">40%</b> ממשך השליטה (<code>zone.py:3087</code>).</li>
+<li>אין לו parry ואין לו בלוק.</li>
+</ul>
+</details>
+<details><summary>משאבים</summary>
+<ul>
+<li>Old Aldwin מתחיל עם HP <b class="num">88</b> ומאנה <b class="num">130</b>, ועוד 6 מאנה לכל רמה (<code>zone.py:386, 1150</code>). מתחיל עם 2 שיקויי מאנה (<code>zone.py:875</code>).</li>
+<li>חידוש המאנה (<code>zone.py:5266</code>): בקרב <b class="num">2.4</b>/ש', מחוצה לו <b class="num">5.0</b>/ש', כפול 1.6 ל-Mage. בפועל <b class="num">3.84</b>/ש' בקרב ו-<b class="num">8.0</b>/ש' מחוץ לקרב, לפני כישרונות.</li>
+<li>סטמינה נשמרת מלאה כל הזמן (<code>zone.py:5265</code>), ו-Staff Strike עולה 0 (<code>zone.py:592-598</code>).</li>
+<li>נוסחת הנזק: מכפיל של 1 + כישרונות + .04 לכל רמה + .05 לכל דרגת מיומנות. סיכוי crit <b class="num">5%</b> ועוד כישרונות, ו-crit עושה <b class="num">×1.6</b> (<code>zone.py:2133-2145</code>).</li>
+</ul>
+</details>
+<details><summary>מיומנויות</summary>
+<ul>
+<li>כישרונות (<code>content/talents.py:107-129</code>):
+<ul>
+<li>Ignite: +10% ל-Fireball.</li>
+<li>Kindling: לחשי אש זולים ב-15%.</li>
+<li>Cataclysm: Meteor מקבל +.6 רדיוס ו-+20%.</li>
+<li>Combustion: Pyroblast מקבל CD קצר ב-2 ש' ו-+10%.</li>
+<li>Bitter Cold: האטות ארוכות ב-.7 ש' ושורשים ב-.4 ש'.</li>
+<li>Frostbite: +8% ל-Ice Lance ו-Frostbolt.</li>
+<li>Permafrost: Nova מקבל +1 מ' רדיוס ו-CD קצר ב-2 ש'.</li>
+<li>Clarity: +30% לחידוש המאנה.</li>
+<li>Blinkstep: CD של Blink קצר ב-2.5 ש', ו-+5% crit.</li>
+</ul></li>
+<li>Mend הוא ריפוי עצמי. Arcane Power הוא באף זמני של נזק במחיר של מאנה.</li>
+</ul>
+</details>
+<details><summary>פינישרים והוצאות להורג</summary>
+<p>אין ל-Aldwin פינישר או הוצאה להורג. הקרוב ביותר הוא מכת ההמשך של טכניקה (×1.25) ו-Pyroblast של <b class="num">58</b>. הפינישר Ancient Magic שייך רק ל-Cael.</p>
+</details>
+<details><summary>תפקיד על ענק</summary>
+<ul>
+<li>לא מטפס, כי רק knight יכול להיתפס (<code>grip53.py:158</code>). כשמישהו כבר נתפס על הענק, כל קלט חוץ מצ'אט, party ו-ping לא נקלט (<code>zone.py:1209</code>).</li>
+<li>מהקרקע: הנזק שלו נספר בהשתתפות (<code>zone.py:2272-2275</code>), ומכות מעל 4 מסובבות את ה-troll כשמישהו רוכב עליו (<code>giant_party54.py</code>). ב-wing lift של דרקון נחסמות רק מכות תגרה, כך שקליעים פוגעים (<code>zone.py:2148-2150</code>).</li>
+<li>שליטה על בוס חלשה, רק <b class="num">40%</b> מהמשך. בקוד של worldgiant55 אין תפקיד מיוחד ל-Mage.</li>
+</ul>
+</details>
+<details><summary>פערים/לא ודאי</summary>
+<ul>
+<li>התיאור של Fireball אומר שהטעינה גם מרחיבה את הפיצוץ. לא מצאתי את זה בשרת, רק את מכפיל הנזק. <b>לא ודאי.</b></li>
+<li>האש שנשארת על הגוף אחרי Fireball או Pyroblast (1.7 ו-2.6 ש', <code>mage52.js:400-403</code>) היא ויזואלית בלבד, בלי נזק מתמשך בשרת.</li>
+<li>מספרי המשבצות של לחשי הכישרונות (12-17) חופפים למשבצות של Grimoire. איך הם ממופים למקשים <b>לא ודאי</b>. נתוני Grimoire וכישרונות נלקחו מסריקה ולא אומתו שורה-שורה.</li>
+</ul>
+</details>
+<p class="src">מקורות: zone.py:95, 386, 433-457, 592-598, 875, 882, 1150, 1186-1196, 1888-1891, 2064-2067, 2120-2130, 2133-2194, 2631-2645, 3087, 5265-5266 · content/talents.py:107-129, 248-253, 336-367 · public/ui-actionbar.js:8, 17-18 · public/game.js:1602, 1752-1775 · public/mage52.js:400-403 · grip53.py:158 · test_mage52.py</p>
+<div class="jumps"><a href="#classes">כל המחלקות</a><a href="#action">מבחן הפלדין</a></div></section>
+<section class="cls" id="cls-warlock"><h2>Warlock · Morvane the Heretic</h2>
+<p class="lead">ה-Warlock הוא כשף של קללות מתמשכות, אש ושדים. הוא מטיל Corruption, Agony ו-Destruction, יונק חיים בערוץ, ונשען על שד מלווה: Voidwalker שמושך אליו את האויבים, Imp שמחזק את ה-HP של הקבוצה, או Stone Elemental. המשאב היחיד שלו הוא מאנה, אין לו מגן אישי, ואין לו הוצאה להורג.</p><div class="proposal"><b>הצעה לניסוי בקרב</b><p>שלח את ה־Voidwalker לחסום מעבר והתחל שאיבת חיים. אם היריב מנתק קו ראייה, התיעול נפסק. פגיעה שמרתיעה את המטיל עוצרת גם את הריפוי באותה פעימת שרת.</p></div>
+<details><summary>נשקים וסטנסים</summary>
+<ul>
+<li>נשק פתיחה: "Heretic's Gnarled Staff", כלומר oak_staff (<code>zone.py:882-884</code>). אין סטנסים.</li>
+<li>שלושה גלגלים (<code>ui-actionbar.js:19</code>): <b>Shadow &amp; Fire</b> (shadowbolt, agony, drain, incinerate) · <b>Affliction</b> (corruption, destruction, fear, rainfire) · <b>Demons</b> (petattack, companion, fear, staff). Summon Stone Elemental לא נמצא באף גלגל, וצריך לגרור אותו מספר הלחשים.</li>
+<li>האנימציות (<code>classes.js:1162-1163</code>): לכל סוג הטלה קליפ משלו. Shadow Bolt, Incinerate, הקללות, Fear ו-Rain of Fire. Drain מוטל ביד החופשית.</li>
+</ul>
+</details>
+<details><summary>שליטה</summary>
+<ul>
+<li><kbd>LMB</kbd>: Staff Strike (<code>game.js:1602</code>).</li>
+<li><kbd>1</kbd>-<kbd>4</kbd> למשבצות, <kbd>Q</kbd> למעבר בין גלגלים.</li>
+<li><kbd>Alt</kbd> או <kbd>V</kbd> לגלגול, וגלגול גם מבטל את Drain. <kbd>F</kbd> ו-<kbd>Tab</kbd> לנעילה.</li>
+<li>פקודות ומצבים של השד נשלחים בהודעות <code>pet_order</code> ו-<code>pet_mode</code> (aggressive, defensive, passive). ברירת המחדל היא defensive (<code>zone.py:1342-1350</code>).</li>
+</ul>
+</details>
+<details><summary>התקפות ושרשראות</summary>
+<div class="tw"><table><thead><tr><th>לחש</th><th>רמה</th><th>מאנה</th><th>CD</th><th>שחרור / נעילה</th><th>נזק / אפקט</th></tr></thead><tbody>
+<tr><td data-label="לחש">Staff Strike</td><td data-label="רמה">1</td><td data-label="מאנה">0</td><td data-label="CD">0</td><td data-label="שחרור / נעילה">.24 / .5</td><td data-label="נזק / אפקט">2 מכות, <b class="num">9</b> ואז <b class="num">12</b></td></tr>
+<tr><td data-label="לחש">Shadow Bolt</td><td data-label="רמה">1</td><td data-label="מאנה">11</td><td data-label="CD">1.1</td><td data-label="שחרור / נעילה">.42 / .55</td><td data-label="נזק / אפקט"><b class="num">25</b>, מהירות 21</td></tr>
+<tr><td data-label="לחש">Incinerate</td><td data-label="רמה">1</td><td data-label="מאנה">13</td><td data-label="CD">3</td><td data-label="שחרור / נעילה">.42 / .55</td><td data-label="נזק / אפקט"><b class="num">22</b>, פיצוץ ברדיוס 1.7</td></tr>
+<tr><td data-label="לחש">Corruption</td><td data-label="רמה">1</td><td data-label="מאנה">9</td><td data-label="CD">2</td><td data-label="שחרור / נעילה">.2 / .36</td><td data-label="נזק / אפקט"><b class="num">3</b> בפגיעה, ואז <b class="num">5</b>/ש' למשך <b class="num">14</b> ש'</td></tr>
+<tr><td data-label="לחש">Curse of Agony</td><td data-label="רמה">1</td><td data-label="מאנה">10</td><td data-label="CD">4</td><td data-label="שחרור / נעילה">.28 / .42</td><td data-label="נזק / אפקט"><b class="num">4</b>, ואז <b class="num">4</b>/ש' למשך <b class="num">12</b> ש'</td></tr>
+<tr><td data-label="לחש">Drain Life</td><td data-label="רמה">1</td><td data-label="מאנה">14</td><td data-label="CD">6</td><td data-label="שחרור / נעילה">.4 / 3.15</td><td data-label="נזק / אפקט">ערוץ: 6 טיקים כל .5 ש', <b class="num">5</b> נזק לטיק ואותו ריפוי. טווח 20, תנועה ×.45</td></tr>
+<tr><td data-label="לחש">Rain of Fire</td><td data-label="רמה">2</td><td data-label="מאנה">28</td><td data-label="CD">14</td><td data-label="שחרור / נעילה">.6 / .8</td><td data-label="נזק / אפקט">4 גלים של <b class="num">11</b>, רדיוס 4, בנקודת הכוונה עד 20 מ'</td></tr>
+<tr><td data-label="לחש">Curse of Destruction</td><td data-label="רמה">3</td><td data-label="מאנה">16</td><td data-label="CD">12</td><td data-label="שחרור / נעילה">.3 / .45</td><td data-label="נזק / אפקט"><b class="num">6</b>, ואז <b class="num">9</b>/ש' למשך <b class="num">6</b> ש', והאטה 6</td></tr>
+<tr><td data-label="לחש">Howl of Terror</td><td data-label="רמה">4</td><td data-label="מאנה">20</td><td data-label="CD">22</td><td data-label="שחרור / נעילה">.25 / .5</td><td data-label="נזק / אפקט"><b class="num">4</b> לכל מי שב-6 מ' מסביבו, והלם (פחד) <b class="num">2.6</b> ש'</td></tr>
+<tr><td data-label="לחש">Command Demon</td><td data-label="רמה">1</td><td data-label="מאנה">0</td><td data-label="CD">1</td><td data-label="שחרור / נעילה">0</td><td data-label="נזק / אפקט">שולח את השד על המטרה</td></tr>
+<tr><td data-label="לחש">Summon Demon</td><td data-label="רמה">1</td><td data-label="מאנה">10</td><td data-label="CD">8</td><td data-label="שחרור / נעילה">.55 / .8</td><td data-label="נזק / אפקט">מחליף שד לפי הסדר Voidwalker, Imp, Stone Elemental</td></tr>
+<tr><td data-label="לחש">Summon Stone Elemental</td><td data-label="רמה">1</td><td data-label="מאנה">14</td><td data-label="CD">8</td><td data-label="שחרור / נעילה">.6 / .9</td><td data-label="נזק / אפקט">מזמן ישירות את ה-Elemental</td></tr>
+</tbody></table></div>
+<p>מקור: <code>zone.py:462-477</code>. ה-bolts והקללות מוטלים בתנועה מלאה (move=1).</p>
+<ul>
+<li><b>מנגנון ה-DoT</b> (<code>zone.py:3099-3101, 4868-4878</code>): לכל קללה יש משבצת אחת לכל אויב, כך שהטלה חוזרת מרעננת את הקללה ולא נערמת. הטיק הראשון מגיע שנייה אחרי הפגיעה. הנזק מושפע מבונוסי כישרונות, אבל לא מרמה ולא מ-crit.</li>
+<li><b>Drain Life</b> (<code>zone.py:1794-1800, 2896-2904</code>): פוגע במטרה הנעולה, ואם אין, באויב הקרוב עד 20 מ' בקשת ±.7 רד'. הערוץ נקטע כשנחסם קו הראייה, כשהאויב מתרחק מעבר ל-22 מ', כשהוא מתחמק, או בגלגול (test_channels53.py). הריפוי לטיק הוא 5×(1+.05×(רמה-1)).</li>
+<li><b>טכניקות</b> (<code>content/talents.py:337-340, 366-367</code>): המכה הפותחת מסמנת ל-4 ש', ומכת ההמשך עושה <b class="num">×1.25</b>, או מחזירה מאנה בגרסת ה-recovery.
+<ul>
+<li>Agony ואז Drain: Hollow Vessel, או <b class="num">+11</b> מאנה.</li>
+<li>מכת שד ואז Shadow Bolt: The Familiar's Claim, או <b class="num">+10</b>.</li>
+<li>Incinerate ואז Rain of Fire: Kindled Pyre, או <b class="num">+14</b>.</li>
+</ul></li>
+</ul>
+</details>
+<details><summary>הגנה</summary>
+<ul>
+<li>אין לו מגן או מחסום משלו. ההגנה שלו בנויה מכמה כלים:
+<ul>
+<li>גלגול חינם: .58 ש', חסינות .03-.42.</li>
+<li>Howl of Terror: הלם של 2.6 ש' לכל מי שקרוב. על בוס רק 40% מזה (<code>zone.py:3088-3091</code>).</li>
+<li>ההאטה של Destruction.</li>
+<li>הריפוי של Drain.</li>
+<li>Voidwalker: מושך אליו את האויב ל-<b class="num">4</b> ש', ו-Suffering מושך כל אויב בטווח 7 מ' שתוקף את הקבוצה ל-<b class="num">3</b> ש'. הטאונט נטען מחדש תוך 8 ש' (<code>zone.py:6194-6204</code>).</li>
+<li>Blood Pact של ה-Imp.</li>
+<li>כישרונות של הפחתת נזק: Soul Link 2%, Master Demonologist 3%, Demon Skin 3%.</li>
+</ul></li>
+</ul>
+</details>
+<details><summary>משאבים</summary>
+<ul>
+<li>HP <b class="num">94</b>, מאנה <b class="num">125</b> (<code>zone.py:388</code>). אין לו soul shards. כל נקודת Intellect נותנת +.015 נזק, +3 מאנה ו-+.015 חידוש מאנה (<code>zone.py:1126-1131</code>).</li>
+<li>חידוש המאנה: <b class="num">2.4</b>/ש' בקרב ו-<b class="num">5.0</b>/ש' מחוצה לו, בלי המכפיל 1.6 שיש ל-Mage (<code>zone.py:5266</code>). Drain וגרסאות ה-recovery של הטכניקות מחזירים לו HP או מאנה.</li>
+</ul>
+</details>
+<details><summary>מיומנויות</summary>
+<ul>
+<li><b>שדים</b> (<code>zone.py:574-602, 6142-6229</code>):
+<ul>
+<li>Voidwalker: HP ×1.9, נזק 7.5, מגיע 2.1 מ'. טאנק.</li>
+<li>Imp: HP ×.65, נזק 9, טווח 13. שומר על מרחק של 8-12 מ' מהאויב וזורק petbolt. כל עוד הוא חי, Blood Pact נותן למכשף ולחברי הקבוצה עד 40 מ' <b class="num">+max(4, 3×רמה)</b> ל-HP המקסימלי.</li>
+<li>Stone Elemental: HP ×2.4, נזק 10. כל מכה שלישית היא slam: <b class="num">×1.4</b> למטרה ו-<b class="num">×0.6</b> לכל מי שבתוך 3.2 מ', והאטה של 2 ש'.</li>
+</ul></li>
+<li><b>עצי כישרונות</b> (<code>content/talents.py:21-61, 415-418</code>): Affliction, Demonology, Destruction. בקצה העצים יש Keystones:
+<ul>
+<li>Blood Price: Drain זול ב-22%, והשד מקבל +12% HP.</li>
+<li>Fel Choir: השד מקבל +14% נזק, ו-Shadow Bolt זול ב-15%.</li>
+<li>Ashen Rain: Rain of Fire מקבל +1.5 מ' רדיוס.</li>
+</ul></li>
+</ul>
+</details>
+<details><summary>פינישרים והוצאות להורג</summary>
+<p>לא קיים. אין בונוס נזק נגד אויב עם HP נמוך באף לחש של Warlock. ההוצאה להורג בקוד שייכת לאביר (<code>zone.py:2178</code>).</p>
+</details>
+<details><summary>תפקיד על ענק</summary>
+<ul>
+<li>לא מטפס: grip53 דוחה כל מי שאינו knight, וזה נבדק ל-Warlock ב-test_grip53.py:252-257.</li>
+<li>מהקרקע: ה-DoT והקליעים נספרים בהשתתפות (<code>worldgiant55.py:127-130</code>). ב-wing lift נחסמות רק מכות תגרה. Fear על בוס חלש (40%).</li>
+<li>אין ב-worldgiant55 תפקיד מיוחד ל-Warlock.</li>
+</ul>
+</details>
+<details><summary>פערים/לא ודאי</summary>
+<ul>
+<li>לא ודאי אם הטיק האחרון של DoT יורה בדיוק ברגע שהקללה פגה. לפי הלולאה: בערך 14, 12 ו-6 טיקים.</li>
+<li>הקבצים grimoire.js ו-grimoire45.js שייכים ל-Mage (Script Wizard) ולא ל-Warlock. בקבצים affliction46.js ו-dots45.js יש רק ויזואליה.</li>
+<li>Warlock רוכב על דרקון: לא נמצא בקוד.</li>
+</ul>
+</details>
+<p class="src">מקורות: zone.py:388, 462-477, 559, 574-602, 882-884, 1126-1131, 1342-1350, 1794-1800, 2133-2172, 2360-2380, 2896-2904, 3088-3101, 4868-4878, 5266, 6142-6229 · content/talents.py:21-61, 337-367, 415-418 · public/ui-actionbar.js:8, 19 · public/dots45.js · public/affliction46.js · public/classes.js:1162-1163 · grip53.py:158 · test_grip53.py:252-257 · test_channels53.py:21-38</p>
+<div class="jumps"><a href="#classes">כל המחלקות</a><a href="#action">מבחן הפלדין</a></div></section>
+<section class="cls" id="cls-hunter"><h2>Lia + זאב · צייד</h2>
+<p class="lead">הצייד (Hunter, בשרת <code>cls='hunter'</code>; Lia היא אחד משני מראות הצייד, <code>appearance='lia'</code>) נלחם בעיקר מרחוק עם קשת. החצים עפים בקשת בליסטית (כבידה <b class="num">14</b>). לצידו בן לוויה, זאב או דוב, שמקבל פקודות. המשאב העיקרי הוא סטמינה, ורק לחשי החיה וה-Volley משלמים במאנה. אין לו הגנה בבלוק, רק גלגול.</p><div class="proposal"><b>הצעה לניסוי בקרב</b><p>סמן מטרה לזאב, כוון למקום שאליו תתחמק ושחרר חץ. אפשר לבטל את המתיחה כדי לזוז. נבדוק שחץ שכבר יצא ממשיך במסלולו גם אם מחליפים מטרה.</p></div>
+<details><summary>נשקים וסטנסים</summary>
+<ul>
+<li><b>קשת</b> (בהתחלה "Trapper's Bow", <code>shortbow</code>) היא נשק ברירת המחדל. בחצים יש <b>4</b> סוגים של projectile: <code>arrow</code>, <code>firearrow</code>, <code>frostarrow</code>, <code>venomarrow</code> (<code>ARROW52</code>, zone.py).</li>
+<li><b>גרזן גמדי</b> (Dwarven Axe) לקרב צמוד: אותה דמות בלי החלפת סטנס. הוא פשוט מיומנות על הגלגל.</li>
+<li>אין לצייד סטנסים. מקש <kbd>Z</kbd> שולף ומנרתיק את הנשק (<code>type:'weapon'</code>, זמן עסוק <b class="num">0.65</b> ש'). מחוץ לכפר/עיר הנשק בחוץ כברירת מחדל.</li>
+<li>קפיצה גבוהה מהרגיל: מהירות קפיצה <b class="num">6.0</b>, אצל Lia <b class="num">6.5</b>, ושאר המחלקות <b class="num">4.6</b> (<code>jump_v</code>).</li>
+<li>בן לוויה: <code>PET_CLASSES['hunter']=('wolf','bear')</code>. הדוב: פי <b class="num">1.5</b> חיים, נזק <b class="num">10.5</b>, הפוגה <b class="num">1.55</b> ש', טווח <b class="num">1.9</b> מ' (<code>PET_BEAR</code>). הדוב נחשב tank pet (<code>TANK_PETS</code>).</li>
+</ul></details>
+<details><summary>שליטה</summary>
+<div class="tw"><table><thead><tr><th>קלט</th><th>פעולה</th></tr></thead><tbody>
+<tr><td data-label="קלט"><kbd>LMB</kbd> החזקה</td><td data-label="פעולה">מתיחת הקשת (<code>startDraw</code>). שחרור יורה Aimed Shot (<code>releaseDraw</code>). לחיצה על דמות בוחרת מטרה במקום לירות.</td></tr>
+<tr><td data-label="קלט"><kbd>Ctrl</kbd>+<kbd>LMB</kbd></td><td data-label="פעולה">ירייה לנקודה על הקרקע עד <b class="num">30</b> מ'</td></tr>
+<tr><td data-label="קלט"><kbd>1</kbd>–<kbd>4</kbd></td><td data-label="פעולה">4 משבצות של הגלגל הנוכחי (שחרור המקש משחרר גם מתיחה)</td></tr>
+<tr><td data-label="קלט"><kbd>Q</kbd> / <kbd>Shift</kbd>+<kbd>Q</kbd></td><td data-label="פעולה">מעבר בין 4 הגלגלים: Bow, Wild, Fieldcraft, Skirmish</td></tr>
+<tr><td data-label="קלט"><kbd>Alt</kbd>/<kbd>V</kbd>, הקשה כפולה על WASD</td><td data-label="פעולה">גלגול לכיוון התנועה ביחס למצלמה (f/b/l/r)</td></tr>
+<tr><td data-label="קלט"><kbd>F</kbd> / <kbd>Tab</kbd></td><td data-label="פעולה">נעילת מטרה / מעבר בין מטרות. פקודות החיה הולכות למטרה הנעולה.</td></tr>
+<tr><td data-label="קלט">תפריט Pet Orders</td><td data-label="פעולה">attack, follow, stay, feed, Pack Strike, Kill Command, Blood Hunt (ui-actionbar.js)</td></tr>
+<tr><td data-label="קלט"><kbd>Shift</kbd> בזמן Vaulting Shot</td><td data-label="פעולה">קפיצה במקום. <kbd>A</kbd>/<kbd>D</kbd> מסובבים סביב המטרה.</td></tr>
+</tbody></table></div>
+<p>גלגלי ברירת המחדל (WHEEL_DEF): I <code>multishot, petattack, trap, axe</code> · II <code>mend, volley, frostarrow, companion</code> · III <code>pinning, forkshot, firearrow, serpent</code> · IV <code>airstrike, killcmd, snare, axe</code>. אפשר לגרור מיומנויות מחלון <kbd>N</kbd>.</p></details>
+<details><summary>התקפות ושרשראות</summary>
+<div class="tw"><table><thead><tr><th>מיומנות</th><th>נזק</th><th>עלות</th><th>CD</th><th>busy/delay</th><th>הערות</th></tr></thead><tbody>
+<tr><td data-label="מיומנות">Aimed Shot <code>shot</code></td><td data-label="נזק"><b class="num">8</b> + עד <b class="num">20</b> ממתיחה + עד <b class="num">34</b> מייצוב</td><td data-label="עלות">6 sta</td><td data-label="CD">0</td><td data-label="busy/delay">.3/0</td><td data-label="הערות">מתיחה מלאה לוקחת בערך שנייה (<code>bow_draw_duration</code>). אחריה החזקה עד <b class="num">2.5</b> ש' (<code>AIM52</code>) מוסיפה focus 0..1: עוד עד 34 נזק ועוד 12 מהירות. מ-focus ≥ <b class="num">0.2</b> יוצא גל לחץ (<code>aimed52</code>). מהירות בסיס 24.</td></tr>
+<tr><td data-label="מיומנות">Multi-Shot</td><td data-label="נזק">5×<b class="num">10</b></td><td data-label="עלות">18 sta</td><td data-label="CD">7</td><td data-label="busy/delay">.5/.25</td><td data-label="הערות">מניפה 0.9 rad</td></tr>
+<tr><td data-label="מיומנות">Forked Flight</td><td data-label="נזק">3×<b class="num">9</b></td><td data-label="עלות">14</td><td data-label="CD">5</td><td data-label="busy/delay">.46/.22</td><td data-label="הערות">מניפה צרה, unlock 3</td></tr>
+<tr><td data-label="מיומנות">Pinning Shot</td><td data-label="נזק"><b class="num">11</b></td><td data-label="עלות">14</td><td data-label="CD">9</td><td data-label="busy/delay">.46/.22</td><td data-label="הערות">root <b class="num">2.4</b> ש', unlock 2</td></tr>
+<tr><td data-label="מיומנות">Fire Arrow</td><td data-label="נזק"><b class="num">12</b> + 4/ש' ×5</td><td data-label="עלות">16</td><td data-label="CD">6</td><td data-label="busy/delay">.46/.22</td><td data-label="הערות">splash 1.6 מ', unlock 2</td></tr>
+<tr><td data-label="מיומנות">Frost Arrow</td><td data-label="נזק"><b class="num">11</b></td><td data-label="עלות">14</td><td data-label="CD">7</td><td data-label="busy/delay">.46/.22</td><td data-label="הערות">האטה 4 ש', unlock 3</td></tr>
+<tr><td data-label="מיומנות">Serpent Sting</td><td data-label="נזק">5 + 5/ש' ×8</td><td data-label="עלות">12</td><td data-label="CD">8</td><td data-label="busy/delay">.46/.22</td><td data-label="הערות">רעל, unlock 4</td></tr>
+<tr><td data-label="מיומנות">Volley</td><td data-label="נזק">3 גלים ×<b class="num">9</b> כל 0.4 ש'</td><td data-label="עלות">20 mp</td><td data-label="CD">16</td><td data-label="busy/delay">.6/.6</td><td data-label="הערות">על נקודת כיוון עד 22 מ', רדיוס 4, האטה 2, unlock 5</td></tr>
+<tr><td data-label="מיומנות">Vaulting Shot <code>airstrike</code></td><td data-label="נזק"><b class="num">17</b></td><td data-label="עלות">18</td><td data-label="CD">9</td><td data-label="busy/delay">1.4/.66 (זמן "vault")</td><td data-label="הערות">סלטה מעל המטרה בגובה 2.4 מ' וצעד 7.2 (עד 15), ירייה מהשיא. קטע ההילוך האיטי <code>slow52=(.52,.80,.35)</code>. אי אפשר באוויר, על סוס או בספינה.</td></tr>
+<tr><td data-label="מיומנות">Dwarven Axe <code>axe</code></td><td data-label="נזק">שרשרת <b class="num">12 → 16</b></td><td data-label="עלות">10</td><td data-label="CD">0.8</td><td data-label="busy/delay">.5/.22</td><td data-label="הערות">טווח 2.4, knock .6</td></tr>
+<tr><td data-label="מיומנות">Steel Jaw Trap</td><td data-label="נזק"><b class="num">12</b></td><td data-label="עלות">12</td><td data-label="CD">14</td><td data-label="busy/delay">.5/.3</td><td data-label="הערות">תופס את האויב הראשון ל-3 ש'</td></tr>
+<tr><td data-label="מיומנות">Hanging Snare</td><td data-label="נזק"><b class="num">6</b></td><td data-label="עלות">12</td><td data-label="CD">14</td><td data-label="busy/delay">.5/.3</td><td data-label="הערות">ליד עץ: האויב נתלה הפוך 3.5 ש' (root 3 בטבלה). בוסים לא מורמים.</td></tr>
+</tbody></table></div>
+<p><b>שרשראות:</b> לגרזן יש קומבו של 2 מכות (<code>combo=[12,16]</code>). הלחיצה הבאה נקלטת עד <b class="num">1.0</b> ש' מסוף המכה. חוץ ממנו אין לצייד קומבו מוגדר. יש "טכניקות" מכשרונות: למשל Find the Gap, שבו Piercing Arrow ואחריו Aimed Shot על אותו אויב בתוך <b class="num">4</b> ש' נותן +25%. Harry the Quarry: מכת חיה ואז Multi-Shot. Caught in the Briars: מלכודת ואז גרזן (content/talents.py <code>TECHNIQUES</code>).</p></details>
+<details><summary>הגנה</summary>
+<ul><li><b>אין בלוק ואין פארי:</b> <code>can_guard = p['cls']=='knight'</code> (zone.py step_player).</li>
+<li><b>גלגול:</b> <b class="num">0.58</b> ש', i-frames בין <b class="num">0.03</b> ל-<b class="num">0.42</b>, מהירות 7.4, עלות <b class="num">18</b> סטמינה (Fleet Foot מוריד 15% לכל דרגה). הצייד מתגלגל לכל כיוון ונשאר מול המצלמה. גלגול מבטל מתיחה (<code>draw=0</code>).</li>
+<li>שליטה במרחק: Pinning, Frost, מלכודות, Vaulting Shot (קפיצה מעל המטרה) ו-Growl של החיה, שמושך אליה את האויב ל-<b class="num">4</b> ש' עם הפוגה של <b class="num">10</b> ש'.</li></ul></details>
+<details><summary>משאבים</summary>
+<ul><li>בסיס: HP <b class="num">104</b>, MP <b class="num">60</b>, STA <b class="num">100</b>. לכל רמה +10 HP, +6 MP, +2 STA (<code>recalc</code>).</li>
+<li>כמעט כל היריות והגרזן עולים סטמינה. Volley, Mend Pet, Rallying Howl ו-Call of the Wild עולים מאנה. Call Companion עולה 0.</li>
+<li>קפיצה עולה 4 סטמינה, גלגול 18.</li>
+<li>רעב החיה (companions.py): מלאוּת יורדת 1/18 לשנייה בזמן פקודה/הליכה ו-1/36 במנוחה. מתחת ל-<b class="num">30</b> היא "רעבה". מאכילים דגים או Hunter's Stew (+28 עד +48).</li></ul></details>
+<details><summary>מיומנויות</summary>
+<div class="tw"><table><thead><tr><th>מיומנות חיה/תמיכה</th><th>מספרים</th></tr></thead><tbody>
+<tr><td data-label="מיומנות חיה/תמיכה">Sic 'em <code>petattack</code></td><td data-label="מספרים">0 sta, CD 1. החיה תוקפת, ובטווח נוהמת (Growl) וכופה על האויב לתקוף אותה 4 ש'. אויב עד <b class="num">26</b> מ' מהצייד. בלי מטרה נבחר האויב הקרוב עד 16 מ' מהחיה.</td></tr>
+<tr><td data-label="מיומנות חיה/תמיכה">Pack Strike</td><td data-label="מספרים">12 sta, CD 8, dmg <b class="num">18</b>. זאב (Hamstring): נשיכה נמוכה והאטה 3.5 ש'. דוב (Paw Sweep): עד 3 תוקפים מלפנים מוחזקים עליו 3.5 ש'. מרדף של עד 4 ש' (<code>pursuit54</code>).</td></tr>
+<tr><td data-label="מיומנות חיה/תמיכה">Kill Command</td><td data-label="מספרים">15 sta, CD 10, נשיכה של <b class="num">24</b> והפלה ל-<b class="num">0.8</b> ש'. הפרווה בוערת באדום עד 3 ש' (<code>kill52</code>).</td></tr>
+<tr><td data-label="מיומנות חיה/תמיכה">Blood Hunt (כשרון h_wrath)</td><td data-label="מספרים">16 sta, CD 26. ל-<b class="num">15</b> ש': גודל 150%, נזק ×1.30 (<code>pack54.POWER</code>), מהירות התקפה +25%. 3 הפגיעות הראשונות מרפאות כל אחת 5%.</td></tr>
+<tr><td data-label="מיומנות חיה/תמיכה">Mend Pet</td><td data-label="מספרים">20 mp, CD 12, ריפוי 20 לצייד ו-60 לחיה, unlock 2</td></tr>
+<tr><td data-label="מיומנות חיה/תמיכה">Call Companion</td><td data-label="מספרים">0, CD 8: החלפה בין זאב לדוב</td></tr>
+<tr><td data-label="מיומנות חיה/תמיכה">מכשרונות</td><td data-label="מספרים">Piercing Arrow 34 (16 sta, CD 6) · Kill Shot <b class="num">82</b> (25 sta, CD 18) · Rallying Howl (+15% נזק 10 ש') · Call of the Wild (+30% 12 ש', ריפוי מלא לחיה, CD 45) · Twin-Axe Cleave 20 · Hail of Thorns 9×11 עם האטה</td></tr>
+</tbody></table></div>
+<p>תזמון נשיכת החיה (pack54.py <code>TIMING</code>): זאב מגיע למגע אחרי 0.45 ש' והתאוששות 0.70. דוב 0.55 ו-1.30.</p></details>
+<details><summary>פינישרים והוצאות להורג</summary>
+<p>אין לצייד הוצאה להורג או paired take בקוד. הכי קרוב לפינישר: <b>Kill Shot</b> (82, כשרון), שמקבל +40% על אויב מושרש עם Cornered Quarry (<code>pinned_shot</code>), ו-<b>Kill Command</b> של החיה.</p></details>
+<details><summary>תפקיד על ענק</summary>
+<p>הצייד <b>לא מטפס</b>: <code>grip53.catch</code> דוחה כל מי שאינו אביר (<code>p['cls']!='knight'</code>). על Mireback ועל הדרקון הוא יורה מהקרקע. כל מכה של ≥<b class="num">4</b> נזק לטרול שרוכבים עליו מפעילה flinch: 0.67 ש', סיבוב עד 0.34 rad וצעד של 0.30 מ' לעבר התוקף (giant_party54 <code>REACT55</code>), כך שהצייד מסיח את הענק מהמטפס. הענק בוחר מטרה לפי threat בטווח 22 מ'. בצילומי R55 Lia מקבלת את מכת ה-club ואת ה-quake (track5_party.md). שבירת posture בחץ יכולה לבטל quake, וזו עדיין שאלה פתוחה (track5b).</p></details>
+<details><summary>פערים/לא ודאי</summary>
+<ul><li>Lia היא מראה ולא מחלקה נפרדת. ההבדל היחיד שמצאתי בקוד הוא גובה הקפיצה.</li>
+<li>לא מצאתי בשרת מגבלת חיצים או אשפה. hunter-quiver.js הוא ויזואלי בלבד.</li>
+<li>אין סיבוב במקום (חסרים קליפים, track4).</li>
+<li>משך מתיחה מדויק: <code>bow_draw_duration</code> (בערך שנייה לפי ההערה, Quickdraw −15%). לא ודאי.</li></ul></details>
+<p class="src">מקורות: zone.py (SKILLS['hunter'] ש' 525-556, AIM52 568, jump_v 67, roll 1378, hurt_player 2547, packstrike/killcmd 1773-1795), content/talents.py, content/talents52.py, pack54.py, companions.py, public/game.js 1597, 1745-1817, public/ui-actionbar.js 22, 600-635, grip53.py 158, giant_party54.py, _flint/R55/track4_liadruid.md, track5_party.md</p>
+<div class="jumps"><a href="#classes">כל המחלקות</a><a href="#action">מבחן הפלדין</a></div></section>
+<section class="cls" id="cls-rogue"><h2>Corvin · נוכל</h2>
+<p class="lead">Corvin the Unseen (<code>cls='rogue'</code>) נלחם בשני פגיונות מטווח קצר מאוד (<b class="num">1.45</b> מ', קשת <b class="num">0.63</b> rad). בבסיס יש לו רק שתי מיומנויות, Dagger Strike ו-Stealth. כל השאר, 7 פעולות אקטיביות, נפתח דרך עצי הכשרונות. הוא נשען כולו על סטמינה, והגנה אין לו מלבד גלגול, התגנבות ו-Riposte.</p><div class="proposal"><b>הצעה לניסוי בקרב</b><p>התחמק דרך הצד הפתוח והכה בשני פגיונות בזווית הגב. אם היריב מסתובב בזמן, מקבלים מכה רגילה. נבדוק שהשרת מחשב את הזווית ברגע המגע.</p></div>
+<details><summary>נשקים וסטנסים</summary>
+<ul><li>זוג פגיונות (נשק התחלה "Cutpurse's Dirk", בסיס <code>arming_sword</code>). קליפים <code>dirk1-3</code>.</li>
+<li>אין סטנסים ואין החלפת נשק: <kbd>Z</kbd> עובד רק לאביר/צייד. מצב "Stealth" (<code>veil</code>) הוא תנוחה נמוכה ולא סטנס.</li>
+<li>המראה: Tripo Rogue על שלד ה-Mage, עם ובלי ברדס (rogue41.js). לכל מיומנות כשרון יש אפקט משלה ב-rogue51.js.</li></ul></details>
+<details><summary>שליטה</summary>
+<div class="tw"><table><thead><tr><th>קלט</th><th>פעולה</th></tr></thead><tbody>
+<tr><td data-label="קלט"><kbd>LMB</kbd></td><td data-label="פעולה">Dagger Strike (<code>primary</code> ב-game.js 1600)</td></tr>
+<tr><td data-label="קלט"><kbd>1</kbd>–<kbd>4</kbd>, <kbd>Q</kbd></td><td data-label="פעולה">גלגלים: Blades <code>strike, flurry, eviscerate, riposte</code> · Shadows <code>veil, ambush, shadowstep, cheapshot</code> · Tricks <code>venom, strike, veil</code></td></tr>
+<tr><td data-label="קלט"><kbd>Alt</kbd>/<kbd>V</kbd>, הקשה כפולה</td><td data-label="פעולה">גלגול לכיוון התנועה (לא ביחס למצלמה כמו אצל הצייד)</td></tr>
+<tr><td data-label="קלט"><kbd>F</kbd>/<kbd>Tab</kbd></td><td data-label="פעולה">נעילת מטרה</td></tr></tbody></table></div></details>
+<details><summary>התקפות ושרשראות</summary>
+<div class="tw"><table><thead><tr><th>מיומנות</th><th>נזק</th><th>עלות sta</th><th>CD</th><th>busy/delay</th><th>הערות</th></tr></thead><tbody>
+<tr><td data-label="מיומנות">Dagger Strike</td><td data-label="נזק"><b class="num">10 → 12 → 16</b></td><td data-label="עלות sta">7</td><td data-label="CD">0</td><td data-label="busy/delay">(.45/.2)(.45/.2)(.55/.3)</td><td data-label="הערות">שמאל, ימין, ואז שני הלהבים. בודק הפרש גובה ≤0.83 מ'.</td></tr>
+<tr><td data-label="מיומנות">Deadly Venom (r_venom)</td><td data-label="נזק"><b class="num">12</b> + 5/ש' ×6</td><td data-label="עלות sta">14</td><td data-label="CD">8</td><td data-label="busy/delay">.5/.22</td><td data-label="הערות">רעל</td></tr>
+<tr><td data-label="מיומנות">Eviscerate (r_evis)</td><td data-label="נזק"><b class="num">58</b></td><td data-label="עלות sta">26</td><td data-label="CD">10</td><td data-label="busy/delay">.7/.32</td><td data-label="הערות">"heavy finishing cut"</td></tr>
+<tr><td data-label="מיומנות">Blade Flurry (r_flurry)</td><td data-label="נזק"><b class="num">13 → 13 → 19</b></td><td data-label="עלות sta">18</td><td data-label="CD">7</td><td data-label="busy/delay">.6/.26</td><td data-label="הערות">טווח 2.1, קשת 1.5, פוגע בכל מי שמלפנים</td></tr>
+<tr><td data-label="מיומנות">Riposte (r_riposte)</td><td data-label="נזק"><b class="num">22</b></td><td data-label="עלות sta">12</td><td data-label="CD">9</td><td data-label="busy/delay">.4/.16</td><td data-label="הערות">stagger 0.8 ש'</td></tr>
+<tr><td data-label="מיומנות">Ambush (r_ambush)</td><td data-label="נזק"><b class="num">46</b></td><td data-label="עלות sta">22</td><td data-label="CD">12</td><td data-label="busy/delay">.6/.3</td><td data-label="הערות">מכת פתיחה</td></tr>
+<tr><td data-label="מיומנות">Cheap Shot (r_cheap)</td><td data-label="נזק"><b class="num">8</b></td><td data-label="עלות sta">18</td><td data-label="CD">16</td><td data-label="busy/delay">.45/.2</td><td data-label="הערות">stun <b class="num">2.2</b> ש'</td></tr>
+<tr><td data-label="מיומנות">Shadowstep (r_step)</td><td data-label="נזק">—</td><td data-label="עלות sta">14</td><td data-label="CD">14</td><td data-label="busy/delay">.2/0</td><td data-label="הערות">blink של 6 מ' קדימה</td></tr>
+</tbody></table></div>
+<p><b>חלון קומבו:</b> Dagger Strike ו-Blade Flurry הם קומבו של 3 שלבים. השלב הבא נספר אם הלחיצה מגיעה בתוך <b class="num">1.0</b> ש' מסוף השלב הקודם. לחיצה ב-<b class="num">0.4</b> ש' האחרונות נשמרת בבאפר (<code>BUFFER_T</code>) ל-0.5 ש'.</p>
+<p><b>שרשראות מכשרונות</b> (TECHNIQUES): Open Veins (Venom ואז Eviscerate, +25% בתוך 4 ש'), Cross-Cut (Flurry ואז Strike), Low Blow (Cheap Shot ואז Ambush). כל אחת מהן אפשר להחליף בגרסת "החזר" של 9-11 סטמינה. Mutilate: Eviscerate +30% על אויב מורעל מ-Venom. Shadow Dance: Ambush +30% בתוך 3 ש' אחרי Shadowstep. Killing Spree: כל אויב ש-Flurry פוגע בו מחזיר 3 סטמינה.</p></details>
+<details><summary>הגנה</summary>
+<ul><li>אין בלוק ואין פארי (רק האביר יכול guard). Riposte כאן הוא מכה ולא חלון פארי.</li>
+<li>גלגול: 0.58 ש', i-frames 0.03-0.42, <b class="num">18</b> סטמינה.</li>
+<li><b>Stealth</b> <code>veil</code>: 0 עלות, CD 1. אויבים מבחינים בו בשליש מהטווח הרגיל. מהירות מוגבלת ל-<b class="num">1.72</b> ובלי ספרינט. נשבר מהתקפת melee, מפגיעה, או מרכיבה/שחייה/לפיד/ספינה/תעופה. אי אפשר להיכנס אליו בתוך 3 ש' מקרב ("Wait until you are out of combat") או באוויר.</li></ul></details>
+<details><summary>משאבים</summary>
+<p>בסיס: HP <b class="num">105</b>, MP <b class="num">40</b>, STA <b class="num">120</b>, הסטמינה הגבוהה מכולם. כל הפעולות עולות סטמינה. כשרונות מוסיפים: Lightfoot +10/דרגה, Quiet Steps +8, Killing Spree +15. המאנה לא בשימוש באף מיומנות שלו.</p></details>
+<details><summary>מיומנויות</summary>
+<p>עצים: Assassination (רעלים ומכת המוות), Combat (להבים ותנועה), Subtlety (צללים). כל עץ נותן מיומנויות שמופיעות בטבלה למעלה. יש גם קשר ל-thievery: <code>content/thievery.py</code> קיים, אבל לא בדקתי אם הוא קשור למחלקה. לא ודאי.</p></details>
+<details><summary>פינישרים והוצאות להורג</summary>
+<p><b>Eviscerate</b> (58) מוגדר בקוד כ-"finishing cut". אין לו תלות ב-combo points או ב-HP של האויב, רק בונוסים מכשרונות (Relentless +12%, Seal Fate +8%, Mutilate +30% על מורעל). אין take משותף או הוצאה להורג לנוכל.</p></details>
+<details><summary>תפקיד על ענק</summary>
+<p>לא מטפס (grip53: רק knight). מהקרקע הוא פוגע ברגלי הענק ומפעיל flinch כמו כל תוקף (≥4 נזק). בגלל הטווח הקצר של 1.45 מ' הוא נמצא בתוך אזור ה-club והרקיעה. לא מצאתי לוגיקה ייעודית לנוכל ב-worldgiant55.py או ב-giant_party54.py.</p></details>
+<details><summary>פערים/לא ודאי</summary>
+<ul><li>בלי כשרונות יש לנוכל רק Strike ו-Stealth.</li>
+<li>Stealth לא מוסיף נזק למכה הראשונה של הנוכל (רק של הפנתר). Ambush לא דורש Stealth בקוד.</li>
+<li>Honed Edge ב-talents52 מתאר "Sinister Strike", אבל המפתח הוא <code>strike</code>.</li>
+<li>test_rogue42.py בודק רק פגיעה מלפנים והחטאה מאחור.</li></ul></details>
+<p class="src">מקורות: zone.py (CLASSES 390, SKILLS['rogue'] 521-524, veil 1618-1630, melee 1863-1918, strike reach 3014, prowl speed 5064), content/talents.py (TALENTS['rogue'] 164-199, TALENT_SKILLS rogue, TECHNIQUES), content/talents52.py 213-216, public/rogue41.js, public/rogue51.js, public/ui-actionbar.js 20, public/game.js 1600, test_rogue42.py</p>
+<div class="jumps"><a href="#classes">כל המחלקות</a><a href="#action">מבחן הפלדין</a></div></section>
+<section class="cls" id="cls-druid"><h2>Fenrath · דרואיד</h2>
+<p class="lead">Fenrath the Grove-Warden (<code>cls='druid'</code>) מטיל בצורתו הרגילה לחשי טבע וירח במאנה, ומשתנה לדוב (tank), לפנתר (DPS והתגנבות) או לנשר (תעופה). צורות הלחימה משלמות בסטמינה. אי אפשר להטיל לחש של הצורה הרגילה מתוך צורת חיה: "Return to your own shape". כל המיומנויות פתוחות מרמה 1 (R43).</p><div class="proposal"><b>הצעה לניסוי בקרב</b><p>עצור הסתערות בדוב, עבור לפנתר כדי לאגף וחזור לצורה אנושית לריפוי. נבדוק שהחלפת צורה אינה מוחקת פגיעה שכבר נרשמה או מאפשרת לעבור דרך סלע.</p></div>
+<details><summary>נשקים וסטנסים</summary>
+<ul><li>מטה עץ ("Grove-Warden's Staff", <code>oak_staff</code>). בצורה רגילה קומבו מטה של 2 מכות.</li>
+<li>במקום סטנסים יש 4 מצבים: אנושי / <code>bear</code> / <code>cat</code> / <code>eagle</code>. החלפה קורית מיד (<code>delay=0</code>), עסוק 0.6-0.7 ש', עם CD משותף לשלוש הצורות. ההחלפה שומרת על אחוז ה-HP, מבטלת Prowl, ונכנסת לבאפר אם לוחצים בזמן מכה (0.4 ש' אחרונות).</li></ul></details>
+<details><summary>שליטה</summary>
+<div class="tw"><table><thead><tr><th>קלט</th><th>פעולה</th></tr></thead><tbody>
+<tr><td data-label="קלט"><kbd>LMB</kbd></td><td data-label="פעולה">Staff Strike / Maul (דוב) / Shred <code>claw</code> (פנתר)</td></tr>
+<tr><td data-label="קלט"><kbd>1</kbd>–<kbd>4</kbd>, <kbd>Q</kbd></td><td data-label="פעולה">8 גלגלים: Grove, Shapes (<code>bearform, catform, eagleform, rejuv</code>), Bear, Panther, Prowl, Ursine, Hunt, Renewal</td></tr>
+<tr><td data-label="קלט">נשר: <kbd>Space</kbd></td><td data-label="פעולה">טיפוס של +8 מ' לכל לחיצה, עד 70 מ'</td></tr>
+<tr><td data-label="קלט">נשר: <kbd>C</kbd> החזקה</td><td data-label="פעולה">ירידה (9 מ'/ש'). נחיתה רק על קרקע הליכה.</td></tr>
+<tr><td data-label="קלט">נשר: <kbd>Shift</kbd></td><td data-label="פעולה">מהירות 16 במקום 11</td></tr>
+<tr><td data-label="קלט"><kbd>Alt</kbd>/<kbd>V</kbd></td><td data-label="פעולה">גלגול (פנתר: ביחס למצלמה, כמו הצייד). לנשר אין גלגול ואין קפיצה.</td></tr></tbody></table></div></details>
+<details><summary>צורות</summary>
+<h4>צורה אנושית (מאנה)</h4>
+<div class="tw"><table><thead><tr><th>מיומנות</th><th>נזק/אפקט</th><th>עלות</th><th>CD</th><th>busy/delay</th></tr></thead><tbody>
+<tr><td data-label="מיומנות">Staff Strike</td><td data-label="נזק/אפקט"><b class="num">9 → 12</b></td><td data-label="עלות">8 sta</td><td data-label="CD">0</td><td data-label="busy/delay">.5/.24</td></tr>
+<tr><td data-label="מיומנות">Wrath</td><td data-label="נזק/אפקט"><b class="num">24</b>, בולט במהירות 22</td><td data-label="עלות">10 mp</td><td data-label="CD">1.2</td><td data-label="busy/delay">.55/.42</td></tr>
+<tr><td data-label="מיומנות">Moonfire</td><td data-label="נזק/אפקט">10 + 4/ש' ×10</td><td data-label="עלות">11 mp</td><td data-label="CD">3</td><td data-label="busy/delay">.45/.3</td></tr>
+<tr><td data-label="מיומנות">Entangling Roots</td><td data-label="נזק/אפקט">6, root <b class="num">3.5</b> ש'</td><td data-label="עלות">12 mp</td><td data-label="CD">10</td><td data-label="busy/delay">.5/.32</td></tr>
+<tr><td data-label="מיומנות">Thornbreak</td><td data-label="נזק/אפקט"><b class="num">36</b>, רדיוס 4, האטה 2.5, +50% על מושרש</td><td data-label="עלות">26 mp</td><td data-label="CD">14</td><td data-label="busy/delay">.8/.6</td></tr>
+<tr><td data-label="מיומנות">Draw Sap</td><td data-label="נזק/אפקט">19 בסביבה של 6 מ', +8 HP לאויב, עד 24</td><td data-label="עלות">15 mp</td><td data-label="CD">8</td><td data-label="busy/delay">.72/.43</td></tr>
+<tr><td data-label="מיומנות">Rejuvenation</td><td data-label="נזק/אפקט">ריפוי <b class="num">34</b>, העודף עובר לחבר הפצוע ביותר בטווח 16 מ'</td><td data-label="עלות">16 mp</td><td data-label="CD">6</td><td data-label="busy/delay">.6/.4</td></tr>
+<tr><td data-label="מיומנות">Wildspring</td><td data-label="נזק/אפקט"><b class="num">54</b> HP מחולקים בין 3 הפצועים ביותר בטווח 12 מ'</td><td data-label="עלות">23 mp</td><td data-label="CD">12</td><td data-label="busy/delay">.82/.54</td></tr>
+</tbody></table></div>
+<h4>Bear Form (8 mp, CD 1.5): +35% HP, +25% שריון, threat נוסף</h4>
+<div class="tw"><table><thead><tr><th>מיומנות</th><th>נזק/אפקט</th><th>sta</th><th>CD</th><th>busy/delay</th></tr></thead><tbody>
+<tr><td data-label="מיומנות">Maul (LMB)</td><td data-label="נזק/אפקט"><b class="num">14 → 18</b>, knock .8</td><td data-label="sta">10</td><td data-label="CD">0</td><td data-label="busy/delay">.6/.3</td></tr>
+<tr><td data-label="מיומנות">Swipe</td><td data-label="נזק/אפקט">16 לכולם ברדיוס 3.6</td><td data-label="sta">18</td><td data-label="CD">6</td><td data-label="busy/delay">.7/.35</td></tr>
+<tr><td data-label="מיומנות">Thrash</td><td data-label="נזק/אפקט">12 ברדיוס 4 + דימום 4/ש' ×6</td><td data-label="sta">15</td><td data-label="CD">7</td><td data-label="busy/delay">.85/.5</td></tr>
+<tr><td data-label="מיומנות">Demoralizing Roar</td><td data-label="נזק/אפקט">taunt של 12 מ' ל-5 ש', +10% נזק ל-6 ש'. R55: אויבים רגילים בטווח 8 מ' משתתקים מפחד ל-<b class="num">0.8</b> ש'.</td><td data-label="sta">12</td><td data-label="CD">14</td><td data-label="busy/delay">.8/.3</td></tr>
+<tr><td data-label="מיומנות">Feral Charge</td><td data-label="נזק/אפקט">זינוק עד 20 מ', 12 נזק, stun 1.0</td><td data-label="sta">10</td><td data-label="CD">12</td><td data-label="busy/delay">.3/0</td></tr>
+<tr><td data-label="מיומנות">Bonebreaker</td><td data-label="נזק/אפקט"><b class="num">26</b>, stun 1.35, קוטע התקפה רגילה, מטרה אחת</td><td data-label="sta">19</td><td data-label="CD">8</td><td data-label="busy/delay">.87/.40</td></tr>
+<tr><td data-label="מיומנות">Red Maw</td><td data-label="נזק/אפקט">19. אם האויב מדמם (Thrash/Rake/Rip): +8% מ-HP המקסימלי</td><td data-label="sta">14</td><td data-label="CD">11</td><td data-label="busy/delay">.76/.30</td></tr>
+</tbody></table></div>
+<h4>Cat Form (8 mp, CD 1.5): +30% מהירות, +15% נזק, +10% קריט</h4>
+<div class="tw"><table><thead><tr><th>מיומנות</th><th>נזק/אפקט</th><th>sta</th><th>CD</th><th>busy/delay</th></tr></thead><tbody>
+<tr><td data-label="מיומנות">Shred <code>claw</code> (LMB)</td><td data-label="נזק/אפקט"><b class="num">11 → 13 → 17</b></td><td data-label="sta">8</td><td data-label="CD">0</td><td data-label="busy/delay">.42/.2</td></tr>
+<tr><td data-label="מיומנות">Rake</td><td data-label="נזק/אפקט">10 + 5/ש' ×8</td><td data-label="sta">14</td><td data-label="CD">6</td><td data-label="busy/delay">.5/.25</td></tr>
+<tr><td data-label="מיומנות">Rip</td><td data-label="נזק/אפקט">6 + 7/ש' ×10</td><td data-label="sta">16</td><td data-label="CD">10</td><td data-label="busy/delay">.55/.28</td></tr>
+<tr><td data-label="מיומנות">Ferocious Bite</td><td data-label="נזק/אפקט"><b class="num">28</b>, +50% על מדמם (rake/rip/thrash)</td><td data-label="sta">22</td><td data-label="CD">8</td><td data-label="busy/delay">.6/.3</td></tr>
+<tr><td data-label="מיומנות">Pounce</td><td data-label="נזק/אפקט">זינוק של 8.5 מ', 20, stun 1.2</td><td data-label="sta">18</td><td data-label="CD">9</td><td data-label="busy/delay">.55/0</td></tr>
+<tr><td data-label="מיומנות">Briar Hook</td><td data-label="נזק/אפקט">14, האטה 3.2</td><td data-label="sta">10</td><td data-label="CD">5</td><td data-label="busy/delay">.54/.25</td></tr>
+<tr><td data-label="מיומנות">Dusk Fang</td><td data-label="נזק/אפקט"><b class="num">37</b>, stun 1.65. רק מ-Prowl ומאחור (זווית 2.23).</td><td data-label="sta">22</td><td data-label="CD">12</td><td data-label="busy/delay">.83/.30</td></tr>
+<tr><td data-label="מיומנות">Rift Claw</td><td data-label="נזק/אפקט">24, root 2.3. רק מ-Prowl, מהאגף או מאחור (1.18).</td><td data-label="sta">18</td><td data-label="CD">10</td><td data-label="busy/delay">.76/.25</td></tr>
+<tr><td data-label="מיומנות">Prowl</td><td data-label="נזק/אפקט">toggle, 0 עלות, CD 2, לא בתוך 3 ש' מקרב. מהירות ×0.62. אויבים מבחינים מהצד/מאחור עד 1.3 מ', ומלפנים בשליש מהטווח. המכה הראשונה +<b class="num">60%</b> (+Silent Paws).</td><td data-label="sta">0</td><td data-label="CD">2</td><td data-label="busy/delay">.3/0</td></tr>
+</tbody></table></div>
+<h4>Eagle Form (10 mp, CD 2)</h4>
+<p>תעופה חופשית מעל קירות וגגות. המראה ל-6 מ', <kbd>Space</kbd> +8 מ', תקרה 70 מ'. מהירות 11 (16 עם Shift). על הקרקע הליכה עד 2.2. <b>אין לנשר אף התקפה</b>: אין מיומנות עם <code>form='eagle'</code>. חזרה לצורה רגילה רק כשהוא קרוב לקרקע ("Land first (hold C)").</p></details>
+<details><summary>התקפות ושרשראות</summary>
+<p>קומבו (חלון של 1.0 ש', באפר 0.4 ש'): מטה 2 מכות, Maul 2, Shred 3. שרשראות מתוכננות: Rake או Thrash מכינים דימום ל-<b>Ferocious Bite</b> (+50%) ול-<b>Red Maw</b> (ריפוי). Roots מכין ל-Thornbreak (+50%). Moonfire מכין ל-Wrath (+20% עם Moonkin Aspect). טכניקות כשרון: Moon-Marked (Moonfire ואז Wrath), Blood Scent (Rake ואז Claw), Grove Snare (Roots ואז Thornbreak), כל אחת +25% בתוך 4 ש' או החזר משאב. בפנתר: Prowl ואז Dusk Fang או Rift Claw מאחור.</p>
+<p>R55: מכות של צורות החיה עוצרות את המשחק ל-hit-stop ארוך פי 1.38 (בדוב בערך 0.14 ש'), והקורבן מנגן קליפ פגיעה ברגע המגע (track6).</p></details>
+<details><summary>הגנה</summary>
+<ul><li>אין בלוק ואין פארי (רק האביר).</li>
+<li>גלגול: 0.58 ש', i-frames 0.03-0.42, 18 סטמינה. בנשר אין גלגול.</li>
+<li>דוב: +35% HP, ונזק נכנס מוכפל ב-max(.4, 1−armor) כש-armor כולל +0.25. Bonebreaker קוטע התקפה. Roar מפחיד ומושך threat.</li>
+<li>Prowl נשבר מפגיעה (<code>hurt_player</code>).</li></ul></details>
+<details><summary>משאבים</summary>
+<p>בסיס: HP <b class="num">100</b>, MP <b class="num">120</b>, STA <b class="num">100</b>. בצורה רגילה ובהחלפת צורה משלמים מאנה. כל מיומנויות הדוב והפנתר משלמות סטמינה. כשרון Furor (talents55, R55 t9) מחזיר סטמינה במעבר לדוב/פנתר, ויש לו זמן המתנה (<code>FUROR_GAP</code>).</p></details>
+<details><summary>מיומנויות</summary>
+<p>עצים: Balance, Feral, Restoration. דוגמאות: Heart of the Wild (כל מכת Maul מרפאת 2% בדוב, Roar −3 ש'), Gift of Cenarius (Rejuv +25%), Moonkin Aspect. אחרי R55 אין לחש Starfall (test_fenrath55).</p></details>
+<details><summary>פינישרים והוצאות להורג</summary>
+<p>אין הוצאה להורג. הפינישר בפועל הוא <b>Ferocious Bite</b> (28, ו-42 על מדמם). המכה הכבדה ביותר היא <b>Dusk Fang</b> (37 + פתיחה מ-Prowl +60%).</p></details>
+<details><summary>תפקיד על ענק</summary>
+<p>לא מטפס: grip53 דוחה מי שאינו אביר, ויש חסימה מפורשת למי שנמצא בצורה (<code>'form'</code>) או ב-Prowl. דוב יכול לקחת threat ב-Roar ולמשוך את Mireback מהמטפס (הענק בוחר לפי threat, ו-taunt גובר). בוסים לא נכנעים ל-Roar, כי ההפחדה רק על <code>not a['boss']</code>. אם ענקים מסומנים boss, לא ודאי. הפנתר עם root או האטה, וריפוי Wildspring לצוות.</p></details>
+<details><summary>פערים/לא ודאי</summary>
+<ul><li>ב-talents52 יש כשרונות ל-<code>regrowth</code>, <code>starsurge</code> ו-<code>shred</code>, אבל אין מיומנויות בשמות האלה ב-SKILLS: Shred בשרת נקרא <code>claw</code>. ייתכן שהבונוס לא חל. לא ודאי.</li>
+<li>לנשר אין לחימה.</li>
+<li>druid-forms.js (135KB) נבדק רק דרך ההערות, לא קראתי את כולו.</li></ul></details>
+<p class="src">מקורות: zone.py (SKILLS['druid'] 485-520, recalc 1143, forms 1584-1617, eagle 1223 ו-5082, opener 2138, ROAR_COW55 106 ו-2883, ferocious 3026), content/talents.py, content/talents52.py 218-228, public/game.js 1602, 1757, public/ui-actionbar.js 21, _flint/R55/track6_druid.md, track4_liadruid.md, grip53.py 158-163</p>
+<div class="jumps"><a href="#classes">כל המחלקות</a><a href="#action">מבחן הפלדין</a></div></section>
+<section class="cls" id="talents"><h2>עצי טאלנטים</h2>
+<p class="lead">לכל מחלקה יש שלושה עצים בסגנון WoW Classic (למג' הקלאסי ארבעה), שש שכבות בכל עץ, וגיבור ברמה <b class="num">30</b> (רמת המקסימום) מקבל <b class="num">29</b> נקודות. האודיט של R55 (tools/talent_audit55.py) עבר על <b class="num">418</b> צמתים ומצא <b class="num">0</b> לא מחוברים, <b class="num">0</b> טולטיפים שגויים ו-<b class="num">0</b> שורות חסרות בחלון הטאלנטים. ל-<b class="num">322</b> מהם יש גם בדיקה שמוכיחה שהם משנים את המשחק. ל-<b class="num">96</b> האחרים, בעיקר טאלנטים שמלמדים סקיל וטכניקות שרשרת, יש קורא בקוד אבל עוד אין להם בדיקה ייעודית.</p>
+<p>כללים משותפים: כדי לפתוח שכבה צריך כבר להשקיע בעץ <b class="num">0/2/4/6/8/10</b> נקודות (שכבות I עד VI). ה-keystone בשכבה VI הוא דרגה אחת. מותר רק keystone אחד לגיבור, והוא דורש טאלנט משכבה V באותו עץ ועוד <b class="num">4</b> נקודות בעץ "התומך" הבא. מכסות העצים (treeCaps) הן הנתיב הטוב ביותר בכל עץ, ולכן אי אפשר למלא עץ שלם: <b class="num">29</b> נקודות מספיקות לעץ אחד מלא בערך, ולא יותר. אין Paladin במשחק.</p>
+<details><summary>Gerard – Knight / Warrior (54 צמתים)</summary>
+<p>אביר מגן ולוחם חרב ארוכה. העצים Blademaster ו-Bulwark מלמדים את רוב הסקילים הפעילים שלו (Execute, Shield Wall, Shield Slam, Thunder Clap, Banner). ב-R55 נוספו טאלנטים לאמנויות האביר (Iron Knell, Low Thorn, Bellfall, Reaping Cut, Undertow, Pike Guard), ועכשיו לכל סקיל שלו יש טאלנט. מכסות: Bulwark <b class="num">27</b>, Blademaster <b class="num">27</b>, Warlord <b class="num">25</b>.</p>
+<div class="tw"><table><thead><tr><th>עץ</th><th>טאלנטים מרכזיים</th><th>מספרים</th><th>מחובר בקוד?</th></tr></thead><tbody>
+<tr><td data-label="עץ">Bulwark (מגן, טנק)</td><td data-label="טאלנטים מרכזיים">Shield Wall, Battering Ram, Anchor the Line, keystone Iron March</td><td data-label="מספרים">Shield Wall סופג <b class="num">50</b> נזק ל-<b class="num">8</b> שנ'; Battering Ram: Shield Slam חזק ב-<b class="num">40%</b> על אויב מוטנט; Anchor: <b class="num">6-</b> שנ' ו-<b class="num">25%-</b> סטמינה; Iron March: Shield Charge <b class="num">3-</b> שנ', חסימה מחזירה <b class="num">0.8</b> שנ' ל-Bash</td><td data-label="מחובר בקוד?">כן, כל 18 הצמתים (zone.py)</td></tr>
+<tr><td data-label="עץ">Blademaster (חרב, נזק)</td><td data-label="טאלנטים מרכזיים">Execute, Last Judgment, Eye of the Storm, Colossus Smash, keystone Breakwater</td><td data-label="מספרים">Last Judgment: Execute חזק ב-<b class="num">50%</b> מתחת ל-<b class="num">30%</b> חיים; Whirlwind <b class="num">25%+</b>; Colossus <b class="num">15%+</b> ו-<b class="num">6-</b> שנ'; Breakwater: Whirlwind <b class="num">20%-</b> סטמינה</td><td data-label="מחובר בקוד?">כן, Last Judgment מוצג במשחק כ-"+40 (+50%)"</td></tr>
+<tr><td data-label="עץ">Warlord (פיקוד, סיבולת)</td><td data-label="טאלנטים מרכזיים">Thunder Clap, Banner of the March, Warhorse, keystone Shield Captain</td><td data-label="מספרים">Banner: <b class="num">35%+</b> נזק ל-<b class="num">10</b> שנ'; Warhorse: War Charge <b class="num">12%+</b> ו-<b class="num">2-</b> שנ' לדרגה; Shield Captain: Shield Wall <b class="num">4-</b> שנ', טאונט <b class="num">2+</b> שנ'</td><td data-label="מחובר בקוד?">כן. ל-16 צמתים (סקילים נלמדים וטכניקות) אין בדיקה</td></tr>
+</tbody></table></div></details>
+<details><summary>Gothic Knight (54 צמתים)</summary>
+<p>עץ משלו (content/talents52.GOTHIC) שבנוי על המכניקות של gothic_guard: Harden, דקירה מאחור, Guard Counter, קפיצה מלמעלה, quickstep ו-parry/riposte. הוא לא יכול להטיל Banner, Rend ו-Shield Slam, כי העץ שלו לא מלמד אותם. נקודות שנשארו בעץ הישן של האביר חוזרות אליו. מכסות: Stone <b class="num">31</b>, Execution <b class="num">32</b>, Pilgrimage <b class="num">32</b>.</p>
+<div class="tw"><table><thead><tr><th>עץ</th><th>טאלנטים מרכזיים</th><th>מספרים</th><th>מחובר בקוד?</th></tr></thead><tbody>
+<tr><td data-label="עץ">Stone (התאבנות, הגנה)</td><td data-label="טאלנטים מרכזיים">Mortal Shell, Statue of the Cathedral, Cathedral Knell, Shield of the Order (חדש ב-R55)</td><td data-label="מספרים">Harden <b class="num">0.5+</b> שנ' ו-<b class="num">2%-</b> נזק; Statue: <b class="num">0.4+</b> שנ' ו-<b class="num">4%</b> ריפוי ממכה שנשברת; Shield of the Order: Phalanx <b class="num">2-</b> שנ', Single Combat ו-Intervene <b class="num">1.5-</b> שנ'</td><td data-label="מחובר בקוד?">כן, כולל harden_time/harden_mend</td></tr>
+<tr><td data-label="עץ">Execution (דקירות, קאונטר)</td><td data-label="טאלנטים מרכזיים">Two-Handed Mastery, Coup de Grace, Executioner's Oath, Execute</td><td data-label="מספרים">Two-Handed: <b class="num">4%+</b> לדרגה על <b class="num">5</b> מכות; Coup: דקירה מאחור <b class="num">30%+</b>, riposte <b class="num">20%+</b>; Oath: דקירה <b class="num">30%+</b> ו-<b class="num">3%+</b> קריט</td><td data-label="מחובר בקוד?">כן</td></tr>
+<tr><td data-label="עץ">Pilgrimage (תנועה, parry)</td><td data-label="טאלנטים מרכזיים">Pilgrim's Road, Tireless, Pilgrim's Grace, Iron Boot</td><td data-label="מספרים">Road: War Charge <b class="num">2-</b> שנ', Bellfall ו-Pike Guard <b class="num">10%+</b>; Tireless: quickstep <b class="num">15%-</b>; Grace: חלון parry <b class="num">0.05+</b> שנ', riposte <b class="num">0.4+</b> שנ'</td><td data-label="מחובר בקוד?">כן. 13 בלי בדיקה ייעודית</td></tr>
+</tbody></table></div></details>
+<details><summary>Cael – Duelist mage (48 צמתים)</summary>
+<p>עץ הדו-קרב (duelist46.TREE) עם לחשים בסגנון הארי פוטר: Confringo, Repel, Arresto Momentum, Levioso ו-Ancient Magic. ב-track 9 נוספו טאלנטים להקסים שלו. המכסות עלו ל-Cadence <b class="num">30</b>, Gravity <b class="num">25</b> ו-Glass <b class="num">24</b>. tools/check-weave46.py מוכיח שכל keystone נגיש ב-<b class="num">29</b> נקודות.</p>
+<div class="tw"><table><thead><tr><th>עץ</th><th>טאלנטים מרכזיים</th><th>מספרים</th><th>מחובר בקוד?</th></tr></thead><tbody>
+<tr><td data-label="עץ">Cadence (קצב השרביט)</td><td data-label="טאלנטים מרכזיים">Unbroken Rhythm, Wildfire, keystone Maestro, Crimson Thorns, Storm Cadence</td><td data-label="מספרים">Basic Cast <b class="num">10%+</b> ו-Ancient Magic מתמלא פי <b class="num">2</b>; Maestro: <b class="num">12%+</b>, Confringo <b class="num">0.5-</b> שנ'; Crimson Thorns: Briar Hex <b class="num">15%+</b></td><td data-label="מחובר בקוד?">כן</td></tr>
+<tr><td data-label="עץ">Gravity (שליטה באוויר)</td><td data-label="טאלנטים מרכזיים">Depulso Mastery, Stillness, keystone Gravity Well, Shatter, Iron Will</td><td data-label="מספרים">Repel <b class="num">15%+</b> ועוד <b class="num">8</b> נזק מקיר; Gravity Well: Levioso <b class="num">0.5+</b> שנ', זריקה <b class="num">1.5+</b> מ'; Shatter: <b class="num">10%+</b> לדרגה מעל <b class="num">35%</b> על קרח של Rimebind</td><td data-label="מחובר בקוד?">כן</td></tr>
+<tr><td data-label="עץ">Glass (תפיסה ותשובה)</td><td data-label="טאלנטים מרכזיים">Aegis, Cataclysm, keystone Glass Cathedral, Emerald Focus</td><td data-label="מספרים">Aegis: <b class="num">3%-</b> נזק ו-<b class="num">15+</b> חיים לדרגה; Cataclysm: Ancient Magic <b class="num">20%+</b>, <b class="num">1+</b> מ'; Glass Cathedral: Protego <b class="num">0.3-</b> שנ'</td><td data-label="מחובר בקוד?">כן. 14 בלי בדיקה ייעודית</td></tr>
+</tbody></table></div></details>
+<details><summary>Classic Mage (65 צמתים, 4 עצים)</summary>
+<p>המחלקה היחידה עם ארבעה עצים: Fire, Frost, Arcane ו-Grimoire (קסמי כתב מהספר המרחף). ב-R55 נוספו Mend, Mirror Page ו-Staff Strike, ועכשיו לכל סקיל יש טאלנט. מכסות: Fire <b class="num">20</b>, Frost <b class="num">21</b>, Arcane <b class="num">28</b>, Grimoire <b class="num">32</b>.</p>
+<div class="tw"><table><thead><tr><th>עץ</th><th>טאלנטים מרכזיים</th><th>מספרים</th><th>מחובר בקוד?</th></tr></thead><tbody>
+<tr><td data-label="עץ">Fire</td><td data-label="טאלנטים מרכזיים">Pyroblast, Flamestrike, Living Ember, keystone Scalding Frost</td><td data-label="מספרים">Living Ember: Fireball <b class="num">16%+</b>, Pyroblast <b class="num">35%-</b> מאנה; Cinderfield: <b class="num">1.4+</b> מ'; Scalding Frost: Nova <b class="num">1.4+</b> מ', Fireball <b class="num">20%-</b></td><td data-label="מחובר בקוד?">כן ("Ignite +9 (+30%)" על המטרה)</td></tr>
+<tr><td data-label="עץ">Frost</td><td data-label="טאלנטים מרכזיים">Frostbolt, Blizzard, Shatterpoint, keystone Winter Passage</td><td data-label="מספרים">Whiteout: Blizzard <b class="num">1.2+</b> מ' ו-<b class="num">3-</b> שנ'; Shatterpoint: Ice Lance <b class="num">25%+</b> על מטרה משותקת</td><td data-label="מחובר בקוד?">כן</td></tr>
+<tr><td data-label="עץ">Arcane</td><td data-label="טאלנטים מרכזיים">Arcane Barrage, Arcane Surge, Stormstep, keystone Thunderfire</td><td data-label="מספרים">Stormstep: Lightning Bolt <b class="num">40%+</b> ל-<b class="num">3</b> שנ' אחרי Blink; Thunderfire: <b class="num">22%+</b>, Meteor <b class="num">3-</b> שנ'</td><td data-label="מחובר בקוד?">כן</td></tr>
+<tr><td data-label="עץ">Grimoire</td><td data-label="טאלנטים מרכזיים">Living Codex, Wyrm of Ink, Illumination, Loose Leaf</td><td data-label="מספרים">Chapter Volley <b class="num">12%+</b> ו-<b class="num">0.75-</b> שנ' לדרגה; Ink Wyrm <b class="num">15%+</b> לדרגה</td><td data-label="מחובר בקוד?">כן. 14 בלי בדיקה ייעודית</td></tr>
+</tbody></table></div></details>
+<details><summary>Warlock (52 צמתים)</summary>
+<p>קללות, שדים ואש. אף צומת לא חסר קורא בקוד, ורק ל-<b class="num">8</b> אין בדיקה ייעודית. זה השיעור הנמוך ביותר אחרי ה-Druid. מכסות: Affliction <b class="num">31</b>, Demonology <b class="num">30</b>, Destruction <b class="num">32</b>.</p>
+<div class="tw"><table><thead><tr><th>עץ</th><th>טאלנטים מרכזיים</th><th>מספרים</th><th>מחובר בקוד?</th></tr></thead><tbody>
+<tr><td data-label="עץ">Affliction</td><td data-label="טאלנטים מרכזיים">Eradication, Deep Corruption, keystone Blood Price</td><td data-label="מספרים">Agony <b class="num">15%+</b>, Drain <b class="num">8%+</b>; Corruption <b class="num">15%+</b> לדרגה; Blood Price: Drain <b class="num">22%-</b> מאנה, שד <b class="num">12%+</b> חיים</td><td data-label="מחובר בקוד?">כן</td></tr>
+<tr><td data-label="עץ">Demonology</td><td data-label="טאלנטים מרכזיים">Master Demonologist, Stone Pact, keystone Fel Choir</td><td data-label="מספרים">שד <b class="num">15%+</b> חיים ונזק, <b class="num">3%-</b> נזק לך; Fel Choir: שד <b class="num">14%+</b>, Shadow Bolt <b class="num">15%-</b></td><td data-label="מחובר בקוד?">כן</td></tr>
+<tr><td data-label="עץ">Destruction</td><td data-label="טאלנטים מרכזיים">Shadow and Flame, Black Kiln, keystone Ashen Rain</td><td data-label="מספרים">Shadow Bolt <b class="num">12%+</b>, Incinerate <b class="num">8%+</b>; Ashen Rain: Rain of Fire <b class="num">1.5+</b> מ'</td><td data-label="מחובר בקוד?">כן</td></tr>
+</tbody></table></div></details>
+<details><summary>Hunter (51 צמתים)</summary>
+<p>קשת, חיית לוויה (זאב/דוב) וגרזנים גמדיים. ב-R55 נוספו Dwarven Axe ו-Pack Strike. הסקיל היחיד בלי טאלנט הוא השריקה שמחליפה בין זאב לדוב, במכוון: היא מתג בלי עלות. מכסות: Marksman <b class="num">21</b>, Beastmaster <b class="num">25</b>, Survival <b class="num">27</b>.</p>
+<div class="tw"><table><thead><tr><th>עץ</th><th>טאלנטים מרכזיים</th><th>מספרים</th><th>מחובר בקוד?</th></tr></thead><tbody>
+<tr><td data-label="עץ">Marksman</td><td data-label="טאלנטים מרכזיים">Kill Shot, Cornered Quarry, Splitting Heads, keystone Huntsman's Bond</td><td data-label="מספרים">Quarry: Kill Shot <b class="num">40%+</b> על מטרה משותקת; Forked Flight <b class="num">25%+</b>; Bond: חיצים <b class="num">18%+</b> על מטרת החיה</td><td data-label="מחובר בקוד?">כן</td></tr>
+<tr><td data-label="עץ">Beastmaster</td><td data-label="טאלנטים מרכזיים">Bestial Wrath, Call of the Wild, Hunt as One, keystone Night Watch</td><td data-label="מספרים">Wrath: חיה <b class="num">20%+</b>; Call of the Wild <b class="num">30%+</b> ל-<b class="num">12</b> שנ'; Hunt as One <b class="num">20%+</b>; Night Watch: חיה <b class="num">14%+</b> חיים</td><td data-label="מחובר בקוד?">כן ("Pack Leader +6 (+45%)")</td></tr>
+<tr><td data-label="עץ">Survival</td><td data-label="טאלנטים מרכזיים">Hail of Thorns, Iron Jaws, Dwarven Steel, keystone Deadfall</td><td data-label="מספרים">Hail: <b class="num">9</b> חיצים, Briar Thicket <b class="num">22%+</b>; Deadfall: שיתוק <b class="num">0.8+</b> שנ'; Dwarven Steel <b class="num">12%+</b> לדרגה</td><td data-label="מחובר בקוד?">כן. 15 בלי בדיקה ייעודית</td></tr>
+</tbody></table></div></details>
+<details><summary>Rogue (44 צמתים)</summary>
+<p>העץ הקטן ביותר. ב-track 9 נוסף Master of Deception ל-Subtlety, עבור ה-Veil/Stealth. מכסות: Assassination <b class="num">23</b>, Combat <b class="num">24</b>, Subtlety <b class="num">26</b>.</p>
+<div class="tw"><table><thead><tr><th>עץ</th><th>טאלנטים מרכזיים</th><th>מספרים</th><th>מחובר בקוד?</th></tr></thead><tbody>
+<tr><td data-label="עץ">Assassination</td><td data-label="טאלנטים מרכזיים">Deadly Venom, Eviscerate, capstone Mutilate</td><td data-label="מספרים">Mutilate: <b class="num">8%+</b> לכל הנזק, Eviscerate <b class="num">30%+</b> על אויב מורעל</td><td data-label="מחובר בקוד?">כן</td></tr>
+<tr><td data-label="עץ">Combat</td><td data-label="טאלנטים מרכזיים">Blade Flurry, Riposte, capstone Killing Spree</td><td data-label="מספרים"><b class="num">7%+</b> נזק, <b class="num">3%+</b> קריט, <b class="num">15+</b> סטמינה, <b class="num">3</b> סטמינה לכל אויב ש-Flurry פוגע בו</td><td data-label="מחובר בקוד?">כן</td></tr>
+<tr><td data-label="עץ">Subtlety</td><td data-label="טאלנטים מרכזיים">Ambush, Shadowstep, Shadow Dance, Master of Deception</td><td data-label="מספרים">Shadow Dance: Ambush <b class="num">30%+</b> ל-<b class="num">3</b> שנ' אחרי Shadowstep; Deception: טווח גילוי <b class="num">15%-</b> לדרגה</td><td data-label="מחובר בקוד?">כן. 9 בלי בדיקה ייעודית</td></tr>
+</tbody></table></div></details>
+<details><summary>Druid (50 צמתים)</summary>
+<p>שלושה עצים קלאסיים. ב-track 9 נסגר הפער הגדול: טאלנטים לצורות (דוב, חתול, נשר) ולאמנויות הפראיות. כדי לפנות מקום הוצאו מ-Feral שני צמתים חלשים, Predator ו-Ursoc's Hide, והנקודות שהושקעו בהם חוזרות בכניסה למשחק. רק ל-<b class="num">7</b> צמתים אין בדיקה ייעודית, הכי מעט מכל המחלקות. מכסות: Balance <b class="num">29</b>, Feral <b class="num">33</b>, Restoration <b class="num">30</b>.</p>
+<div class="tw"><table><thead><tr><th>עץ</th><th>טאלנטים מרכזיים</th><th>מספרים</th><th>מחובר בקוד?</th></tr></thead><tbody>
+<tr><td data-label="עץ">Balance</td><td data-label="טאלנטים מרכזיים">Eclipse, Sap Thief, capstone Moonkin Aspect</td><td data-label="מספרים">Moonkin: <b class="num">8%+</b> נזק, <b class="num">3%+</b> קריט, Wrath <b class="num">20%+</b> על בוער ב-Moonfire; Sap Thief: Draw Sap <b class="num">12%+</b></td><td data-label="מחובר בקוד?">כן</td></tr>
+<tr><td data-label="עץ">Feral</td><td data-label="טאלנטים מרכזיים">Silent Paws, Brutal Impact, Bloodletter, capstone Heart of the Wild</td><td data-label="מספרים">Silent Paws: <b class="num">15%+</b> לדרגה מעל <b class="num">60%</b> מ-Prowl; Brutal Impact: Bonebreaker <b class="num">1.5-</b> שנ', Red Maw <b class="num">12%+</b>; Heart: <b class="num">7%+</b> נזק, <b class="num">20+</b> חיים</td><td data-label="מחובר בקוד?">כן</td></tr>
+<tr><td data-label="עץ">Restoration</td><td data-label="טאלנטים מרכזיים">Natural Shapeshifter, Furor, Deep Spring, capstone Gift of Cenarius</td><td data-label="מספרים">Shapeshifter: צורות <b class="num">10%-</b> מאנה לדרגה (<b class="num">3</b> דרגות); Furor: <b class="num">10+</b> סטמינה בשינוי צורה פעם ב-<b class="num">10</b> שנ'; Cenarius: <b class="num">25+</b> חיים, Rejuvenation <b class="num">25%+</b></td><td data-label="מחובר בקוד?">כן</td></tr>
+</tbody></table></div></details>
+</section>
+
+<section class="cls pal" id="paladin">
+<span class="eyebrow" dir="ltr">THE HIGH MANTLE · DESIGN</span><h2>הפלדין · קרב בזמן אמת</h2>
+<p class="lead">בחר מסלול כדי לראות איך נלחמים בו. בכל מסלול יש שלוש חלופות לפיתוח. במשחק של R55 הפלדין עדיין נלחם כמו Gerard.</p><div class="pathlinks"><a href="#pal-good"><img alt="" height="933" src="img/good_concept.webp" width="1400"/><strong>טוב</strong><small lang="en">Oathkeeper</small></a><a href="#pal-zealot"><img alt="" height="933" src="img/zealot_concept.webp" width="1400"/><strong>קנאי</strong><small lang="en">Ember Zealot</small></a><a href="#pal-dark"><img alt="" height="933" src="img/dark_concept.webp" width="1400"/><strong>אפל</strong><small lang="en">Oathbreaker</small></a></div><div class="jumps"><a href="#action">תרחיש קרב</a><a href="#gallery">כל התמונות</a><a href="#prototype">שלבי הפיתוח</a><a href="#cls-paladin-now">מה קיים</a></div>
+<div id="action">
+<h3>מה קורה כשהאויב מניף גרזן?</h3>
+<p>אותו אורק מרים גרזן מול הקוסם שלך. בתחילת ההנפה עוד אפשר להטעות אותו. כשהכתף שלו יורדת, כיוון המכה ננעל. עכשיו אתה בוחר מי יספוג אותה. זה המבחן הראשון שהייתי בונה לשלושת המסלולים.</p>
+<h3>תשע חלופות לפיתוח</h3><div class="grid3">
+<div class="proposal"><h4><a href="#pal-good">טוב · להיכנס לקו המכה</a></h4>חצה את הקו בין הגרזן לקוסם. חסימה ברגע הפגיעה טוענת את המגן. סובב אותו ושלח גל הדף אל התוקף השני. אם הגעת מהצד הלא נכון, הקוסם נפגע.</div>
+<div class="proposal"><h4><a href="#pal-zealot">קנאי · להקדים את המכה</a></h4>סמן את הזרוע, עבור לאחיזה בשתי ידיים ושחרר את הפטיש בזמן שהאורק נחשף. שברת את היציבה? המכה נעצרת. איחרת? אין לך מגן והלהט ממשיך לעלות.</div>
+<div class="proposal"><h4><a href="#pal-dark">אפל · לשבור את הכלל</a></h4>התחלת מכה כבדה בכיוון שגוי. שבור חותם כדי לנטוש אותה גם אחרי נקודת ההתחייבות, עבור דרך הצל של האורק והכה מאחור. אפשר לעשות זאת גם באפס סיבולת, על חשבון החיים שלך.</div>
+</div>
+<p class="src">מכאן ועד שלושת המסלולים מופיעות הצעות לאב־טיפוס. התזמונים הם ערכי פתיחה לניסוי. פירוט המצב הנוכחי נמצא ב<a href="#cls-paladin-now">פלדין במשחק</a>.</p>
+<details open=""><summary>פטיש ומגן מול פטיש בשתי ידיים</summary>
+<p><b>פטיש ומגן.</b> מכה קצרה לגוף, דחיפה בשפת המגן, ואז בחירה בין צעד אחורה למכת נגד. אם היריב נסוג, היד נשארת קצרה והמכה מחטיאה. לחיצה על חסימה לפני הפגיעה מפסיקה רק את ההכנה המוקדמת.</p>
+<p><b>בשתי ידיים.</b> משיכה מהמותן לסווינג רחב מול קבוצה, או טעינה מעל הכתף והנחתה צרה לשבירת יציבה. במעבר צר עדיף להנחית. ראש הפטיש יכול להיתקל בקיר בסווינג ולגרור התאוששות. המגן עובר לגב והגנה עם הידית סופגת רק חלק מהנזק.</p>
+<p><b>מעבר תוך כדי תנועה.</b> אחרי דחיפה, לחיצה על <kbd>X</kbd> מכינה הנחתה בשתי ידיים. אחרי החטאה כבדה המגן חוזר רק בסוף ההתאוששות. אין בונוס נזק מעצם ההחלפה.</p>
+<p><b>תחושת משקל.</b> שתי הידיים נשארות על הידית, הרגל הקדמית נשתלת לפני המגע והמצלמה נשארת מאחורי הכתף. פגיעה בשריון מחזירה את הראש, פגיעה בבשר ממשיכה את הקשת והחטאה מושכת את הגוף קדימה. אפשר לכבות רעד והבזק.</p>
+</details>
+<details><summary>תזמון, הטעיות ותגובה לפגיעה</summary>
+<p>ניסוי בשרת של 20 עדכונים בשנייה. כל פעימה נמשכת 50 אלפיות שנייה. מכה כבדה לדוגמה עוברת 9 פעימות הכנה, 3 פגיעה ו־10 התאוששות. אפשר לכוון בחמש הראשונות, לבטל ברביעית לכל המאוחר ולהכניס פקודה אחת לתור בשלוש האחרונות. לחיצה ארוכה דוחה את השחרור עד לתקרה.</p>
+<p>חסימה מדויקת בשלוש הפעימות האחרונות לפני המגע פותחת חלון של שמונה פעימות למכת נגד. חסימה מוקדמת עולה בסיבולת. אחיזה ממושכת לא מחדשת את חלון הדיוק. מכה שאינה ניתנת לחסימה מסומנת גם בתנוחה ובצליל. נגדה מתחמקים הצידה או שוברים יציבה לפני המגע.</p>
+<p><b>כלל משותף לכולם.</b> אם פגיעה גרמה לרתיעה, השרת מבטל את המכה, הירי או התיעול שטרם יצאו, ומפסיק את האפקט. קליע שכבר נורה ממשיך. שריון שמאפשר לסיים מכה מקבל תגובת פגיעה קצרה משלו, בלי שהדמות תתנודד כאילו נעצרה ותמשיך לתקוף בו־זמנית.</p>
+</details>
+<details><summary>לחימה מול קוסמים ובקבוצה</summary>
+<p><b>שלוש תגובות לקסם.</b> לקליע צר אפשר להפנות את המגן ולכוון החזרה. מול קרן מתמשכת צריך לנתק קו ראייה או להפריע למטיל. עיגול על הרצפה דורש תנועה. צורת הסימן והצליל מבדילים ביניהם גם בלי צבע.</p>
+<p><b>שילוב עם Cael.</b> הקוסם מרים אויב קל, הפלדין מטיח אותו באויב שני והקוסם בוחר הקפאה או פיצוץ. מול בוס ההרמה הופכת לפגיעה ביציבה. אחרי שליטה אחת, השנייה מתקצרת והשלישית נותנת חסינות זמנית. כך היריב מקבל הזדמנות להגיב.</p>
+<p><b>השראות.</b> מ־Elden Ring לקחתי את ההחלטה מתי להתחייב למכה. ברוח Mortal Shell II הייתי בודק עצירה באמצע הנפה כדי לספוג מכה אחת ולהמשיך. ברוח Hogwarts Legacy הייתי נותן לקוסם לחבר הרמה, הסטה והטחה לפי המיקום בשטח.</p>
+</details>
+<details><summary>שליטה בדפדפן, בטלפון ובקרב מרובה משתתפים</summary>
+<p><b>עכבר ומקלדת.</b> לחיצה קצרה למכה, החזקה לטעינה, ימין להגנה, <kbd>F</kbd> לנעילה ו־<kbd>X</kbd> להחלפה. בלי נעילה מכוונים לפי המצלמה. עם נעילה צעד הצידה מקיף את היריב. אויב מאחורי קיר לא מושך את המצלמה.</p>
+<p><b>מסך מגע.</b> אגודל שמאל לתנועה, גרירה בימין למבט. שלושה כפתורים קבועים למכה, הגנה והתחמקות. טעינה בהחזקה, מעבר אחיזה בכפתור נפרד, ולחצן הקשר אחד לטיפוס או לסיום. כששניהם זמינים, היעד הנעול קובע והסמל מופיע לפני הלחיצה. אפשר להחליף צד וגודל. שחרור מגע או יציאה מהטאב מנקים קלט תקוע.</p>
+<p><b>רשת.</b> הלקוח מתחיל את ההנפה מיד. השרת מאשר טווח, זווית, קו ראייה, משאב ופגיעה אחת לכל מטרה בכל הנפה. לכל פעולה מספר סידורי כדי שחבילה חוזרת לא תשלם או תפגע פעמיים. נסיגה בבדיקת התזמון מוגבלת לשתי פעימות בניסוי. נזק, הוצאה להורג והחזר חיים מחכים לאישור השרת.</p>
+</details>
+<details id="prototype"><summary>מה בונים קודם ואיך יודעים שהקרב עובד</summary>
+<ol>
+<li><b>אולם אימונים.</b> בונים פטיש אמיתי בשתי האחיזות מול לוחם, קשת ומטיל. מצלמים מלפנים ומהצד בהילוך איטי. בודקים אחיזה בכף היד, מגע בראש הפטיש, רגליים יציבות, מעבר לגב והחטאה בלי נזק.</li>
+<li><b>אותו מארב בשלושה מסלולים.</b> מריצים את מבחן הגרזן פעם עם G1, פעם עם Z1 ופעם עם D1 בתוספת ביטול אחד מ־D3. מודדים מי ניצל, מה שולם, מתי היריב יכול להגיב והאם שחקן מבדיל בין שלושתם בלי לקרוא טקסט.</li>
+<li><b>קבוצה ובוס.</b> מוסיפים חבר מרוחק, שני תוקפים וענק. בודקים פגיעה בזמן טיפוס, מעבר מטרה, ניתוק באמצע ביצוע ומוות לפני הפיניש. אין כפל נזק, נעילה על גופה או משאב שממשיך להצטבר ברקע.</li>
+<li><b>דפדפן.</b> חוזרים ב־30 ו־60 פריימים לשנייה, בהשהיה של 30, 90 ו־160 אלפיות שנייה ובאובדן של 2% מהחבילות. בודקים שהחלונות נשארים באותו משך, שמגע כפול לא יורה פעמיים ושהורדת איכות האפקטים משאירה את אזהרת הפגיעה ברורה.</li>
+</ol>
+</details>
+</div>
+<div class="grid3">
+<div class="card" style="border-color:#e2c56a"><h4><a href="#pal-good">טוב · Oathkeeper</a></h4><ul>
+<li><b>G1 Bulwark</b>: טנק מגן. חסימה מושלמת בונה Oath, מגן על בני ברית. <i>מומלץ</i></li>
+<li><b>G2 Lightbringer</b>: מכות בקצב בונות Holy Power, נפרק ב-Verdict.</li>
+<li><b>G3 Vowkeeper</b>: בוחרים שבועה לפני קרב, שמירה עליה נותנת כוח.</li></ul></div>
+<div class="card" style="border-color:#e0602c"><h4><a href="#pal-zealot">קנאי · Ember Zealot</a></h4><ul>
+<li><b>Z1 Burning Judgement</b>: מד Zeal מתמלא מהתקפה רצופה, מתפוצץ ב-Judgement. <i>מומלץ</i></li>
+<li><b>Z2 Flagellant</b>: משלם בחיים, מחזיר אותם במכות.</li>
+<li><b>Z3 Inquisitor</b>: מסמן חטאים על אויבים ומפוצץ במכה כבדה.</li></ul></div>
+<div class="card" style="border-color:#8a5cc9"><h4><a href="#pal-dark">אפל · Oathbreaker</a></h4><ul>
+<li><b>D1 Seal-Breaker</b>: שובר 4 חותמות, כל אחד נותן כוח ולוקח הגנה. <i>מומלץ</i></li>
+<li><b>D2 Soul-Eater</b>: אין ריפוי, חי מנשמות של הוצאות להורג.</li>
+<li><b>D3 Limitless</b>: חוב סיבולת שמשולם בחיים, ביטול כל אנימציה.</li></ul></div>
+</div>
+<details><summary>בסיס משותף לכל המסלולים</summary>
+<ul>
+<li><b>יחידות:</b> <b class="num">100</b> = נזק מכה קלה אחת של הפטיש. כל מספר נזק בהמשך הוא יחסי לזה, ככה אפשר לכייל מול הנזק של Gerard ב-zone.py בלי לשנות את התכנון.</li>
+<li><b>תזמונים:</b> כל מכה מתוארת ב-<b>הכנה / פגיעה / התאוששות</b> במילישניות. בפטיש ההכנה ארוכה ב-<b class="num">15-20%</b> מחרב של Gerard (משקל), אבל כל מכה פוגעת בתנוחה (posture) פי <b class="num">1.4</b>.</li>
+<li><b>נקודת מוצא בקוד:</b> היום ל-Gerard יש פארי של <b class="num">0.28</b> ש' ו-riposte של <b class="num">1.8</b> ש'; חסימה מושלמת ו-Guard Counter קיימים רק ב-gothic_guard.py. הפלדין יכול לרשת את המנגנון של Gothic (להפעיל אותו גם ל-appearance='paladin') ולשנות רק מספרים ותגמולים, במקום לבנות מאפס. גם הנשק בשרת צריך להפוך מ-<code>arming_sword</code> לפטיש אמיתי (zone.py:886).</li>
+<li><b>שליטה:</b> אותו מיפוי של Gerard (game.js): <kbd>LMB</kbd> מכה (החזקה = כבדה), <kbd>RMB</kbd> חסימה, <kbd>Alt</kbd>/<kbd>V</kbd> גלגול, <kbd>F</kbd> נעילה, <kbd>X</kbd> סטנס, <kbd>1</kbd>-<kbd>4</kbd> ו-<kbd>Q</kbd> מיומנויות, <kbd>E</kbd> אחיזה בענק כורע. "מכה מסיימת" של כל מסלול יושבת על <kbd>4</kbd>. המסלול לא משנה מקשים, רק את מה שהם עושים.</li>
+<li><b>מגן:</b> תמיד ביד שמאל במצב חרב-ומגן. ל"מצב כבד" (פטיש בשתי ידיים, <kbd>X</kbd> כמו החלפת סטנס של Gerard) יש כבר תושבת מגן על הגב (shieldSeat54 ב-ashwing.js), אבל היום היא נדלקת רק בזמן טיפוס (grip53.js:292). על הקרקע המגן פשוט מוסתר, וצריך להדליק אותה גם שם.</li>
+<li><b>טיפוס על ענק:</b> grip53 כמו שהוא: תפיסה בצד/בגב כשהענק כורע, טיפוס לעורף עם <kbd>W</kbd>, מד סיבולת שמתרוקן, אזהרת ניעור ו-<kbd>RMB</kbd> להיצמד, דקירה/מכה בעורף, קפיצה. כל מסלול מוסיף "מכת עורף" משלו.</li>
+<li><b>הוצאה להורג:</b> כמו בקוד היום: <kbd>LMB</kbd> על אויב עם posture שבור או מופל מפעיל crit/riposte (במנגנון של gothic_guard, טווח <b class="num">3.4 מ'</b>; היום ל-Gerard רק מול Bandit, zone.py:1690). לפלדין פותחים את זה לכל אויב רגיל. לטייקים אפשר להשתמש ב-paired54 ובקליפים ls_exec52_1..4 ו-finish54.glb, עם החלפת נשק לפטיש.</li>
+</ul>
+</details>
+<!-- ============ GOOD ============ -->
+<div class="path good" id="pal-good">
+<h3>מסלול 1: טוב · Oathkeeper</h3><div class="proposal"><h4>איך מצילים חבר בלי להפוך לחסינים</h4><p>מול קשת, התמקם בין החץ למרפא. כוון את המגן אל היורה, קלוט את החץ ושחרר את השבועה לכיוון החבר. מול ענק אפשר לעגן מגן מתחת לרגל כדי לפתוח לקבוצה נתיב מילוט.</p><p>בסולו, חסימה מדויקת של התקפה שמכוונת אליך מעניקה חצי מטען. בדו־קרב אפשר לעקוף את המגן או לפתות אותו להסתובב. רק פגיעה שנחסמה בפועל מזכה במטען.</p></div>
+<figure><img alt="Oathkeeper קונספט" height="933" loading="lazy" src="img/good_concept.webp" width="1400"/><figcaption>קונספט: Oathkeeper, שריון מלוטש, גלימה לבנה-זהב, פטיש ומגן Ashwing.</figcaption></figure>
+<details class="dir" open=""><summary>G1 · החומה החיה (Bulwark): המגן הוא הנשק הראשי</summary>
+<p><b>פנטזיה:</b> אתה הקיר של החבורה. לא בורח, לא מתגלגל הרבה: עומד, חוסם בתזמון מושלם ומחזיר.</p>
+<p><b>נשק ומגן:</b> המגן מורם כל הזמן בהליכה (מהירות <b class="num">×0.85</b>). הפטיש קצר ומהיר יחסית. דחיפת מגן היא מכה בפני עצמה.</p>
+<div class="tw"><table><thead><tr><th>מחרוזת</th><th>קלט</th><th>הכנה/פגיעה/התאוששות (ms)</th><th>נזק</th><th>תנוחה</th></tr></thead><tbody>
+<tr><td data-label="מחרוזת">קלה 1-2-3</td><td data-label="קלט"><kbd>LMB</kbd>×3</td><td data-label="הכנה/פגיעה/התאוששות (ms)">380/120/420 · 360/120/400 · 520/160/600</td><td data-label="נזק">100 · 100 · 160</td><td data-label="תנוחה">×1.4</td></tr>
+<tr><td data-label="מחרוזת">דחיפת מגן</td><td data-label="קלט"><kbd>RMB</kbd> מוחזק + <kbd>LMB</kbd></td><td data-label="הכנה/פגיעה/התאוששות (ms)">260/100/380</td><td data-label="נזק">40</td><td data-label="תנוחה">×2.5, מפיל אויב קל</td></tr>
+<tr><td data-label="מחרוזת">כבדה (טעינה)</td><td data-label="קלט"><kbd>LMB</kbd> מוחזק 0.6-1.2 ש'</td><td data-label="הכנה/פגיעה/התאוששות (ms)">900/180/700</td><td data-label="נזק">220-320</td><td data-label="תנוחה">שובר תנוחה של אויב רגיל</td></tr>
+<tr><td data-label="מחרוזת">Guard Counter</td><td data-label="קלט"><kbd>LMB</kbd> עד 500ms אחרי חסימה</td><td data-label="הכנה/פגיעה/התאוששות (ms)">300/140/500</td><td data-label="נזק">180</td><td data-label="תנוחה">×3</td></tr>
+</tbody></table></div>
+<figure><img alt="חסימה מושלמת" height="933" loading="lazy" src="img/good_block.webp" width="1400"/><figcaption>רגע קרב: חסימה מושלמת מול אורק, מד OATH מתמלא, כיפה מגינה על הצייד.</figcaption></figure>
+<p><b>משאב: Oath (5 יהלומים).</b> חסימה מושלמת נותנת 1, Guard Counter שפוגע נותן 1, הגנה על בן ברית (Intercept) נותנת 2. לא דועך בקרב, מתאפס 8 ש' אחרי סוף הקרב.</p>
+<p><b>הגנה:</b> חסימה רגילה סופגת <b class="num">70%</b> נזק ועולה סיבולת. חלון חסימה מושלמת <b class="num">180ms</b>, כמו Perfect Guard ב-Lies of P. התוצאה: בלי נזק ובלי עלות סיבולת, התוקף סופג פי <b class="num">2</b> נזק תנוחה, ומקבלים Oath אחד. גלגול קיים אבל עולה <b class="num">×1.5</b> סיבולת: הכיוון הזה מעודד לא לברוח.</p>
+<div class="tw"><table><thead><tr><th>יכולת</th><th>עלות</th><th>CD</th><th>מה עושה</th></tr></thead><tbody>
+<tr><td data-label="יכולת">Intercept</td><td data-label="עלות">1 Oath</td><td data-label="CD">8 ש'</td><td data-label="מה עושה">זינוק של עד 9 מ' לבן ברית, המגן מורם בנחיתה, סופג את המכה הבאה במקומו.</td></tr>
+<tr><td data-label="יכולת">Ashwing Wall</td><td data-label="עלות">2 Oath</td><td data-label="CD">20 ש'</td><td data-label="מה עושה">4 ש': חזית של 120° חוסמת גם קליעים לכל מי שמאחוריך.</td></tr>
+<tr><td data-label="יכולת">Consecrate</td><td data-label="עלות">-</td><td data-label="CD">15 ש'</td><td data-label="מה עושה">מכת פטיש בקרקע, עיגול 5 מ' ל-6 ש': בני ברית מרפאים 2% חיים/ש', אויבים מאטים 15%.</td></tr>
+<tr><td data-label="יכולת">Shield of Dawn</td><td data-label="עלות">3 Oath</td><td data-label="CD">30 ש'</td><td data-label="מה עושה">זורק את המגן (בומרנג 12 מ'), מקפיץ בין 3 אויבים, 120 נזק + עיוורון 1.5 ש'. בלי מגן עד שחוזר (1.2 ש').</td></tr>
+<tr><td data-label="יכולת">Lay on Hands</td><td data-label="עלות">5 Oath</td><td data-label="CD">120 ש'</td><td data-label="מה עושה">מרפא בן ברית 60% חיים, מעמיד מיד בן ברית שנפל (אנימציית כריעה).</td></tr>
+<tr><td data-label="יכולת">Vow of Stillness</td><td data-label="עלות">-</td><td data-label="CD">40 ש'</td><td data-label="מה עושה">3 ש': לא זז, אבל כל חסימה היא מושלמת.</td></tr>
+</tbody></table></div>
+<figure><img alt="הוצאה להורג רחומה" height="933" loading="lazy" src="img/good_finisher.webp" width="1400"/><figcaption>פיניש: הוצאה להורג "רחומה" על אביר-שלד מופל, עמוד אור.</figcaption></figure>
+<p><b>פיניש:</b> "Mercy": כורע על האויב, מכת פטיש אחת לחזה, עמוד אור. מחזיר <b class="num">10%</b> חיים לכל החבורה ב-8 מ'. אויב מסוג אנדד: גם מתפורר ולא קם.</p>
+<p><b>על ענק:</b> "Anchor": במקום לדקור בעורף, נועץ את קצה המגן בין חוליות ונועל את עצמו: מד הניעור מתמלא <b class="num">50%</b> לאט יותר לכל מי שעל הגב, ובני ברית על הקרקע מקבלים 3 ש' של חלון כריעה נוסף.</p>
+<p><b>בחבורה:</b> טנק טהור. מושך את הענק/הבוס (Taunt ב-Ashwing Wall), מגן על Lia ו-Cael שעומדים מאחור.</p>
+<p><b>ויזואל:</b> זהב רך, טבעות אור על המגן בחסימה מושלמת, אבק אור. בלי להבות.</p>
+<p><b>אנימציה:</b> sw_def1/sw_def2 (חסימה), sw_attack1-3 (קלות), sw_buff (Consecrate), kick50 כבסיס לדחיפת מגן, ls_exec52 לפיניש. חסר: זריקת מגן ותפיסה, הליכה עם מגן מורם.</p>
+<p class="note"><b>חפיפה לבדוק:</b> ל-Gerard כבר יש עץ טאלנטים בשם Bulwark (Shield Wall, Battering Ram, Anchor the Line, Iron March, ראו "עצי טאלנטים"). שם זה מגן על עצמו; G1 של הפלדין שונה בזה שהוא מגן על <b>אחרים</b> (Intercept, Ashwing Wall לחבורה, Lay on Hands). אם בוחרים ב-G1, כדאי לשנות את השם (למשל Aegis) ולא לשכפל את Shield Wall.</p>
+<p class="ref"><b>השראה:</b> Elden Ring Guard Counter, Lies of P Perfect Guard, For Honor Conqueror (מגן ונשק קהה), WoW Divine Shield/Holy Power.</p>
+</details>
+<details class="dir" open=""><summary>G2 · נושא האור (Lightbringer): קצב מכות שבונה Holy Power</summary>
+<p><b>פנטזיה:</b> לוחם קדוש התקפי. כל שלוש מכות נקיות טוענות פטיש באור, וה"פסק דין" משחרר אותו.</p>
+<p><b>נשק ומגן:</b> המגן לחסימה בלבד. הפטיש עובד ב<b>קצב</b>: אם לוחצים בחלון הקצב (<b class="num">±120ms</b> מסוף המכה) מקבלים מכה "שמורה" חזקה יותר. זה הכיוון הכי "משחק קצב".</p>
+<div class="tw"><table><thead><tr><th>מחרוזת</th><th>קלט</th><th>תזמון (ms)</th><th>נזק</th><th>הערה</th></tr></thead><tbody>
+<tr><td data-label="מחרוזת">קלה 1-4</td><td data-label="קלט"><kbd>LMB</kbd>×4</td><td data-label="תזמון (ms)">340/110/380 לכל מכה, הרביעית 480/150/620</td><td data-label="נזק">100·110·120·200</td><td data-label="הערה">מכה בקצב = +25% נזק ו-+1 Holy Power</td></tr>
+<tr><td data-label="מחרוזת">כבדה</td><td data-label="קלט"><kbd>LMB</kbd> מוחזק</td><td data-label="תזמון (ms)">820/180/650</td><td data-label="נזק">260</td><td data-label="הערה">מסיימת מחרוזת: הופכת לכבדה מוארת (+80 נזק אור)</td></tr>
+<tr><td data-label="מחרוזת">Verdict</td><td data-label="קלט"><kbd>4</kbd> עם 3 HP</td><td data-label="תזמון (ms)">600/200/700</td><td data-label="נזק">380 + 120 אור ב-3 מ'</td><td data-label="הערה">לא ניתן לחסימה</td></tr>
+</tbody></table></div>
+<p><b>משאב: Holy Power (3).</b> כמו ב-WoW: מכות בקצב בונות, Verdict / יכולות מוציאות. דועך <b class="num">1 לכל 6 ש'</b> בלי פגיעה.</p>
+<p><b>הגנה:</b> חסימה <b class="num">60%</b>. חסימה מושלמת (<b class="num">160ms</b>) = +1 HP ומאפשרת מכה רביעית ישר. גלגול רגיל.</p>
+<div class="tw"><table><thead><tr><th>יכולת</th><th>עלות</th><th>CD</th><th>מה עושה</th></tr></thead><tbody>
+<tr><td data-label="יכולת">Blessed Hammer</td><td data-label="עלות">-</td><td data-label="CD">6 ש'</td><td data-label="מה עושה">פטיש אור מסתובב סביבך 4 ש', 40 נזק לשנייה (Diablo Crusader).</td></tr>
+<tr><td data-label="יכולת">Falling Light</td><td data-label="עלות">2 HP</td><td data-label="CD">18 ש'</td><td data-label="מה עושה">קפיצה של עד 10 מ', נחיתת פטיש: 220 נזק, הפלה ב-4 מ'.</td></tr>
+<tr><td data-label="יכולת">Judgement</td><td data-label="עלות">-</td><td data-label="CD">10 ש'</td><td data-label="מה עושה">זריקת חותם אור 20 מ': האויב מקבל +20% נזק מכל החבורה 6 ש'.</td></tr>
+<tr><td data-label="יכולת">Word of Glory</td><td data-label="עלות">3 HP</td><td data-label="CD">-</td><td data-label="מה עושה">ריפוי עצמי/בן ברית 25% חיים, מיידי.</td></tr>
+<tr><td data-label="יכולת">Avenging Light</td><td data-label="עלות">-</td><td data-label="CD">90 ש'</td><td data-label="מה עושה">12 ש': כנפי אור, כל מכה בקצב נותנת 2 HP.</td></tr>
+<tr><td data-label="יכולת">Hammer Toss</td><td data-label="עלות">1 HP</td><td data-label="CD">8 ש'</td><td data-label="מה עושה">זריקת הפטיש 15 מ', מושך אויב קל אליך.</td></tr>
+</tbody></table></div>
+<p><b>פיניש:</b> "Final Verdict": מרים את האויב בצווארון, מכת פטיש לקסדה, פיצוץ אור. נותן 3 HP מלאים.</p>
+<p><b>על ענק:</b> "Spire Strike": בעורף, כל מכה בקצב שוברת שריון ענק (<b class="num">+15%</b> נזק לכל החבורה לשכבה, עד 3).</p>
+<p><b>בחבורה:</b> DPS עם תמיכה קלה (Judgement, Word of Glory).</p>
+<p><b>ויזואל:</b> קשתות זהב-לבן במסלול הפטיש (FX.bladeTrail קיים), כנפיים ב-Avenging Light.</p>
+<p><b>אנימציה:</b> ls_atk52_01..11 לשרשרת ארוכה, ls_power2/ls_power4 ל-Verdict, jump52 ל-Falling Light, whirl (knight_whirl) ל-Blessed Hammer.</p>
+<p class="ref"><b>השראה:</b> WoW Holy Power + Templar's Verdict, Diablo III Crusader (Falling Sword, Blessed Hammer), Elden Ring Lion's Claw.</p>
+</details>
+<details class="dir" open=""><summary>G3 · נודר השבועות (Vowkeeper): לבחור שבועה לפני הקרב</summary>
+<p><b>פנטזיה:</b> לפני כל קרב בוחרים שבועה אחת. שומרים עליה = כוח. מפרים = מאבדים אותו (וזה גם הגשר הטבעי לקנאי ולאפל).</p>
+<div class="tw"><table><thead><tr><th>שבועה</th><th>התנאי</th><th>תגמול כל עוד נשמרת</th><th>הפרה</th></tr></thead><tbody>
+<tr><td data-label="שבועה">No Retreat</td><td data-label="התנאי">לא להתגלגל</td><td data-label="תגמול כל עוד נשמרת">+30% נזק תנוחה, חסימה מושלמת 220ms</td><td data-label="הפרה">גלגול אחד = מאבד הכל עד סוף הקרב</td></tr>
+<tr><td data-label="שבועה">Shield-Brother</td><td data-label="התנאי">להישאר עד 10 מ' מבן ברית אחד שבחרת</td><td data-label="תגמול כל עוד נשמרת">שניכם מקבלים 20% פחות נזק</td><td data-label="הפרה">יציאה מעל 4 ש'</td></tr>
+<tr><td data-label="שבועה">Clean Kill</td><td data-label="התנאי">לא לפגוע באויב שכבר נפל</td><td data-label="תגמול כל עוד נשמרת">כל פיניש מרפא 15%</td><td data-label="הפרה">מכה על אויב מופל</td></tr>
+<tr><td data-label="שבועה">Silent Hammer</td><td data-label="התנאי">בלי מיומנויות, רק נשק</td><td data-label="תגמול כל עוד נשמרת">מחרוזות +35% נזק</td><td data-label="הפרה">שימוש ביכולת</td></tr>
+</tbody></table></div>
+<p><b>התקפה והגנה:</b> המחרוזות של G1 (בסיס). משאב: <b>Resolve</b> (0-100) עולה <b class="num">+4</b> לכל מכה, <b class="num">+15</b> לכל חסימה מושלמת, נצרך ביכולות.</p>
+<div class="tw"><table><thead><tr><th>יכולת</th><th>עלות</th><th>CD</th><th>מה עושה</th></tr></thead><tbody>
+<tr><td data-label="יכולת">Swear</td><td data-label="עלות">-</td><td data-label="CD">בין קרבות</td><td data-label="מה עושה">בחירת שבועה (גלגל בחירה כמו בגלגל המיומנויות).</td></tr>
+<tr><td data-label="יכולת">Oath Strike</td><td data-label="עלות">30</td><td data-label="CD">6 ש'</td><td data-label="מה עושה">מכה כבדה שלא נעצרת מפגיעה (hyper armour), 240 נזק.</td></tr>
+<tr><td data-label="יכולת">Rally Cry</td><td data-label="עלות">50</td><td data-label="CD">45 ש'</td><td data-label="מה עושה">בני ברית ב-15 מ' מחזירים 40% סיבולת מיד.</td></tr>
+<tr><td data-label="יכולת">Penance</td><td data-label="עלות">-</td><td data-label="CD">60 ש'</td><td data-label="מה עושה">לחדש שבועה שהופרה, במחיר 20% חיים.</td></tr>
+<tr><td data-label="יכולת">Iron Vow</td><td data-label="עלות">100</td><td data-label="CD">90 ש'</td><td data-label="מה עושה">8 ש': אי אפשר להפיל/לזעזע אותך, חסימה 90%.</td></tr>
+<tr><td data-label="יכולת">Witness</td><td data-label="עלות">20</td><td data-label="CD">12 ש'</td><td data-label="מה עושה">מסמן אויב: הפיניש עליו זמין מ-30% posture במקום 0.</td></tr>
+</tbody></table></div>
+<p><b>פיניש ועל ענק:</b> הפיניש משתנה לפי השבועה. על ענק: עם No Retreat אין קפיצה החוצה, אבל מכת העורף <b class="num">×2</b>.</p>
+<p><b>אנימציה:</b> אותו סט של G1 + פוזה של שבועה (sw_buff). <b>השראה:</b> D&amp;D 5e Oath of Devotion/Oathbreaker, Mortal Shell Harden (התחייבות לעמידה).</p>
+</details>
+<div class="jumps"><a href="#paladin">כל המסלולים</a><a href="#pal-compare">השוואת החלופות</a></div></div>
+<!-- ============ ZEALOT ============ -->
+<div class="path zeal" id="pal-zealot">
+<h3>מסלול 2: קנאי · Ember Zealot</h3><div class="proposal"><h4>מתי עוצרים רצף שהולך ומתחמם</h4><p>שתי מכות קצרות בונות להט. כשהטבעת סביב הידית נסגרת, בחר בין פריקה מוקדמת בדחיפה בטוחה לבין הטבעה בשתי ידיים שמדליקה את הסימן על הקרקע. אפשר לגלגל הצידה מהסדק לפני שיתפרץ.</p><p>מול בוס, הלהט נשמר בזמן התחמקות מדויקת אחת. מול קבוצה, פגיעה בשלושה אויבים בהנפה אחת נחשבת פעימה אחת. יריב יכול לפתות אותך להחטאה ולהעניש בזמן הקירור.</p></div>
+<figure><img alt="Zealot קונספט" height="933" loading="lazy" src="img/zealot_concept.webp" width="1400"/><figcaption>קונספט: שריון חרוך, טבארד אדום ומגילות תפילה, פטיש בוער בשרשראות.</figcaption></figure>
+<details class="dir" open=""><summary>Z1 · שיפוט בוער (Burning Judgement): מד להט שמתפוצץ</summary>
+<p><b>פנטזיה:</b> אגרסיה מתמדת. ככל שאתה לא מפסיק להכות, הפטיש מתלהט, ובשיא אתה משחרר שיפוט. עצירה = הלהט דועך מהר.</p>
+<div class="tw"><table><thead><tr><th>מחרוזת</th><th>קלט</th><th>תזמון (ms)</th><th>נזק</th><th>Zeal</th></tr></thead><tbody>
+<tr><td data-label="מחרוזת">קלה 1-2-3-4-5</td><td data-label="קלט"><kbd>LMB</kbd>×5</td><td data-label="תזמון (ms)">330/110/360 · ... · 5: 500/160/650</td><td data-label="נזק">90·90·100·110·180</td><td data-label="Zeal">+6 לכל פגיעה</td></tr>
+<tr><td data-label="מחרוזת">כבדה</td><td data-label="קלט"><kbd>LMB</kbd> מוחזק</td><td data-label="תזמון (ms)">850/200/700</td><td data-label="נזק">260 + 60 אש לאורך 3 ש'</td><td data-label="Zeal">+15</td></tr>
+<tr><td data-label="מחרוזת">Leap Slam</td><td data-label="קלט">ספרינט + כבדה</td><td data-label="תזמון (ms)">650/200/800</td><td data-label="נזק">240 ב-3.5 מ'</td><td data-label="Zeal">+20</td></tr>
+<tr><td data-label="מחרוזת">Judgement</td><td data-label="קלט"><kbd>4</kbd> ב-100 Zeal</td><td data-label="תזמון (ms)">700/250/900</td><td data-label="נזק">520 + צלב אש 8 מ'</td><td data-label="Zeal">מאפס ל-0</td></tr>
+</tbody></table></div>
+<figure><img alt="Judgement" height="933" loading="lazy" src="img/zealot_slam.webp" width="1400"/><figcaption>רגע קרב: הנחתת פטיש, סדק אש בצורת צלב, מד ZEAL מלא, "JUDGEMENT READY".</figcaption></figure>
+<p><b>משאב: Zeal 0-100.</b> דועך <b class="num">12/ש'</b> אחרי <b class="num">2 ש'</b> בלי פגיעה. מעל <b class="num">70</b>: +20% מהירות התקפה. ב-<b class="num">100</b> אם לא משחררים תוך 5 ש' - <b>Overheat</b>: 8% מהחיים שלך נשרפים ו-Zeal נופל ל-50. (Spartan Rage + Diablo Crusader Wrath.)</p>
+<p><b>הגנה:</b> חסימה <b class="num">50%</b> בלבד (מגן חרוך). חסימה מושלמת <b class="num">150ms</b> = +25 Zeal ומכת נגד אוטומטית. הכיוון מעודד לתקוף, לכן הגלגול זול (<b class="num">×0.8</b> סיבולת) וגלגול לתוך אויב = מכת כתף 60 נזק.</p>
+<div class="tw"><table><thead><tr><th>יכולת</th><th>עלות</th><th>CD</th><th>מה עושה</th></tr></thead><tbody>
+<tr><td data-label="יכולת">Brand</td><td data-label="עלות">-</td><td data-label="CD">8 ש'</td><td data-label="מה עושה">מכת מגן חם: חותם אש על אויב, הפגיעה הבאה שלך בו +100 נזק.</td></tr>
+<tr><td data-label="יכולת">Censer Chain</td><td data-label="עלות">20 Zeal</td><td data-label="CD">12 ש'</td><td data-label="מה עושה">שרשרת מהפטיש 10 מ', מושכת אליך. על ענק: נתלה ונמשך לגב.</td></tr>
+<tr><td data-label="יכולת">Pyre</td><td data-label="עלות">40 Zeal</td><td data-label="CD">20 ש'</td><td data-label="מה עושה">מדורה 4 מ', 6 ש': 50 נזק/ש', בני ברית בתוכה +10% מהירות.</td></tr>
+<tr><td data-label="יכולת">Fervent Roar</td><td data-label="עלות">-</td><td data-label="CD">30 ש'</td><td data-label="מה עושה">זעקה: +40 Zeal מיד, אויבים חלשים ב-6 מ' בורחים 2 ש'.</td></tr>
+<tr><td data-label="יכולת">Purging Sweep</td><td data-label="עלות">30 Zeal</td><td data-label="CD">10 ש'</td><td data-label="מה עושה">סיבוב 360° (knight_whirl) 3 סיבובים, 120 כל אחד.</td></tr>
+<tr><td data-label="יכולת">Martyr's Step</td><td data-label="עלות">10% חיים</td><td data-label="CD">6 ש'</td><td data-label="מה עושה">דאש 6 מ' דרך אויבים, משאיר שובל אש.</td></tr>
+<tr><td data-label="יכולת">Last Rite</td><td data-label="עלות">100 Zeal</td><td data-label="CD">120 ש'</td><td data-label="מה עושה">10 ש': לא מתים (חיים לא יורדים מ-1), אחר כך נופלים ל-1 ולא נרפאים 5 ש'.</td></tr>
+</tbody></table></div>
+<p><b>פיניש:</b> "Auto-da-fé": נועץ את הפטיש בחזה, האויב בוער וכל אויב ב-5 מ' מקבל 80 נזק אש. +50 Zeal.</p>
+<figure><img alt="על ענק" height="933" loading="lazy" src="img/zealot_giant.webp" width="1400"/><figcaption>על ענק: נועץ יתד בוער בעמוד השדרה של טרול.</figcaption></figure>
+<p><b>על ענק:</b> "Stake": נועץ יתד בוער בעמוד השדרה ומכה עליו 3 פעמים (שלוש לחיצות בקצב): כל מכה 300, הענק בוער 10 ש' ומשוחרר ממנו מד ניעור מהר יותר (<b class="num">×1.3</b>) - סיכון/סיכוי.</p>
+<p><b>בחבורה:</b> DPS קרוב שמשבש קבוצות. Pyre מאיץ את החבורה, Brand עובד עם החץ של Lia.</p>
+<p><b>ויזואל:</b> כתום-אדום, גחלים, סדקי אש בקרקע, עשן מהגלימה. ככל ש-Zeal עולה הפטיש מאדים.</p>
+<p><b>אנימציה:</b> ls_atk52 (שרשרת 5), whirl_start/loop/end, ls_chargeup_begin/loop/end לטעינת Judgement, jump52 ל-Leap Slam, roll50 לגלגול-מכה. חסר: שרשרת זריקה ומשיכה.</p>
+<p class="ref"><b>השראה:</b> God of War Spartan Rage, Diablo III Crusader Wrath, Blasphemous Fervour, Elden Ring Lion's Claw.</p>
+</details>
+<details class="dir" open=""><summary>Z2 · המלקה (Flagellant): משלם בדם, מחזיר במכות</summary>
+<p><b>פנטזיה:</b> הכאב הוא תפילה. כל יכולת עולה חיים, אבל מכות מחזירות חלק (Rally של Bloodborne). שחקן טוב חי על הקצה.</p>
+<p><b>מחרוזות:</b> כמו Z1, בלי מד. במקום: <b>Penance</b> - חיים "אפורים" שאבדו ב-3 ש' האחרונות, וכל פגיעה שלך מחזירה <b class="num">35%</b> מהנזק שעשית כחיים מתוכם.</p>
+<p><b>משאב:</b> חיים עצמם. מתחת ל-<b class="num">40%</b> חיים: +25% נזק. מתחת ל-<b class="num">15%</b>: +50% ו-hyper armour על כבדות.</p>
+<p><b>הגנה:</b> חסימה 50%. חסימה מושלמת (<b class="num">160ms</b>) מחזירה את כל החיים האפורים מיד. אין i-frames בגלגול הראשון אחרי שימוש ביכולת (0.5 ש') - חלון סיכון מכוון.</p>
+<div class="tw"><table><thead><tr><th>יכולת</th><th>עלות</th><th>CD</th><th>מה עושה</th></tr></thead><tbody>
+<tr><td data-label="יכולת">Scourge</td><td data-label="עלות">6% חיים</td><td data-label="CD">5 ש'</td><td data-label="מה עושה">3 מכות שרשרת מהירות ב-4 מ', 90 כל אחת.</td></tr>
+<tr><td data-label="יכולת">Bleeding Prayer</td><td data-label="עלות">12% חיים</td><td data-label="CD">25 ש'</td><td data-label="מה עושה">ריפוי לכל החבורה ב-10 מ' פי 2 ממה ששילמת.</td></tr>
+<tr><td data-label="יכולת">Rupture Slam</td><td data-label="עלות">10% חיים</td><td data-label="CD">12 ש'</td><td data-label="מה עושה">הנחתה 300 נזק, הפלה ב-3 מ'.</td></tr>
+<tr><td data-label="יכולת">Hair Shirt</td><td data-label="עלות">-</td><td data-label="CD">פסיבי</td><td data-label="מה עושה">נזק שאתה מקבל ממלא Rupture Slam מהר יותר (-1 ש' לכל 5% חיים).</td></tr>
+<tr><td data-label="יכולת">Mortification</td><td data-label="עלות">20% חיים</td><td data-label="CD">60 ש'</td><td data-label="מה עושה">8 ש': כל פגיעה מחזירה 70% במקום 35%.</td></tr>
+<tr><td data-label="יכולת">Absolution</td><td data-label="עלות">-</td><td data-label="CD">180 ש'</td><td data-label="מה עושה">כשאתה נופל: קם עם 30% חיים (פעם בקרב).</td></tr>
+</tbody></table></div>
+<p><b>פיניש:</b> "Shared Pain": מחזיר את כל החיים האפורים + 10%. <b>על ענק:</b> כל מכת עורף מחזירה סיבולת טיפוס במקום חיים. <b>בחבורה:</b> מרפא עקיף (Bleeding Prayer), צריך מרפא אמיתי לצידו.</p>
+<p><b>ויזואל:</b> דם כהה ואור אדום, תחבושות ומגילות. <b>אנימציה:</b> sw_attack4e/4l/5/6, sw_buff כתפילה, kick50.</p>
+<p class="ref"><b>השראה:</b> Darkest Dungeon Flagellant, Bloodborne Rally, Blasphemous.</p>
+</details>
+<details class="dir" open=""><summary>Z3 · האינקוויזיטור (Inquisitor): לסמן חטאים ולפוצץ אותם</summary>
+<p><b>פנטזיה:</b> צייד כופרים. מכות קלות מסמנות "חטא" על האויב (עד 5), כבדה מפוצצת אותם. משחק של הכנה ואז פרץ.</p>
+<p><b>מחרוזות:</b> קלה ×3 (כל פגיעה +1 Sin), כבדה = Condemn: <b class="num">120 + 90×Sin</b>. משאב: Sin על האויב, לא עליך - דועך 1 ל-4 ש'.</p>
+<p><b>הגנה:</b> חסימה 60%. חסימה מושלמת (<b class="num">170ms</b>) מעבירה את כל ה-Sin מהתוקף לאויב אחר ב-6 מ' (שליטה בקבוצות).</p>
+<div class="tw"><table><thead><tr><th>יכולת</th><th>עלות</th><th>CD</th><th>מה עושה</th></tr></thead><tbody>
+<tr><td data-label="יכולת">Accuse</td><td data-label="עלות">-</td><td data-label="CD">8 ש'</td><td data-label="מה עושה">מצביע בפטיש: +2 Sin ב-15 מ'.</td></tr>
+<tr><td data-label="יכולת">Chain of Penance</td><td data-label="עלות">-</td><td data-label="CD">14 ש'</td><td data-label="מה עושה">שרשרת קושרת שני אויבים 3 ש' (לא מתרחקים מעל 3 מ').</td></tr>
+<tr><td data-label="יכולת">Pyre Brand</td><td data-label="עלות">-</td><td data-label="CD">10 ש'</td><td data-label="מה עושה">הופך Sin לבעירה: 40/ש' לכל Sin.</td></tr>
+<tr><td data-label="יכולת">Confession</td><td data-label="עלות">-</td><td data-label="CD">20 ש'</td><td data-label="מה עושה">אויב עם 5 Sin כורע 2 ש' - פיניש זמין בלי לשבור posture.</td></tr>
+<tr><td data-label="יכולת">Holy Writ</td><td data-label="עלות">-</td><td data-label="CD">30 ש'</td><td data-label="מה עושה">כל Sin בשדה (20 מ') מתפוצץ 60 לכל אחד.</td></tr>
+<tr><td data-label="יכולת">Iron Censer</td><td data-label="עלות">-</td><td data-label="CD">45 ש'</td><td data-label="מה עושה">מקטר ברזל לקרקע 6 ש': אויבים בפנים +1 Sin לשנייה.</td></tr>
+</tbody></table></div>
+<p><b>פיניש:</b> "Sentence": מספר המכות בפיניש = Sin. <b>על ענק:</b> כל פגיעה של כל החבורה בענק מוסיפה Sin (עד 10), ומכת עורף מפוצצת. <b>בחבורה:</b> מאפשר פרץ מתוזמן לכולם.</p>
+<p><b>ויזואל:</b> חותמות שעווה אדומות שמופיעות על האויב, אש לבנה-כתומה. <b>אנימציה:</b> sw_attack1-3, ls_heavy, ls_power2. חסר: שרשרת.</p>
+<p class="ref"><b>השראה:</b> For Honor Conqueror, Diablo III Crusader, Warhammer Witch Hunter (סגנון).</p>
+</details>
+<div class="jumps"><a href="#paladin">כל המסלולים</a><a href="#pal-compare">השוואת החלופות</a></div></div>
+<!-- ============ DARK ============ -->
+<div class="path dark" id="pal-dark">
+<h3>מסלול 3: אפל · Oathbreaker</h3><div class="proposal"><h4>מה נשאר כשכל החותמות נשברו</h4><p>בגרסה הקיצונית אפשר לשבור התחייבות להנפה, להחליף מטרה באמצע זינוק ולהמשיך להכות בסיבולת שלילית. החוב יורד מהחיים. החותם האחרון מפצל את צל הפטיש ומכה שוב מהמיקום שעזבת. הסדק בקרקע מסגיר את מיקום ההד.</p><p>גם מול בוס בלי חיילים יש מקור לנשמות דרך שבירת יציבה. במצב ללא גבולות, ביטול פעולה אינו מוחק נזק שכבר התקבל. כל הד משויך למכה המקורית, אינו מייצר הד נוסף ואינו פורע את החוב של עצמו.</p></div>
+<p class="note">השם Oathbreaker זמני. השאלה אם הדמות עדיין נחשבת לפלדין אחרי שבירת כל השבועות נשארה פתוחה.</p>
+<figure><img alt="Oathbreaker קונספט" height="933" loading="lazy" src="img/dark_concept.webp" width="1400"/><figcaption>קונספט: שריון שחור, מגן Ashwing סדוק, פטיש עטוף שרשראות שבורות.</figcaption></figure>
+<details class="dir" open=""><summary>D1 · שובר החותמות (Seal-Breaker): כל שבועה שבורה = כוח ואובדן</summary>
+<p><b>פנטזיה:</b> ארבעה חותמות על השריון. בקרב אפשר לשבור אותם אחד-אחד. כל חותם שבור פותח כוח עצום ולוקח הגנה אחת. אי אפשר לסגור עד סוף הקרב.</p>
+<div class="tw"><table><thead><tr><th>חותם</th><th>מה מקבלים</th><th>מה מאבדים</th></tr></thead><tbody>
+<tr><td data-label="חותם">1 Mercy</td><td data-label="מה מקבלים">פיניש זמין מ-25% posture</td><td data-label="מה מאבדים">אין ריפוי מבני ברית</td></tr>
+<tr><td data-label="חותם">2 Shield</td><td data-label="מה מקבלים">המגן הופך לנשק: חסימה = מכת נגד 150</td><td data-label="מה מאבדים">אין חסימה מושלמת</td></tr>
+<tr><td data-label="חותם">3 Fear</td><td data-label="מה מקבלים">הילת פחד 6 מ': אויבים -25% נזק</td><td data-label="מה מאבדים">הסיבולת לא מתמלאת בזמן ריצה</td></tr>
+<tr><td data-label="חותם">4 Self</td><td data-label="מה מקבלים">+60% נזק, hyper armour מלא</td><td data-label="מה מאבדים">מאבד 1.5% חיים לשנייה</td></tr>
+</tbody></table></div>
+<div class="tw"><table><thead><tr><th>מחרוזת</th><th>קלט</th><th>תזמון (ms)</th><th>נזק</th></tr></thead><tbody>
+<tr><td data-label="מחרוזת">קלה 1-2-3</td><td data-label="קלט"><kbd>LMB</kbd>×3</td><td data-label="תזמון (ms)">400/130/420 · 380/130/420 · 560/180/650</td><td data-label="נזק">110·110·190</td></tr>
+<tr><td data-label="מחרוזת">כבדה</td><td data-label="קלט"><kbd>LMB</kbd> מוחזק</td><td data-label="תזמון (ms)">950/220/750</td><td data-label="נזק">320</td></tr>
+<tr><td data-label="מחרוזת">Break</td><td data-label="קלט"><kbd>4</kbd> מוחזק 1 ש'</td><td data-label="תזמון (ms)">1000/300/600</td><td data-label="נזק">שובר חותם + גל 200 ב-5 מ'</td></tr>
+</tbody></table></div>
+<p><b>הגנה:</b> לפני שבירה כמו G1 (חסימה 70%, מושלמת 180ms). אחרי חותם 2 אין מושלמת. הגלגול לא משתנה.</p>
+<div class="tw"><table><thead><tr><th>יכולת</th><th>תנאי</th><th>CD</th><th>מה עושה</th></tr></thead><tbody>
+<tr><td data-label="יכולת">Grasp of the Fallen</td><td data-label="תנאי">-</td><td data-label="CD">10 ש'</td><td data-label="מה עושה">יד צל 12 מ' מושכת אויב ומפילה.</td></tr>
+<tr><td data-label="יכולת">Severed Wing</td><td data-label="תנאי">חותם 2</td><td data-label="CD">8 ש'</td><td data-label="מה עושה">מכת שפת מגן אנכית, 260 נזק, שובר posture.</td></tr>
+<tr><td data-label="יכולת">Hollow Ground</td><td data-label="תנאי">-</td><td data-label="CD">18 ש'</td><td data-label="מה עושה">קרקע מקוללת 5 מ', 6 ש': אויבים לא מתרפאים.</td></tr>
+<tr><td data-label="יכולת">Dread</td><td data-label="תנאי">חותם 3</td><td data-label="CD">25 ש'</td><td data-label="מה עושה">אויבים רגילים ב-8 מ' כורעים 1.5 ש'.</td></tr>
+<tr><td data-label="יכולת">Oath Eater</td><td data-label="תנאי">-</td><td data-label="CD">40 ש'</td><td data-label="מה עושה">פיניש מרחוק: אויב מתחת ל-15% חיים נמשך ומוצא להורג.</td></tr>
+<tr><td data-label="יכולת">Unbound</td><td data-label="תנאי">חותם 4</td><td data-label="CD">פעם בקרב</td><td data-label="מה עושה">15 ש': כל הוצאה להורג מחזירה 20% חיים.</td></tr>
+</tbody></table></div>
+<figure><img alt="הוצאה להורג אפלה" height="933" loading="lazy" src="img/dark_execution.webp" width="1400"/><figcaption>רגע קרב: מכת שפת מגן על צוואר אויב מופל, ניקוז נשמה, מד BROKEN VOWS (3 מ-4).</figcaption></figure>
+<p><b>פיניש:</b> "Severance": מגן על הצוואר, ניקוז: <b class="num">+15%</b> חיים (כמו בתמונה). <b>על ענק:</b> שובר חותם על הגב - הענק מאבד שליטה 3 ש' ולא מנער, אבל אתה משלם את מחיר החותם.</p>
+<figure data-opt="1"><img alt="על דרקון" height="933" loading="lazy" src="img/dark_dragon.webp" width="1400"/><figcaption>על דרקון: מכת פטיש בין הקרניים, גל סגול.</figcaption></figure>
+<p><b>בחבורה:</b> בוס-קילר שמהמר על החיים של עצמו. לא מקבל ריפוי אחרי חותם 1 - החבורה צריכה לדעת.</p>
+<p><b>ויזואל:</b> סגול-ירוק חולני, עשן שחור מסדקי המגן, סדקים מתפשטים בשריון לכל חותם.</p>
+<p><b>אנימציה:</b> ls_exec52_1..4 ו-finish54 להוצאות להורג, ls_chargeup ל-Break, sw_def לחסימה. חסר: מכת שפת מגן, יד צל.</p>
+<p class="ref"><b>השראה:</b> D&amp;D 5e Oathbreaker, Mortal Shell / Mortal Shell 2, Sekiro (posture → פיניש), Dark Souls Abyss Watchers (סגנון).</p>
+</details>
+<details class="dir" open=""><summary>D2 · בולע הנשמות (Soul-Eater): חי מהוצאות להורג</summary>
+<p><b>פנטזיה:</b> אין ריפוי. רק הורגים. כל הוצאה להורג נותנת נשמה, ונשמות הן גם חיים וגם תחמושת.</p>
+<p><b>משאב: Souls (0-10).</b> +1 על כל הריגה, +3 על הוצאה להורג. 1 Soul = 5% חיים (לחיצה על משבצת בבר) או דלק ליכולת.</p>
+<p><b>מחרוזות:</b> של D1. <b>הגנה:</b> חסימה מושלמת (<b class="num">170ms</b>) גונבת 1 Soul מאויב שיש לו (אויבים מיוחדים) או ממלאת 30% posture שלו.</p>
+<div class="tw"><table><thead><tr><th>יכולת</th><th>עלות</th><th>CD</th><th>מה עושה</th></tr></thead><tbody>
+<tr><td data-label="יכולת">Harvest</td><td data-label="עלות">-</td><td data-label="CD">12 ש'</td><td data-label="מה עושה">אויבים מתחת ל-20% ב-6 מ' מסומנים להוצאה להורג.</td></tr>
+<tr><td data-label="יכולת">Wraith Hammer</td><td data-label="עלות">2</td><td data-label="CD">6 ש'</td><td data-label="מה עושה">הפטיש משאיר הד צל שמכה שוב 0.6 ש' אחרי (×0.6 נזק).</td></tr>
+<tr><td data-label="יכולת">Shade Step</td><td data-label="עלות">1</td><td data-label="CD">4 ש'</td><td data-label="מה עושה">טלפורט 7 מ' מאחורי האויב.</td></tr>
+<tr><td data-label="יכולת">Soul Pyre</td><td data-label="עלות">5</td><td data-label="CD">30 ש'</td><td data-label="מה עושה">פיצוץ 6 מ', 400 נזק.</td></tr>
+<tr><td data-label="יכולת">Thrall</td><td data-label="עלות">4</td><td data-label="CD">60 ש'</td><td data-label="מה עושה">האויב האחרון שהוצא להורג קם ונלחם בצד שלך 15 ש'.</td></tr>
+<tr><td data-label="יכולת">Feast</td><td data-label="עלות">10</td><td data-label="CD">90 ש'</td><td data-label="מה עושה">מילוי מלא של חיים וסיבולת.</td></tr>
+</tbody></table></div>
+<p><b>על ענק:</b> הוצאה להורג על ענק שמת = 10 Souls. מכת עורף שואבת סיבולת טיפוס מהענק. <b>בחבורה:</b> עצמאי, Thrall מוסיף גוף לחבורה.</p>
+<p class="ref"><b>השראה:</b> Bloodborne Regain, Dark Souls (נשמות), Diablo Necromancer (Thrall).</p>
+</details>
+<details class="dir" open=""><summary>D3 · בלי גבולות (Limitless): חוב סיבולת שמשולם בדם</summary>
+<p><b>פנטזיה:</b> שובר את חוקי הגוף. מותר לתקוף ולהתגלגל גם בלי סיבולת - מה שחסר נלקח מהחיים. מותר לבטל כל אנימציה באמצע.</p>
+<ul>
+<li><b>חוב:</b> כשסיבולת ב-0, כל פעולה עולה חיים במקום (<b class="num">1 סיבולת = 0.5% חיים</b>).</li>
+<li><b>ביטול:</b> כל מכה ניתנת לביטול לגלגול/חסימה בכל פריים, מחיר <b class="num">3%</b> חיים.</li>
+<li><b>הגנה:</b> אין חסימה מושלמת בכלל. במקום: "Defy" - לחיצת חסימה בחלון <b class="num">200ms</b> מחזירה את המכה לתוקף (100% נזק) ועולה 5% חיים.</li>
+<li><b>יכולות:</b> Snap (מבטל CD של יכולת אחרת, 10% חיים), Overdrive (10 ש' מהירות ×1.3), Grave Hands (שרשראות ממגן שבור), Unmake (פיניש על כל אויב מתחת 40%, 15% חיים), Breakpoint (פיצוץ סביבך 300, 0 חיים לסיבולת מלאה), Last Breath (נופל? 5 ש' לחיות אם הורג).</li>
+<li><b>על ענק:</b> אין מד ניעור עבורו - נשאר כמה שרוצה, משלם 2% חיים לשנייה.</li>
+</ul>
+<p class="ref"><b>השראה:</b> Lies of P (Fable Arts מסוכנים), Sekiro Deflect, Bloodborne (אגרסיה).</p>
+</details>
+<div class="jumps"><a href="#paladin">כל המסלולים</a><a href="#pal-compare">השוואת החלופות</a></div></div>
+<!-- ============ COMPARE ============ -->
+<div id="pal-compare">
+<h3>השוואה בין 9 הכיוונים</h3>
+<div class="tw"><table class="cmp"><thead><tr><th>כיוון</th><th>תפקיד</th><th>משאב</th><th>קושי</th><th>אנימציה חדשה</th><th>מתאים ל-giant</th><th>הכי קרוב ל</th></tr></thead><tbody>
+<tr><td data-label="כיוון">G1 Bulwark</td><td data-label="תפקיד">טנק</td><td data-label="משאב">Oath 5</td><td data-label="קושי">בינוני</td><td data-label="אנימציה חדשה">מעט</td><td data-label="מתאים ל-giant">מצוין (Anchor)</td><td data-label="הכי קרוב ל">Lies of P + For Honor</td></tr>
+<tr><td data-label="כיוון">G2 Lightbringer</td><td data-label="תפקיד">DPS+תמיכה</td><td data-label="משאב">Holy Power 3</td><td data-label="קושי">בינוני</td><td data-label="אנימציה חדשה">מעט</td><td data-label="מתאים ל-giant">טוב</td><td data-label="הכי קרוב ל">WoW Ret / Diablo Crusader</td></tr>
+<tr><td data-label="כיוון">G3 Vowkeeper</td><td data-label="תפקיד">גמיש</td><td data-label="משאב">Resolve + שבועה</td><td data-label="קושי">גבוה</td><td data-label="אנימציה חדשה">מעט</td><td data-label="מתאים ל-giant">טוב</td><td data-label="הכי קרוב ל">D&amp;D / Mortal Shell</td></tr>
+<tr><td data-label="כיוון">Z1 Judgement</td><td data-label="תפקיד">DPS אזורי</td><td data-label="משאב">Zeal 100</td><td data-label="קושי">בינוני</td><td data-label="אנימציה חדשה">בינוני</td><td data-label="מתאים ל-giant">מצוין (Stake)</td><td data-label="הכי קרוב ל">God of War / Crusader</td></tr>
+<tr><td data-label="כיוון">Z2 Flagellant</td><td data-label="תפקיד">DPS סיכון</td><td data-label="משאב">חיים + Rally</td><td data-label="קושי">גבוה</td><td data-label="אנימציה חדשה">מעט</td><td data-label="מתאים ל-giant">טוב</td><td data-label="הכי קרוב ל">Darkest Dungeon / Bloodborne</td></tr>
+<tr><td data-label="כיוון">Z3 Inquisitor</td><td data-label="תפקיד">DPS + שליטה</td><td data-label="משאב">Sin על אויב</td><td data-label="קושי">בינוני</td><td data-label="אנימציה חדשה">בינוני (שרשרת)</td><td data-label="מתאים ל-giant">מצוין לחבורה</td><td data-label="הכי קרוב ל">For Honor Conqueror</td></tr>
+<tr><td data-label="כיוון">D1 Seal-Breaker</td><td data-label="תפקיד">בוס-קילר</td><td data-label="משאב">4 חותמות</td><td data-label="קושי">גבוה</td><td data-label="אנימציה חדשה">בינוני</td><td data-label="מתאים ל-giant">מצוין</td><td data-label="הכי קרוב ל">Oathbreaker / Sekiro</td></tr>
+<tr><td data-label="כיוון">D2 Soul-Eater</td><td data-label="תפקיד">DPS עצמאי</td><td data-label="משאב">Souls 10</td><td data-label="קושי">בינוני</td><td data-label="אנימציה חדשה">בינוני</td><td data-label="מתאים ל-giant">טוב</td><td data-label="הכי קרוב ל">Bloodborne / Dark Souls</td></tr>
+<tr><td data-label="כיוון">D3 Limitless</td><td data-label="תפקיד">אקספרט</td><td data-label="משאב">חוב סיבולת</td><td data-label="קושי">גבוה מאוד</td><td data-label="אנימציה חדשה">מעט (ביטולים)</td><td data-label="מתאים ל-giant">חריג</td><td data-label="הכי קרוב ל">Lies of P / Sekiro</td></tr>
+</tbody></table></div>
+<h3>המלצה</h3>
+<ol>
+<li><b>טוב = G1 Bulwark</b> כבסיס, עם Verdict מ-G2 כמכה מסיימת. אין לנו עדיין טנק אמיתי עם מגן שמגן על אחרים. Gerard הוא לוחם חרב, Gothic Knight כבד אבל לא שומר-חבורה. Bulwark משתמש כמעט רק באנימציות שכבר יש.</li>
+<li><b>קנאי = Z1 Burning Judgement</b>, עם Brand מ-Z3. הכי ברור בטלפון ובמסך: מד אחד שמתמלא ומתפוצץ, וה-Stake על ענק נראה מצוין.</li>
+<li><b>אפל = D1 Seal-Breaker</b>, כי הוא בנוי על אותם מקשים כמו G1 ו"שובר" אותם, וזה בדיוק הסיפור. D3 שמור כטאלנט קצה.</li>
+</ol>
+<h3>מעבר בין המסלולים באמצע המשחק</h3>
+<ul>
+<li><b>מתחילים כולם כ-Oathkeeper (G1).</b> מד שני נסתר: <b>Conviction</b> (טוב ↔ קנאות).</li>
+<li><b>Conviction עולה</b> מהוצאות להורג על אויבים שכבר נכנעו, Overheat, הפרת שבועה, בחירות דיאלוג קשות. כשהוא עובר 60: נפתח עץ Zealot והחלפה בכנסיה (שינוי טבארד ומגן חרוך).</li>
+<li><b>מקנאי לאפל:</b> רק דרך אירוע סיפורי (למשל לשבור את מגן Ashwing בקרב בוס). אחרי זה אין חזרה רגילה; חזרה לטוב רק דרך משימת כפרה ארוכה (Penance).</li>
+<li><b>ויזואלית:</b> אותו שריון High Mantle שמשנה מצב: מלוטש → חרוך → שחור וסדוק. שלושת הקונספטים למעלה בנויים כך בכוונה.</li>
+<li><b>טכנית:</b> appearance='paladin' כבר קיים; המסלול יכול להיות שדה נוסף לשחקן (path: good/zealot/dark) שבוחר טבלת מכות ויכולות ב-zone.py.</li>
+</ul>
+</div>
+<details><summary>מקורות השראה (קישורים)</summary>
+<ul class="refs" id="reflinks"><li><a href="https://eldenring.wiki.fextralife.com/Guard+Counter" rel="noopener noreferrer" target="_blank">Elden Ring · Guard Counter</a> · מכה חזקה מיד אחרי חסימה, נזק כבד לתנוחה (G1).</li>
+<li><a href="https://eldenring.wiki.fextralife.com/Lion's+Claw" rel="noopener noreferrer" target="_blank">Elden Ring · Lion's Claw</a> · קפיצה והנחתה (Leap Slam, Falling Light).</li>
+<li><a href="https://eldenring.wiki.fextralife.com/Sacred+Blade" rel="noopener noreferrer" target="_blank">Elden Ring · Sacred Blade</a> · נשק מקבל נזק קדוש לזמן קצוב.</li>
+<li><a href="https://eldenring.wiki.fextralife.com/Golden+Vow+(Skill)" rel="noopener noreferrer" target="_blank">Elden Ring · Golden Vow</a> · באף התקפה והגנה (Oath/Iron Vow).</li>
+<li><a href="https://liesofp.wiki.fextralife.com/Combat" rel="noopener noreferrer" target="_blank">Lies of P · Perfect Guard (דף Combat)</a> · חסימה מושלמת: 0 נזק, שבירת נשק, Groggy.</li>
+<li><a href="https://sekiroshadowsdietwice.wiki.fextralife.com/Posture" rel="noopener noreferrer" target="_blank">Sekiro · Posture</a> · מד תנוחה ושבירה שפותחת פיניש.</li>
+<li><a href="https://darksouls3.wiki.fextralife.com/Parry" rel="noopener noreferrer" target="_blank">Dark Souls 3 · Parry</a> · פארי בתזמון ואז Riposte.</li>
+<li><a href="https://mortalshell.wiki.fextralife.com/Hardening" rel="noopener noreferrer" target="_blank">Mortal Shell · Hardening</a> · התקשות שסופגת מכה (G3, D1).</li>
+<li><a href="https://store.steampowered.com/app/2584270" rel="noopener noreferrer" target="_blank">Mortal Shell II · Steam</a> · יצא 20.08.2026.</li>
+<li><a href="https://www.gamepressure.com/forhonor/conqueror/zb96c9" rel="noopener noreferrer" target="_blank">For Honor · Conqueror (מגן ומכבש)</a> · גיבור מגן ונשק קהה.</li>
+<li><a href="https://www.gamepressure.com/forhonor/lawbringer/z496cb" rel="noopener noreferrer" target="_blank">For Honor · Lawbringer</a> · כבד, דחיפות ופאריים.</li>
+<li><a href="https://www.ludo.guide/guide/chivalry-2/tips-secrets/advanced-combat-strategies/parry-riposte-techniques" rel="noopener noreferrer" target="_blank">Chivalry 2 · Parry/Riposte</a> · תזמון פארי ומכת נגד.</li>
+<li><a href="https://warcraft.wiki.gg/wiki/Holy_Power" rel="noopener noreferrer" target="_blank">WoW · Holy Power</a> · משאב בנייה/הוצאה של הפלדין (G2).</li>
+<li><a href="https://warcraft.wiki.gg/wiki/Templar%27s_Verdict" rel="noopener noreferrer" target="_blank">WoW · Templar's Verdict</a> · מכת סיום שמוציאה Holy Power.</li>
+<li><a href="https://warcraft.wiki.gg/wiki/Divine_Shield" rel="noopener noreferrer" target="_blank">WoW · Divine Shield</a> · בועת חסינות.</li>
+<li><a href="https://us.diablo3.blizzard.com/en-us/class/crusader/" rel="noopener noreferrer" target="_blank">Diablo III · Crusader (Wrath)</a> · מגן, פטיש/כבש, משאב Wrath.</li>
+<li><a href="https://us.diablo3.blizzard.com/en-us/class/crusader/active/falling-sword" rel="noopener noreferrer" target="_blank">Diablo III · Falling Sword</a> · קפיצה לאוויר ונחיתה.</li>
+<li><a href="https://us.diablo3.blizzard.com/en-us/class/crusader/active/shield-bash" rel="noopener noreferrer" target="_blank">Diablo III · Shield Bash</a> · הסתערות עם מגן.</li>
+<li><a href="https://news.blizzard.com/en-us/article/24244399/wield-divine-might-as-the-paladin" rel="noopener noreferrer" target="_blank">Diablo IV · Paladin</a> · Oaths: Zealot, Juggernaut, Judicator, Disciple.</li>
+<li><a href="https://darkestdungeon.wiki.gg/wiki/Flagellant" rel="noopener noreferrer" target="_blank">Darkest Dungeon · Flagellant</a> · קנאי שמשלם בחיים (Z2).</li>
+<li><a href="https://blasphemous.wiki.gg/wiki/Fervour" rel="noopener noreferrer" target="_blank">Blasphemous · Fervour</a> · משאב להט (Z1).</li>
+<li><a href="https://bloodborne.wiki.fextralife.com/Regain" rel="noopener noreferrer" target="_blank">Bloodborne · Regain</a> · החזרת חיים במכות (Z2, D2).</li>
+<li><a href="https://dnd5e.wikidot.com/paladin:oathbreaker" rel="noopener noreferrer" target="_blank">D&amp;D 5e · Oathbreaker</a> · פלדין שובר שבועה (D1).</li>
+<li><a href="https://www.playstation.com/en-th/editorial/the-playstation-guide-to-god-of-war/" rel="noopener noreferrer" target="_blank">God of War · Spartan Rage</a> · מצב זעם (Z1).</li>
+<li><a href="https://en.wikipedia.org/wiki/Shadow_of_the_Colossus" rel="noopener noreferrer" target="_blank">Shadow of the Colossus · טיפוס</a> · מד אחיזה בטיפוס על ענק.</li>
+<li><a href="https://www.techradar.com/gaming/consoles-pc/in-dragons-dogma-2-the-bosses-are-so-big-that-you-have-to-climb-them" rel="noopener noreferrer" target="_blank">Dragon's Dogma 2 · טיפוס על ענק</a> · טיפוס לצוואר הקיקלופ.</li>
+<li><a href="https://monsterhunterrise.wiki.fextralife.com/Wyvern+Riding" rel="noopener noreferrer" target="_blank">Monster Hunter Rise · Wyvern Riding</a> · רכיבה על מפלצת.</li></ul>
+</details>
+</section>
+<section id="gallery"><h2>גלריית הפלדין</h2><p>תשע הדמיות קונספט. הן מתארות את המראה ואת רגעי הקרב המתוכננים. להגדלה בטלפון אפשר לצבוט בשתי אצבעות.</p><h3><a href="#pal-good">טוב · Oathkeeper</a></h3><div class="strip"><figure><img alt="Oathkeeper קונספט" height="933" loading="lazy" src="img/good_concept.webp" width="1400"/><figcaption>קונספט: Oathkeeper, שריון מלוטש, גלימה לבנה-זהב, פטיש ומגן Ashwing.</figcaption></figure><figure><img alt="חסימה מושלמת" height="933" loading="lazy" src="img/good_block.webp" width="1400"/><figcaption>רגע קרב: חסימה מושלמת מול אורק, מד OATH מתמלא, כיפה מגינה על הצייד.</figcaption></figure><figure><img alt="הוצאה להורג רחומה" height="933" loading="lazy" src="img/good_finisher.webp" width="1400"/><figcaption>פיניש: הוצאה להורג "רחומה" על אביר-שלד מופל, עמוד אור.</figcaption></figure></div><h3><a href="#pal-zealot">קנאי · Ember Zealot</a></h3><div class="strip"><figure><img alt="Zealot קונספט" height="933" loading="lazy" src="img/zealot_concept.webp" width="1400"/><figcaption>קונספט: שריון חרוך, טבארד אדום ומגילות תפילה, פטיש בוער בשרשראות.</figcaption></figure><figure><img alt="Judgement" height="933" loading="lazy" src="img/zealot_slam.webp" width="1400"/><figcaption>רגע קרב: הנחתת פטיש, סדק אש בצורת צלב, מד ZEAL מלא, "JUDGEMENT READY".</figcaption></figure><figure><img alt="על ענק" height="933" loading="lazy" src="img/zealot_giant.webp" width="1400"/><figcaption>על ענק: נועץ יתד בוער בעמוד השדרה של טרול.</figcaption></figure></div><h3><a href="#pal-dark">אפל · Oathbreaker</a></h3><div class="strip"><figure><img alt="Oathbreaker קונספט" height="933" loading="lazy" src="img/dark_concept.webp" width="1400"/><figcaption>קונספט: שריון שחור, מגן Ashwing סדוק, פטיש עטוף שרשראות שבורות.</figcaption></figure><figure><img alt="הוצאה להורג אפלה" height="933" loading="lazy" src="img/dark_execution.webp" width="1400"/><figcaption>רגע קרב: מכת שפת מגן על צוואר אויב מופל, ניקוז נשמה, מד BROKEN VOWS (3 מ-4).</figcaption></figure><figure data-opt="1"><img alt="על דרקון" height="933" loading="lazy" src="img/dark_dragon.webp" width="1400"/><figcaption>על דרקון: מכת פטיש בין הקרניים, גל סגול.</figcaption></figure></div></section><div class="jumps"><a href="#top">ראש העמוד</a><a href="#paladin">למסלולים</a></div></main></body></html>
